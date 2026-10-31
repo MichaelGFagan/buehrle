@@ -72,11 +72,11 @@ def scraper_request_kwargs() -> dict:
     """Extra requests.get() kwargs for scrapers blocked by Cloudflare.
 
     Several scraped sources (Baseball Reference, Fangraphs) sit behind
-    Cloudflare, which blocks Hetzner's (and most cloud providers') IP ranges
-    outright regardless of the requesting client. ``PROXY_URL`` points at a
-    proxy/unlocker service (e.g. IPRoyal's Unblocker) that routes around this;
-    unset locally, where the block doesn't apply, in which case this returns
-    ``{}``.
+    Cloudflare, which blocks cloud provider IP ranges outright regardless of
+    the requesting client. The home server and local machines aren't blocked,
+    so ``PROXY_URL`` is normally unset and this returns ``{}``. If loaders run
+    from a blocked network, ``PROXY_URL`` points at a proxy/unlocker service
+    (e.g. IPRoyal's Unblocker) that routes around it.
 
     ``verify=False`` is included alongside the proxy because unlocker-style
     proxies terminate TLS themselves to solve the site's JS challenge,

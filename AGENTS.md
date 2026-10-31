@@ -104,11 +104,11 @@ response = requests.get(url, timeout=30)
 ### Scraper proxy (Cloudflare-blocked sources)
 
 Some scraped sources (Baseball Reference, Fangraphs) sit behind Cloudflare, which blocks
-Hetzner's (and most cloud providers') IP ranges outright, independent of what client makes the
-request. Set `PROXY_URL` (e.g. an IPRoyal/Decodo-style unlocker proxy: `http://user:pass@host:port`)
-to route around this in production; unset locally, where the block doesn't apply.
-`loaders.dlt_utils.scraper_request_kwargs()` reads it and returns `{}` when unset, so local dev
-is unaffected. Used by `baseball_reference_war.py`, `baseball_reference_draft_results.py`, and
+cloud provider IP ranges outright, independent of what client makes the request. The home
+server and local machines aren't blocked, so this is normally unset. If loaders ever run from a
+blocked network, set `PROXY_URL` (e.g. an IPRoyal/Decodo-style unlocker proxy:
+`http://user:pass@host:port`) to route around it.
+`loaders.dlt_utils.scraper_request_kwargs()` reads it and returns `{}` when unset. Used by `baseball_reference_war.py`, `baseball_reference_draft_results.py`, and
 `fangraphs.py`.
 
 When the proxy is set, the returned kwargs also include `verify=False`: unlocker-style proxies
