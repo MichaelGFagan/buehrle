@@ -94,6 +94,23 @@ tasks:
       - task: lint
       - task: test-cov
 
+  dictionary:
+    desc: Validate the data dictionary and regenerate docs/data_dictionary/stats.md
+    cmds:
+      - uv run python docs/data_dictionary/build.py
+
+  # ---------- dbt ----------
+
+  dbt:
+    desc: 'Run dbt on the active backend (e.g. task dbt -- build)'
+    cmds:
+      - uv run buehrle dbt {{.CLI_ARGS}}
+
+  dbt-generate:
+    desc: Regenerate dbt staging models and column descriptions from the data dictionary
+    cmds:
+      - uv run python buehrle_dbt/generate.py
+
   # ---------- data operations ----------
 
   state:

@@ -1,6 +1,4 @@
-import html
 import logging
-import re
 from io import StringIO
 
 import dlt
@@ -8,7 +6,7 @@ import pandas as pd
 from dlt.sources.helpers import requests
 
 from loaders.cli import add_resources_arg, run_loader
-from loaders.dlt_utils import make_pipeline, scraper_request_kwargs
+from loaders.dlt_utils import make_pipeline
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
 
@@ -22,28 +20,14 @@ PIPELINE_NAME = 'baseball_reference_war'  # destination schema (== dlt pipeline/
 WATERMARKS: dict[str, str] = {}
 
 
-def _extract_body_text(response) -> str:
-    """Return the file's plain text, unwrapping the HTML the IPRoyal Unblocker
-    proxy adds when it renders a .txt file through a headless browser (the
-    same '<html><body><pre>...' wrapper Chrome/Firefox show for a raw text
-    file opened directly). A no-op when hitting the file directly, since the
-    Content-Type won't be HTML in that case.
-    """
-    if 'html' in response.headers.get('Content-Type', '').lower():
-        match = re.search(r'<pre[^>]*>(.*)</pre>', response.text, re.DOTALL)
-        if match:
-            return html.unescape(match.group(1))
-    return response.text
-
-
 def _make_resource(stat: str, url: str):
 
     @dlt.resource(name=f'war_{stat}', write_disposition='replace')
     def _resource():
         logging.info(f'Fetching baseball reference {stat} WAR')
-        response = requests.get(url, timeout=30, **scraper_request_kwargs())
+        response = requests.get(url, timeout=30)
         response.raise_for_status()
-        df = pd.read_csv(StringIO(_extract_body_text(response)))
+        df = pd.read_csv(StringIO(response.text))
         yield from df.to_dict(orient='records')
 
     return _resource

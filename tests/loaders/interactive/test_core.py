@@ -223,10 +223,11 @@ def test_menu_command_names_match_registered_utilities():
     from loaders.registry import utilities
     registered = {core.command_name(m) for m in utilities()}
     menu_commands = {it.command for it in core.menu_items() if it.kind == core.RUN}
-    # `state` and `loads` are CLI utilities intentionally absent from the
-    # menu: `state`'s info is shown in the grid, and the grid's `r` action
-    # already runs selected loaders (concurrently on DuckLake).
-    assert menu_commands == registered - {'state', 'loads'}
+    # `state`, `loads`, and `dbt` are CLI utilities intentionally absent from
+    # the menu: `state`'s info is shown in the grid, the grid's `r` action
+    # already runs selected loaders (concurrently on DuckLake), and `dbt`
+    # passes its arguments straight to the dbt CLI.
+    assert menu_commands == registered - {'state', 'loads', 'dbt'}
 
 
 def test_drop_db_item_is_confirmed_and_passes_yes():

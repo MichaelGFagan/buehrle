@@ -10,8 +10,8 @@ dependencies = [
     "duckdb>=1.5.5",  # match the DuckLake extension version to the duckdb CLI (v1.5.5)
     "pandas>=2.3.3",
     "polars>=1.0.0",
-    "prefect>=3.6.2",
     "pybaseball",
+    "pyyaml>=6.0",
     "requests>=2.32.5",
     "textual>=8.2.7",
 ]

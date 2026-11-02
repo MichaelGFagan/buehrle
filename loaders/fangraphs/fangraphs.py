@@ -10,7 +10,7 @@ from dlt.common.normalizers.naming.snake_case import NamingConvention as SnakeCa
 from dlt.sources.helpers import requests
 
 from loaders.cli import add_resources_arg, add_season_args, resolve_seasons, run_loader, validate_season_args
-from loaders.dlt_utils import make_pipeline, scraper_request_kwargs
+from loaders.dlt_utils import make_pipeline
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
 
@@ -32,7 +32,7 @@ class FangraphsNamingConvention(SnakeCaseNaming):
         '3B':       '_3b',
         '-WPA':     'neg_wpa',
         '+WPA':     'pos_wpa',
-        'FB%1':     'fb_pct',
+        'FB%1':     'fastball_pct',
         'C+SwStr%': 'c_plus_sw_str_pct',
         'CFraming': 'c_framing',
         'WAROld':   'war_old',
@@ -64,7 +64,7 @@ class FangraphsNamingConvention(SnakeCaseNaming):
         if identifier in self.RENAMES:
             return self.RENAMES[identifier]
         for prefix in self.PREFIXES:
-            if identifier.startswith(prefix) and len(identifier) > len(prefix):
+            if identifier.startswith(prefix) and len(identifier) > len(prefix) and identifier[len(prefix)].isupper():
                 rest = identifier[len(prefix):]
                 return prefix + '_' + super().normalize_identifier(self._apply_rules(rest))
         return super().normalize_identifier(self._apply_rules(identifier))
@@ -120,7 +120,7 @@ def _fetch_season(stat: FangraphsStat, season: int, playoff: FangraphsPlayoff) -
         'team': '0,to',
         'qual': 0,
     }
-    response = requests.get(BASE_FANGRAPHS_URL, params=params, timeout=30, **scraper_request_kwargs())
+    response = requests.get(BASE_FANGRAPHS_URL, params=params, timeout=30)
     response.raise_for_status()
     return response.json().get('data', [])
 
@@ -147,7 +147,12 @@ def _make_resource(stat: FangraphsStat, start_season: int, end_season: int,
     return _resource
 
 
-@dlt.source
+# Applies FangraphsNamingConvention to every column the source loads. Without
+# this, dlt's default snake_case turns BB% into bbx and wRC+ into w_r_cx.
+FANGRAPHS_SCHEMA = dlt.Schema(PIPELINE_NAME, normalizers={'names': FangraphsNamingConvention})
+
+
+@dlt.source(schema=FANGRAPHS_SCHEMA)
 def fangraphs(
     start_season: int,
     end_season: int,

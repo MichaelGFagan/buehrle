@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: fangraphs
+    description: FanGraphs leaderboards from the `fangraphs` loader. One row per player, season, team, and season leg.
+    schema: fangraphs
+    tables:
+      - name: batting
+      - name: pitching

@@ -2,4 +2,5 @@
 target/
 dbt_packages/
 logs/
-tmp/
+tmp/.user.yml
+tmp/buehrle.duckdb

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: chadwick_register
+    description: The Chadwick Bureau register, from the `chadwick-register` loader.
+    schema: chadwick_register
+    tables:
+      - name: people
+        description: One row per person with IDs across systems, birth date, and first and last MLB seasons.

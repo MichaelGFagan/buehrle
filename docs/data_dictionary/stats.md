@@ -1,0 +1,381 @@
+# Data dictionary
+
+Generated from `stats.yml` by `build.py`. Do not edit by hand.
+
+## Display formats
+
+| Format | Example | Description |
+|---|---|---|
+| `int` | 1,234 | Whole number with thousands separators. |
+| `rate3` | .312 | Three decimals with the leading zero dropped (batting rates). |
+| `decimal1` | 4.5 | One decimal place. |
+| `decimal2` | 3.45 | Two decimal places (ERA |
+| `decimal3` | 0.325 | Three decimals with the leading zero kept. |
+| `pct1` | 22.4% | Fraction (0-1) shown as a percentage with one decimal. |
+| `index` | 128 | Whole number on a 100-is-average scale (wRC+ |
+| `ip` | 182.1 | Innings pitched in baseball notation (.1 = one out |
+| `signed1` | +2.3 | One decimal with an explicit sign (WAR |
+| `mph1` | 94.2 | Speed in mph |
+| `fps1` | 28.5 | Speed in feet per second |
+| `rpm0` | 2,310 | Spin rate in rpm |
+| `inches1` | 17.4 | Length in inches |
+| `feet0` | 412 | Distance in feet |
+| `degrees1` | 12.5 | Angle in degrees |
+| `seconds2` | 1.92 | Time in seconds |
+| `percentile` | 87 | Percentile rank 0-100 |
+| `money0` | $1,500,000 | Whole dollars. |
+| `date` | 2024-04-06 | ISO date. |
+| `text` | Aaron Judge | Free text. |
+| `id` | 15640 | Identifier. Never formatted with separators. |
+
+## Identifiers
+
+### `fangraphs_id`
+
+**FanGraphs player ID.** FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers.
+
+Sources: `fangraphs.batting.playerid`, `fangraphs.pitching.playerid`, `fangraphs.fielding.playerid`, `chadwick_register.people.key_fangraphs`
+
+### `mlbam_id`
+
+**MLBAM ID.** MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant.
+
+Several Statcast leaderboards name this column id, entity_id, or resp_fielder_id. All are MLBAM IDs.
+
+Sources: `fangraphs.batting.mlbamid`, `fangraphs.pitching.mlbamid`, `fangraphs.fielding.mlbamid`, `baseball_reference_war.war_batting.mlb_id`, `baseball_reference_war.war_pitching.mlb_id`, `chadwick_register.people.key_mlbam`, `statcast_batting_leaderboards.expected_stats.player_id`, `statcast_pitching_leaderboards.expected_stats.player_id`, `statcast_pitches.pitches.batter`, `statcast_pitches.pitches.pitcher`
+
+### `bbref_id`
+
+**Baseball Reference player ID.** Baseball Reference's player slug, such as judgeaa01.
+
+Sources: `baseball_reference_war.war_batting.player_id`, `baseball_reference_war.war_pitching.player_id`, `chadwick_register.people.key_bbref`, `lahman.people.bbrefid`
+
+### `retro_id`
+
+**Retrosheet player ID.** Retrosheet's player ID, such as judga001.
+
+Sources: `retrosheet_rosters.rosters.player_id`, `chadwick_register.people.key_retro`, `lahman.people.retroid`
+
+### `lahman_id`
+
+**Lahman player ID.** The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns.
+
+Sources: `lahman.batting.playerid`, `lahman.pitching.playerid`, `lahman.people.playerid`
+
+### `chadwick_person_key`
+
+**Chadwick person key.** The Chadwick Register's own permanent person key. Every other ID maps to it, so joins between sources go through it.
+
+Sources: `chadwick_register.people.key_person`
+
+## Stats
+
+### Context
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `season` | Season | Season | The calendar year of the season. | `id` | `fangraphs.batting.season`, `fangraphs.pitching.season`, `fangraphs.fielding.season`, `baseball_reference_war.war_batting.year_id`, `baseball_reference_war.war_pitching.year_id`, `lahman.batting.yearid`, `lahman.pitching.yearid`, `lahman.teams.yearid`, `mlb_statsapi_schedules.schedules.season` |
+| `age` | Age | [Age](https://library.fangraphs.com/) | The player's age during the season. FanGraphs and Baseball Reference use the age on June 30. | `int` | `fangraphs.batting.age`, `fangraphs.pitching.age`, `baseball_reference_war.war_batting.age`, `baseball_reference_war.war_pitching.age`, `statcast_running_leaderboards.sprint_speed.age` |
+| `team` | Team | Team | Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk. | `text` | `fangraphs.batting.team`, `fangraphs.pitching.team`, `fangraphs.fielding.team`, `baseball_reference_war.war_batting.team_id`, `lahman.batting.teamid`, `statcast_running_leaderboards.sprint_speed.team` |
+| `league` | Lg | League | League of the stat line (AL, NL, or a historical league). | `text` | `baseball_reference_war.war_batting.lg_id`, `baseball_reference_war.war_pitching.lg_id`, `lahman.batting.lgid`, `lahman.pitching.lgid`, `lahman.teams.lgid` |
+| `stint` | Stint | [Stint](https://sabr.org/lahman-database/) | Order of a player's stints with different teams within one season (1 is the first team). | `int` | `baseball_reference_war.war_batting.stint_id`, `baseball_reference_war.war_pitching.stint_id`, `lahman.batting.stint`, `lahman.pitching.stint` |
+| `bats` | Bats | Bats | Which side of the plate the player bats from (L, R, or S for switch). | `text` | `fangraphs.batting.bats`, `lahman.people.bats`, `retrosheet_rosters.rosters.bats`, `statcast_running_leaderboards.running_splits.bat_side` |
+| `throws` | Throws | Throws | Which hand the player throws with (L or R). | `text` | `fangraphs.pitching.throws`, `lahman.people.throws`, `retrosheet_rosters.rosters.throws` |
+| `player_name` | Name | Player name | The player's full name as FanGraphs shows it. | `text` | `fangraphs.batting.name`, `fangraphs.pitching.name` |
+| `birth_date` | Born | Birth date | The player's date of birth. | `date` | none |
+| `first_mlb_season` | Debut | First MLB season | The first season in which the player appeared in a major league game. | `id` | `chadwick_register.people.mlb_played_first` |
+| `last_mlb_season` | Last | Last MLB season | The most recent season in which the player appeared in a major league game. | `id` | `chadwick_register.people.mlb_played_last` |
+| `leg` | Leg | Season leg | Which part of the season a stat line covers. REG is the regular season. WC, DS, CS, and WS are the wild card series, division series, league championship series, and World Series. | `text` | `fangraphs.batting.leg`, `fangraphs.pitching.leg`, `fangraphs.fielding.leg` |
+| `is_postseason` | Post | Postseason flag | True when the stat line is from the postseason, false for the regular season. | `text` | `fangraphs.batting.is_postseason`, `fangraphs.pitching.is_postseason`, `fangraphs.fielding.is_postseason` |
+
+Notes:
+
+- `player_name`: FanGraphs returns this as an HTML link, so staging strips the markup. Chadwick has name_first and name_last as a fallback.
+- `birth_date`: Built from Chadwick birth_year, birth_month, and birth_day. It is null when any part is missing.
+- `leg`: Added by the FanGraphs loader, not returned by the FanGraphs API.
+- `is_postseason`: Added by the FanGraphs loader, not returned by the FanGraphs API.
+
+### Counting
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `g` | G | [Games](https://www.mlb.com/glossary/standard-stats/games-played) | Games in which the player appeared. | `int` | `fangraphs.batting.g`, `fangraphs.pitching.g`, `fangraphs.fielding.g`, `baseball_reference_war.war_batting.g`, `baseball_reference_war.war_pitching.g`, `lahman.batting.g`, `lahman.pitching.g` |
+| `gs` | GS | [Games started](https://www.mlb.com/glossary/standard-stats/games-started) | Games in which the player was in the starting lineup (batters) or was the starting pitcher (pitchers). | `int` | `fangraphs.pitching.gs`, `fangraphs.fielding.gs`, `baseball_reference_war.war_pitching.gs`, `lahman.pitching.gs` |
+| `pa` | PA | [Plate appearances](https://www.mlb.com/glossary/standard-stats/plate-appearances) | Completed trips to the plate, including walks, hit-by-pitches, sacrifices, and reaching on interference. | `int` | `fangraphs.batting.pa`, `baseball_reference_war.war_batting.pa`, `statcast_batting_leaderboards.expected_stats.pa` |
+| `ab` | AB | [At-bats](https://www.mlb.com/glossary/standard-stats/at-bats) | Plate appearances that do not end in a walk, hit-by-pitch, sacrifice, or interference. | `int` | `fangraphs.batting.ab`, `lahman.batting.ab`, `lahman.teams.ab` |
+| `h` | H | [Hits](https://www.mlb.com/glossary/standard-stats/hits) | Times a batter reaches base on a batted ball without an error or fielder's choice. For pitchers, hits allowed. | `int` | `fangraphs.batting.h`, `fangraphs.pitching.h`, `lahman.batting.h`, `lahman.pitching.h`, `lahman.teams.h` |
+| `singles` | 1B | [Singles](https://www.mlb.com/glossary/standard-stats/single) | Hits on which the batter reaches first base safely. Named in full because a column cannot start with a digit. | `int` | `fangraphs.batting._1b` |
+| `doubles` | 2B | [Doubles](https://www.mlb.com/glossary/standard-stats/double) | Hits on which the batter reaches second base safely. | `int` | `fangraphs.batting._2b`, `lahman.batting._2b`, `lahman.teams._2b` |
+| `triples` | 3B | [Triples](https://www.mlb.com/glossary/standard-stats/triple) | Hits on which the batter reaches third base safely. | `int` | `fangraphs.batting._3b`, `lahman.batting._3b`, `lahman.teams._3b` |
+| `hr` | HR | [Home runs](https://www.mlb.com/glossary/standard-stats/home-run) | Hits that allow the batter to circle the bases without a fielding error. For pitchers, home runs allowed. | `int` | `fangraphs.batting.hr`, `fangraphs.pitching.hr`, `lahman.batting.hr`, `lahman.pitching.hr`, `lahman.teams.hr` |
+| `r` | R | [Runs](https://www.mlb.com/glossary/standard-stats/runs) | Times a player crosses home plate. For pitchers, all runs allowed (earned or not). | `int` | `fangraphs.batting.r`, `fangraphs.pitching.r`, `lahman.batting.r`, `lahman.pitching.r`, `lahman.teams.r` |
+| `er` | ER | [Earned runs](https://www.mlb.com/glossary/standard-stats/earned-run) | Runs allowed that scored without the help of an error or passed ball. | `int` | `fangraphs.pitching.er`, `lahman.pitching.er` |
+| `rbi` | RBI | [Runs batted in](https://www.mlb.com/glossary/standard-stats/runs-batted-in) | Runs that score because of a batter's plate appearance, such as a hit, walk with bases loaded, or sacrifice fly. | `int` | `fangraphs.batting.rbi`, `lahman.batting.rbi` |
+| `bb` | BB | [Walks](https://www.mlb.com/glossary/standard-stats/walk) | Plate appearances in which the batter is awarded first base after four balls (intentional walks included). For pitchers, walks allowed. | `int` | `fangraphs.batting.bb`, `fangraphs.pitching.bb`, `lahman.batting.bb`, `lahman.pitching.bb`, `lahman.teams.bb` |
+| `ibb` | IBB | [Intentional walks](https://www.mlb.com/glossary/standard-stats/intentional-walk) | Walks issued deliberately by the defense. | `int` | `fangraphs.batting.ibb`, `fangraphs.pitching.ibb`, `lahman.batting.ibb`, `lahman.pitching.ibb` |
+| `so` | SO | [Strikeouts](https://www.mlb.com/glossary/standard-stats/strikeout) | Plate appearances that end on a third strike. For pitchers, strikeouts recorded. | `int` | `fangraphs.batting.so`, `fangraphs.pitching.so`, `lahman.batting.so`, `lahman.pitching.so`, `lahman.teams.so` |
+| `hbp` | HBP | [Hit by pitch](https://www.mlb.com/glossary/standard-stats/hit-by-pitch) | Times a batter is awarded first base after being hit by a pitch. For pitchers, batters hit. | `int` | `fangraphs.batting.hbp`, `fangraphs.pitching.hbp`, `lahman.batting.hbp`, `lahman.pitching.hbp` |
+| `sf` | SF | [Sacrifice flies](https://www.mlb.com/glossary/standard-stats/sacrifice-fly) | Fly outs that score a runner from third base. | `int` | `fangraphs.batting.sf`, `lahman.batting.sf`, `lahman.pitching.sf` |
+| `sh` | SH | [Sacrifice hits](https://www.mlb.com/glossary/standard-stats/sacrifice-bunt) | Sacrifice bunts that advance a runner. | `int` | `fangraphs.batting.sh`, `lahman.batting.sh`, `lahman.pitching.sh` |
+| `gdp` | GDP | [Grounded into double plays](https://www.mlb.com/glossary/standard-stats/grounded-into-double-play) | Times a batter hits into a double play on a ground ball. | `int` | `fangraphs.batting.gdp`, `lahman.batting.gidp` |
+| `sb` | SB | [Stolen bases](https://www.mlb.com/glossary/standard-stats/stolen-base) | Bases a runner advances on his own while the pitcher is delivering the ball. | `int` | `fangraphs.batting.sb`, `lahman.batting.sb`, `lahman.teams.sb` |
+| `cs` | CS | [Caught stealing](https://www.mlb.com/glossary/standard-stats/caught-stealing) | Times a runner is thrown out or tagged out while trying to steal. | `int` | `fangraphs.batting.cs`, `lahman.batting.cs`, `lahman.teams.cs` |
+| `pitches` | Pitches | [Pitches seen or thrown](https://library.fangraphs.com/offense/plate-discipline/) | Pitches seen by the batter, or thrown by the pitcher. | `int` | `fangraphs.batting.pitches`, `fangraphs.pitching.pitches` |
+| `w` | W | [Wins](https://www.mlb.com/glossary/standard-stats/win) | Pitcher wins. | `int` | `fangraphs.pitching.w`, `lahman.pitching.w` |
+| `l` | L | [Losses](https://www.mlb.com/glossary/standard-stats/loss) | Pitcher losses. | `int` | `fangraphs.pitching.l`, `lahman.pitching.l` |
+| `sv` | SV | [Saves](https://www.mlb.com/glossary/standard-stats/save) | Games a relief pitcher finishes while protecting a lead under the official save rules. | `int` | `fangraphs.pitching.sv`, `lahman.pitching.sv` |
+| `hld` | HLD | [Holds](https://www.mlb.com/glossary/standard-stats/hold) | Relief appearances in which a pitcher enters in a save situation, records at least one out, and leaves with the lead without finishing the game. | `int` | `fangraphs.pitching.hld` |
+| `bs` | BS | [Blown saves](https://www.mlb.com/glossary/standard-stats/blown-save) | Save opportunities in which the pitcher allows the tying or go-ahead run. | `int` | `fangraphs.pitching.bs` |
+| `cg` | CG | [Complete games](https://www.mlb.com/glossary/standard-stats/complete-game) | Games a pitcher starts and finishes. | `int` | `fangraphs.pitching.cg`, `lahman.pitching.cg` |
+| `sho` | ShO | [Shutouts](https://www.mlb.com/glossary/standard-stats/shutout) | Complete games in which the pitcher allows no runs. | `int` | `fangraphs.pitching.sho`, `lahman.pitching.sho` |
+| `qs` | QS | [Quality starts](https://www.mlb.com/glossary/standard-stats/quality-start) | Starts in which the pitcher goes at least six innings and allows three or fewer earned runs. | `int` | `fangraphs.pitching.qs` |
+| `ip` | IP | [Innings pitched](https://www.mlb.com/glossary/standard-stats/innings-pitched) | Outs recorded by a pitcher divided by three, written with .1 and .2 for one and two extra outs. | `ip` | `fangraphs.pitching.ip`, `lahman.pitching.ipouts` |
+| `tbf` | TBF | [Total batters faced](https://www.mlb.com/glossary/standard-stats/batters-faced) | Number of plate appearances against a pitcher. | `int` | `fangraphs.pitching.tbf`, `lahman.pitching.bfp` |
+
+Notes:
+
+- `singles`: Lahman has no singles column. A staging model derives it as h - doubles - triples - hr.
+- `sb`: fangraphs.fielding.sb is steals against a catcher. That is a different stat, see sb_against.
+- `cs`: fangraphs.fielding.cs is runners caught by a catcher. See cs_by_catcher.
+- `ip`: Lahman stores outs (ipouts). A staging model converts to innings.
+
+### Rate
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `avg` | AVG | [Batting average](https://www.mlb.com/glossary/standard-stats/batting-average) | A player's hits divided by their at-bats. For pitchers, the batting average of opposing hitters. | `rate3` | `fangraphs.batting.avg`, `fangraphs.pitching.avg`, `lahman.pitching.baopp` |
+| `obp` | OBP | [On-base percentage](https://www.mlb.com/glossary/standard-stats/on-base-percentage) | How often a batter reaches base, calculated as (H + BB + HBP) / (AB + BB + HBP + SF). | `rate3` | `fangraphs.batting.obp` |
+| `slg` | SLG | [Slugging percentage](https://www.mlb.com/glossary/standard-stats/slugging-percentage) | Total bases divided by at-bats, so extra-base hits count for more. | `rate3` | `fangraphs.batting.slg` |
+| `ops` | OPS | [On-base plus slugging](https://www.mlb.com/glossary/standard-stats/on-base-plus-slugging) | OBP plus SLG. | `rate3` | `fangraphs.batting.ops` |
+| `iso` | ISO | [Isolated power](https://library.fangraphs.com/offense/iso/) | Slugging percentage minus batting average. Measures extra-base power. | `rate3` | `fangraphs.batting.iso` |
+| `babip` | BABIP | [Batting average on balls in play](https://library.fangraphs.com/offense/babip/) | Batting average counting only balls put in play, calculated as (H - HR) / (AB - SO - HR + SF). For pitchers, the same figure for batters they faced. | `rate3` | `fangraphs.batting.babip`, `fangraphs.pitching.babip` |
+| `bb_pct` | BB% | [Walk rate](https://library.fangraphs.com/offense/rate-stats/) | Walks divided by plate appearances. For pitchers, walks divided by batters faced. | `pct1` | `fangraphs.batting.bb_pct`, `fangraphs.pitching.bb_pct` |
+| `k_pct` | K% | [Strikeout rate](https://library.fangraphs.com/offense/rate-stats/) | Strikeouts divided by plate appearances. For pitchers, strikeouts divided by batters faced. | `pct1` | `fangraphs.batting.k_pct`, `fangraphs.pitching.k_pct` |
+| `bb_k` | BB/K | [Walk-to-strikeout ratio](https://library.fangraphs.com/offense/rate-stats/) | Walks divided by strikeouts. | `decimal2` | `fangraphs.batting.bb_per_k` |
+| `woba` | wOBA | [Weighted on-base average](https://library.fangraphs.com/offense/woba/) | An on-base average that weights each way of reaching base by its run value, scaled to look like OBP. | `rate3` | `fangraphs.batting.w_oba`, `statcast_batting_leaderboards.expected_stats.woba` |
+| `wrc_plus` | wRC+ | [Weighted runs created plus](https://library.fangraphs.com/offense/wrc/) | Total offensive value per plate appearance, adjusted for park and league. 100 is league average and each point above is one percent better. | `index` | `fangraphs.batting.w_rc_plus` |
+| `ops_plus` | OPS+ | [OPS plus](https://www.baseball-reference.com/about/bat_glossary.shtml) | OPS adjusted for park and league, scaled so 100 is average. Baseball Reference's version, which is calculated differently from wRC+. | `index` | `baseball_reference_war.war_batting.ops_plus` |
+| `avg_plus` | AVG+ | [Batting average plus (needs review)](https://library.fangraphs.com/offense/rate-stats/) | Batting average relative to the league, scaled so 100 is average. All FanGraphs "plus" rates (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+) follow the same idea. | `index` | `fangraphs.batting.avg_plus`, `fangraphs.pitching.avg_plus` |
+| `era` | ERA | [Earned run average](https://www.mlb.com/glossary/standard-stats/earned-run-average) | Earned runs allowed per nine innings pitched. | `decimal2` | `fangraphs.pitching.era`, `lahman.pitching.era` |
+| `whip` | WHIP | [Walks plus hits per inning pitched](https://www.mlb.com/glossary/standard-stats/walks-and-hits-per-inning-pitched) | Walks plus hits allowed, divided by innings pitched. | `decimal2` | `fangraphs.pitching.whip` |
+| `k_9` | K/9 | [Strikeouts per nine innings](https://library.fangraphs.com/pitching/rate-stats/) | Strikeouts per nine innings pitched. | `decimal2` | `fangraphs.pitching.k_per_9` |
+| `bb_9` | BB/9 | [Walks per nine innings](https://library.fangraphs.com/pitching/rate-stats/) | Walks per nine innings pitched. | `decimal2` | `fangraphs.pitching.bb_per_9` |
+| `h_9` | H/9 | [Hits per nine innings](https://library.fangraphs.com/pitching/rate-stats/) | Hits allowed per nine innings pitched. | `decimal2` | `fangraphs.pitching.h_per_9` |
+| `hr_9` | HR/9 | [Home runs per nine innings](https://library.fangraphs.com/pitching/rate-stats/) | Home runs allowed per nine innings pitched. | `decimal2` | `fangraphs.pitching.hr_per_9` |
+| `k_bb` | K/BB | [Strikeout-to-walk ratio](https://library.fangraphs.com/pitching/rate-stats/) | Strikeouts divided by walks. | `decimal2` | `fangraphs.pitching.k_per_bb` |
+| `lob_pct` | LOB% | [Left on base percentage](https://library.fangraphs.com/pitching/lob/) | Share of baserunners a pitcher strands. | `pct1` | `fangraphs.pitching.lob_pct` |
+| `fip` | FIP | [Fielding independent pitching](https://library.fangraphs.com/pitching/fip/) | An ERA-scale estimate of pitcher performance using only strikeouts, walks, hit batters, and home runs. | `decimal2` | `fangraphs.pitching.fip` |
+| `xfip` | xFIP | [Expected fielding independent pitching](https://library.fangraphs.com/pitching/xfip/) | FIP with the pitcher's home runs replaced by the league-average rate per fly ball. | `decimal2` | `fangraphs.pitching.x_fip` |
+| `siera` | SIERA | [Skill-interactive ERA](https://library.fangraphs.com/pitching/siera/) | An ERA estimator that uses strikeouts, walks, and batted-ball mix, and accounts for how those interact. | `decimal2` | `fangraphs.pitching.siera` |
+| `tera` | tERA | [True average runs ERA](https://library.fangraphs.com/pitching/tera/) | ERA estimate based on the type and direction of each batted ball a pitcher allowed. | `decimal2` | `fangraphs.pitching.t_era` |
+| `xera` | xERA | [Expected ERA](https://www.mlb.com/glossary/statcast/expected-era) | ERA estimated from the quality of contact allowed (exit velocity and launch angle) plus walks and strikeouts, from Statcast. | `decimal2` | `fangraphs.pitching.x_era`, `statcast_pitching_leaderboards.expected_stats.xera` |
+| `era_minus` | ERA- | [ERA minus (needs review)](https://library.fangraphs.com/pitching/era-fip-xfip-/) | ERA adjusted for park and league, where 100 is average and lower is better. | `index` | `fangraphs.pitching.era_minus` |
+| `fip_minus` | FIP- | [FIP minus (needs review)](https://library.fangraphs.com/pitching/era-fip-xfip-/) | FIP adjusted for park and league, where 100 is average and lower is better. | `index` | `fangraphs.pitching.fip_minus` |
+| `era_plus` | ERA+ | [ERA plus](https://www.baseball-reference.com/about/pitch_glossary.shtml) | ERA adjusted for park and league, where 100 is average and higher is better. Baseball Reference's version. | `index` | `baseball_reference_war.war_pitching.era_plus` |
+| `era_minus_fip` | E-F | [ERA minus FIP](https://library.fangraphs.com/pitching/fip/) | The gap between a pitcher's ERA and FIP. A positive number means ERA is worse than FIP suggests. | `decimal2` | `fangraphs.pitching.era_minus_fip` |
+
+Notes:
+
+- `avg`: Lahman has no batting average column for batters. A staging model derives it as h / ab.
+- `bb_pct`: The live database was loaded under an older naming convention that wrote this column as bbx. Reload FanGraphs to get bb_pct.
+- `avg_plus`: The sibling columns (bb_pct_plus, k_pct_plus, obp_plus, slg_plus, iso_plus, babip_plus) are covered by the same definition. Add individual entries when a mart uses them.
+
+### Value
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `wraa` | wRAA | [Weighted runs above average](https://library.fangraphs.com/offense/wraa/) | Runs a batter contributed above a league-average hitter, based on wOBA. | `signed1` | `fangraphs.batting.w_raa` |
+| `wrc` | wRC | [Weighted runs created](https://library.fangraphs.com/offense/wrc/) | Runs a batter created, based on wOBA and plate appearances. | `int` | `fangraphs.batting.w_rc` |
+| `spd` | Spd | [Speed score](https://library.fangraphs.com/offense/spd/) | Bill James' speed score, from stolen base frequency and success, triples, runs scored, and double plays avoided. | `decimal1` | `fangraphs.batting.spd` |
+| `bsr` | BsR | [Base running runs (needs review)](https://library.fangraphs.com/offense/bsr/) | Runs above average from all base running: stolen bases (wSB), ultimate base running (UBR), and grounding into double plays (wGDP). | `signed1` | `fangraphs.batting.base_running` |
+| `wsb` | wSB | [Weighted stolen base runs (needs review)](https://library.fangraphs.com/offense/wsb/) | Runs above average from stolen bases and caught stealing. | `signed1` | `fangraphs.batting.w_bs_r` |
+| `ubr` | UBR | [Ultimate base running](https://library.fangraphs.com/offense/ubr/) | Runs above average from non-stolen-base running, such as taking extra bases on hits. | `signed1` | `fangraphs.batting.ubr` |
+| `wgdp` | wGDP | [Grounded into double play runs (needs review)](https://library.fangraphs.com/offense/wgdp/) | Runs above average from avoiding (or hitting into) double plays. | `signed1` | `fangraphs.batting.gdp_runs` |
+| `fwar` | fWAR | [Wins above replacement (FanGraphs)](https://library.fangraphs.com/misc/war/) | Wins a player added beyond a replacement-level player, using FanGraphs' method (wRC-based offense, UZR/DRS-based defense, FIP-based pitching). | `signed1` | `fangraphs.batting.war`, `fangraphs.pitching.war` |
+| `bwar` | bWAR | [Wins above replacement (Baseball Reference)](https://www.baseball-reference.com/about/war_explained.shtml) | Wins a player added beyond a replacement-level player, using Baseball Reference's method. | `signed1` | `baseball_reference_war.war_batting.war`, `baseball_reference_war.war_pitching.war` |
+| `bwar_off` | oWAR | [Offensive WAR (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | The part of bWAR from batting and base running, before the positional adjustment. | `signed1` | `baseball_reference_war.war_batting.war_off` |
+| `bwar_def` | dWAR | [Defensive WAR (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | The part of bWAR from fielding. | `signed1` | `baseball_reference_war.war_batting.war_def` |
+| `bwar_rep` | WAR_rep | [Replacement-level wins (Baseball Reference) (needs review)](https://www.baseball-reference.com/about/war_explained.shtml) | Wins credited for playing time against a replacement-level baseline, included in bWAR. | `signed1` | `baseball_reference_war.war_batting.war_rep`, `baseball_reference_war.war_pitching.war_rep` |
+| `bwar_waa` | WAA | [Wins above average (Baseball Reference)](https://www.baseball-reference.com/about/war_explained.shtml) | Wins above a league-average player, instead of a replacement-level one. | `signed1` | `baseball_reference_war.war_batting.waa`, `baseball_reference_war.war_pitching.waa` |
+| `bwar_runs_bat` | Rbat | [Batting runs (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_wraa.shtml) | Runs above average from hitting, used in bWAR. | `signed1` | `baseball_reference_war.war_batting.runs_bat` |
+| `bwar_runs_br` | Rbaser | [Base running runs (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_wraa.shtml) | Runs above average from base running, used in bWAR. | `signed1` | `baseball_reference_war.war_batting.runs_br` |
+| `bwar_runs_dp` | Rdp | [Double play runs (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_wraa.shtml) | Runs above average from avoiding grounding into double plays, used in bWAR. | `signed1` | `baseball_reference_war.war_batting.runs_dp` |
+| `bwar_runs_field` | Rfield | [Fielding runs (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_glossary.shtml) | Runs above average from fielding, used in bWAR. | `signed1` | `baseball_reference_war.war_batting.runs_field` |
+| `bwar_runs_position` | Rpos | [Positional adjustment runs (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | Runs credited or debited for the difficulty of the position played, used in bWAR. | `signed1` | `baseball_reference_war.war_batting.runs_position` |
+| `bwar_runs_replacement` | Rrep | [Replacement runs (Baseball Reference)](https://www.baseball-reference.com/about/war_explained.shtml) | Runs a replacement-level player would add over the same playing time, used in bWAR. | `signed1` | `baseball_reference_war.war_batting.runs_replacement` |
+| `bat_runs` | Batting | [Batting runs (FanGraphs) (needs review)](https://library.fangraphs.com/war/war-position-players/) | Runs above average from hitting and base running, the offense input to fWAR before the positional adjustment. | `signed1` | `fangraphs.batting.batting` |
+| `fld_runs` | Fielding | [Fielding runs (FanGraphs)](https://library.fangraphs.com/war/war-position-players/) | Runs above average from fielding, the defense input to fWAR. | `signed1` | `fangraphs.batting.fielding` |
+| `rep_runs` | Replacement | [Replacement runs (FanGraphs)](https://library.fangraphs.com/war/war-position-players/) | Runs added by playing time against a replacement-level baseline, an input to fWAR. | `signed1` | `fangraphs.batting.replacement` |
+| `pos_runs` | Positional | [Positional adjustment runs (FanGraphs)](https://library.fangraphs.com/war/war-position-players/) | Runs credited or debited for the difficulty of the position played, an input to fWAR. | `signed1` | `fangraphs.batting.positional` |
+| `lg_runs` | wLeague | [League adjustment runs (FanGraphs) (needs review)](https://library.fangraphs.com/war/war-position-players/) | Run adjustment that sets the league average to the right replacement baseline, an input to fWAR. | `signed1` | `fangraphs.batting.w_league` |
+| `off_runs` | False | [Offensive runs (FanGraphs)](https://library.fangraphs.com/war/war-position-players/) | Batting runs plus base running runs. | `signed1` | `fangraphs.batting.offense` |
+| `def_runs` | Def | [Defensive runs (FanGraphs)](https://library.fangraphs.com/war/war-position-players/) | Fielding runs plus the positional adjustment. | `signed1` | `fangraphs.batting.defense` |
+| `rar` | RAR | [Runs above replacement](https://library.fangraphs.com/misc/war/) | Runs a player added beyond a replacement-level player. WAR is RAR divided by the runs-per-win figure for the season. | `signed1` | `fangraphs.batting.rar`, `fangraphs.pitching.rar` |
+| `ra9_war` | RA9-WAR | [Runs allowed per nine WAR (needs review)](https://library.fangraphs.com/misc/war/) | Pitcher WAR computed from runs allowed per nine innings instead of FIP. | `signed1` | `fangraphs.pitching.ra9_wins` |
+
+Notes:
+
+- `wsb`: The loaded column comes from the FanGraphs API key wBsR. Confirm it is the stolen-base component before building a mart on it.
+- `fwar`: Not the same stat as bwar. The two use different run values, defense, and replacement levels.
+- `ra9_war`: The loaded column comes from the FanGraphs API key RA9-Wins. Confirm it is RA9-WAR before building a mart on it.
+
+### Situational
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `wpa` | WPA | [Win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the change in the team's win probability across a player's plate appearances (or batters faced). | `signed1` | `fangraphs.batting.wpa`, `fangraphs.pitching.wpa` |
+| `re24` | RE24 | [Run expectancy based on 24 base-out states](https://library.fangraphs.com/misc/re24/) | Runs a player added or cost, based on the change in run expectancy across the 24 base-out states. | `signed1` | `fangraphs.batting.re24`, `fangraphs.pitching.re24` |
+| `rew` | REW | [Run expectancy wins](https://library.fangraphs.com/misc/re24/) | RE24 converted to wins. | `signed1` | `fangraphs.batting.rew`, `fangraphs.pitching.rew` |
+| `p_li` | pLI | [Average leverage index](https://library.fangraphs.com/misc/li/) | How high-pressure the situations a player faced were on average. 1.0 is an average situation. | `decimal2` | `fangraphs.batting.p_li`, `fangraphs.pitching.p_li` |
+| `clutch` | Clutch | [Clutch](https://library.fangraphs.com/misc/clutch/) | How much better or worse a player performed in high-leverage situations than in a neutral context. | `decimal2` | `fangraphs.batting.clutch`, `fangraphs.pitching.clutch` |
+| `wpa_per_li` | WPA/LI | [Context-neutral win probability added (needs review)](https://library.fangraphs.com/misc/wpa/) | WPA divided by the leverage of each situation, which removes the effect of when the plays happened. | `signed1` | `fangraphs.batting.wpa_per_li`, `fangraphs.pitching.wpa_per_li` |
+| `gm_li` | gmLI | [Leverage index at game entry](https://library.fangraphs.com/misc/li/) | Average leverage index when a reliever enters the game. | `decimal2` | `fangraphs.pitching.gm_li` |
+
+### Batted ball
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `gb_pct` | GB% | [Ground ball rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play that are ground balls. For pitchers, ground balls induced. | `pct1` | `fangraphs.batting.gb_pct`, `fangraphs.pitching.gb_pct` |
+| `ld_pct` | LD% | [Line drive rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play that are line drives. | `pct1` | `fangraphs.batting.ld_pct`, `fangraphs.pitching.ld_pct` |
+| `fb_pct` | FB% | [Fly ball rate (needs review)](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play that are fly balls. FanGraphs also returns fastball usage under the similar name FB%1, which the loader names fastball_pct. | `pct1` | `fangraphs.batting.fb_pct`, `fangraphs.pitching.fb_pct` |
+| `gb_fb` | GB/FB | [Ground ball to fly ball ratio](https://library.fangraphs.com/offense/batted-ball/) | Ground balls divided by fly balls. | `decimal2` | `fangraphs.batting.gb_per_fb`, `fangraphs.pitching.gb_per_fb` |
+| `hr_fb` | HR/FB | [Home run per fly ball rate](https://library.fangraphs.com/offense/batted-ball/) | Share of fly balls that become home runs. | `pct1` | `fangraphs.batting.hr_per_fb`, `fangraphs.pitching.hr_per_fb` |
+| `iffb_pct` | IFFB% | [Infield fly ball rate](https://library.fangraphs.com/offense/batted-ball/) | Share of fly balls that are infield pop-ups. | `pct1` | `fangraphs.batting.iffb_pct`, `fangraphs.pitching.iffb_pct` |
+| `pull_pct` | Pull% | [Pull rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit to the pull side. | `pct1` | `fangraphs.batting.pull_pct`, `fangraphs.pitching.pull_pct` |
+| `cent_pct` | Cent% | [Center rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit to center field. | `pct1` | `fangraphs.batting.cent_pct`, `fangraphs.pitching.cent_pct` |
+| `oppo_pct` | Oppo% | [Opposite field rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit to the opposite field. | `pct1` | `fangraphs.batting.oppo_pct`, `fangraphs.pitching.oppo_pct` |
+| `soft_pct` | Soft% | [Soft contact rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit softly, per FanGraphs' (Inside Edge) contact classification. | `pct1` | `fangraphs.batting.soft_pct`, `fangraphs.pitching.soft_pct` |
+| `med_pct` | Med% | [Medium contact rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit with medium contact. | `pct1` | `fangraphs.batting.med_pct`, `fangraphs.pitching.med_pct` |
+| `hard_pct` | Hard% | [Hard contact rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit hard. | `pct1` | `fangraphs.batting.hard_pct`, `fangraphs.pitching.hard_pct` |
+
+### Plate discipline
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `o_swing_pct` | O-Swing% | [Chase rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of pitches outside the strike zone that the batter swings at. | `pct1` | `fangraphs.batting.o_swing_pct`, `fangraphs.pitching.o_swing_pct` |
+| `z_swing_pct` | Z-Swing% | [Zone swing rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of pitches inside the strike zone that the batter swings at. | `pct1` | `fangraphs.batting.z_swing_pct`, `fangraphs.pitching.z_swing_pct` |
+| `swing_pct` | Swing% | [Swing rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches the batter swings at. | `pct1` | `fangraphs.batting.swing_pct`, `fangraphs.pitching.swing_pct` |
+| `o_contact_pct` | O-Contact% | [Chase contact rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of swings at pitches outside the zone that make contact. | `pct1` | `fangraphs.batting.o_contact_pct`, `fangraphs.pitching.o_contact_pct` |
+| `z_contact_pct` | Z-Contact% | [Zone contact rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of swings at pitches inside the zone that make contact. | `pct1` | `fangraphs.batting.z_contact_pct`, `fangraphs.pitching.z_contact_pct` |
+| `contact_pct` | Contact% | [Contact rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of swings that make contact. | `pct1` | `fangraphs.batting.contact_pct`, `fangraphs.pitching.contact_pct` |
+| `zone_pct` | Zone% | [Zone rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of pitches thrown inside the strike zone. | `pct1` | `fangraphs.batting.zone_pct`, `fangraphs.pitching.zone_pct` |
+| `f_strike_pct` | F-Strike% | [First-pitch strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of plate appearances that begin with a strike. | `pct1` | `fangraphs.batting.f_strike_pct`, `fangraphs.pitching.f_strike_pct` |
+| `swstr_pct` | SwStr% | [Swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches that are swinging strikes. | `pct1` | `fangraphs.batting.sw_str_pct`, `fangraphs.pitching.sw_str_pct` |
+| `cstr_pct` | CStr% | [Called strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches that are called strikes. | `pct1` | `fangraphs.batting.c_str_pct`, `fangraphs.pitching.c_str_pct` |
+| `csw_pct` | CSW% | [Called plus swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Called strikes plus whiffs, divided by total pitches. | `pct1` | `fangraphs.batting.c_plus_sw_str_pct`, `fangraphs.pitching.c_plus_sw_str_pct` |
+
+### Pitch quality
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `stuff_plus` | Stuff+ | [Stuff plus (needs review)](https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/) | A model score for the physical quality of a pitcher's pitches (velocity, movement, release), where 100 is average. | `index` | `fangraphs.pitching.sp_stuff` |
+| `pitchingbot_overall` | PB Overall | [PitchingBot overall grade (needs review)](https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/) | Overall grade for a pitcher from the PitchingBot model, on a 20-80 scouting scale. | `int` | `fangraphs.pitching.pb_overall` |
+
+Notes:
+
+- `stuff_plus`: FanGraphs also publishes the sp_location and sp_pitching columns (Location+ and Pitching+). Add entries when a mart uses them.
+
+### Statcast
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `ev` | EV | [Average exit velocity](https://baseballsavant.mlb.com/csv-docs) | Average speed of the ball off the bat on batted balls, in mph. | `mph1` | `statcast_batting_leaderboards.exit_velo_barrels.avg_hit_speed`, `statcast_pitching_leaderboards.exit_velo_barrels.avg_hit_speed`, `fangraphs.batting.ev`, `fangraphs.pitching.ev` |
+| `max_ev` | maxEV | [Maximum exit velocity](https://baseballsavant.mlb.com/csv-docs) | Hardest-hit ball of the season, in mph. | `mph1` | `statcast_batting_leaderboards.exit_velo_barrels.max_hit_speed`, `statcast_pitching_leaderboards.exit_velo_barrels.max_hit_speed`, `fangraphs.batting.max_ev`, `fangraphs.pitching.max_ev` |
+| `la` | LA | [Average launch angle](https://baseballsavant.mlb.com/csv-docs) | Average vertical angle of the ball off the bat, in degrees. | `degrees1` | `statcast_batting_leaderboards.exit_velo_barrels.avg_hit_angle`, `statcast_pitching_leaderboards.exit_velo_barrels.avg_hit_angle`, `fangraphs.batting.la`, `fangraphs.pitching.la` |
+| `ev50` | EV50 | [Average of the hardest 50% of batted balls (needs review)](https://baseballsavant.mlb.com/csv-docs) | Average exit velocity on a player's hardest-hit half of batted balls, in mph. | `mph1` | `statcast_batting_leaderboards.exit_velo_barrels.ev50`, `statcast_pitching_leaderboards.exit_velo_barrels.ev50` |
+| `ev_fbld` | FB/LD EV | [Average exit velocity on fly balls and line drives (needs review)](https://baseballsavant.mlb.com/csv-docs) | Average exit velocity on balls classified as fly balls or line drives, in mph. | `mph1` | `statcast_batting_leaderboards.exit_velo_barrels.fbld`, `statcast_pitching_leaderboards.exit_velo_barrels.fbld` |
+| `ev_gb` | GB EV | [Average exit velocity on ground balls (needs review)](https://baseballsavant.mlb.com/csv-docs) | Average exit velocity on ground balls, in mph. | `mph1` | `statcast_batting_leaderboards.exit_velo_barrels.gb`, `statcast_pitching_leaderboards.exit_velo_barrels.gb` |
+| `hard_hit_pct` | HardHit% | [Hard-hit rate](https://www.mlb.com/glossary/statcast/hard-hit-rate) | Share of batted balls hit at 95 mph or harder. | `pct1` | `statcast_batting_leaderboards.exit_velo_barrels.ev95percent`, `statcast_pitching_leaderboards.exit_velo_barrels.ev95percent`, `fangraphs.batting.hard_hit_pct`, `fangraphs.pitching.hard_hit_pct` |
+| `hard_hit` | HardHit | [Hard-hit balls](https://www.mlb.com/glossary/statcast/hard-hit-rate) | Count of batted balls hit at 95 mph or harder. | `int` | `statcast_batting_leaderboards.exit_velo_barrels.ev95plus`, `statcast_pitching_leaderboards.exit_velo_barrels.ev95plus`, `fangraphs.batting.hard_hit`, `fangraphs.pitching.hard_hit` |
+| `barrels` | Barrels | [Barrels](https://www.mlb.com/glossary/statcast/barrel) | Batted balls with the exit velocity and launch angle combination that historically produces at least a .500 average and 1.500 slugging. | `int` | `statcast_batting_leaderboards.exit_velo_barrels.barrels`, `statcast_pitching_leaderboards.exit_velo_barrels.barrels`, `fangraphs.batting.barrels`, `fangraphs.pitching.barrels` |
+| `barrel_pct` | Barrel% | [Barrel rate](https://www.mlb.com/glossary/statcast/barrel) | Barrels divided by batted ball events. | `pct1` | `statcast_batting_leaderboards.exit_velo_barrels.brl_percent`, `statcast_pitching_leaderboards.exit_velo_barrels.brl_percent`, `fangraphs.batting.barrel_pct`, `fangraphs.pitching.barrel_pct` |
+| `barrel_pa_pct` | Brl/PA | [Barrels per plate appearance (needs review)](https://www.mlb.com/glossary/statcast/barrel) | Barrels divided by plate appearances. | `pct1` | `statcast_batting_leaderboards.exit_velo_barrels.brl_pa`, `statcast_pitching_leaderboards.exit_velo_barrels.brl_pa` |
+| `sweet_spot_pct` | SwSp% | [Sweet spot rate](https://www.mlb.com/glossary/statcast/sweet-spot) | Share of batted balls with a launch angle between 8 and 32 degrees. | `pct1` | `statcast_batting_leaderboards.exit_velo_barrels.anglesweetspotpercent`, `statcast_pitching_leaderboards.exit_velo_barrels.anglesweetspotpercent` |
+| `bbe` | BBE | [Batted ball events (needs review)](https://baseballsavant.mlb.com/csv-docs) | Tracked batted balls (attempts) with exit velocity and launch angle. | `int` | `statcast_batting_leaderboards.exit_velo_barrels.attempts`, `statcast_pitching_leaderboards.exit_velo_barrels.attempts` |
+| `max_distance` | Max Dist | [Maximum hit distance](https://baseballsavant.mlb.com/csv-docs) | Longest batted ball distance of the season, in feet. | `feet0` | `statcast_batting_leaderboards.exit_velo_barrels.max_distance`, `statcast_pitching_leaderboards.exit_velo_barrels.max_distance` |
+| `avg_hr_distance` | Avg HR Dist | [Average home run distance](https://baseballsavant.mlb.com/csv-docs) | Average distance of home runs, in feet. | `feet0` | `statcast_batting_leaderboards.exit_velo_barrels.avg_hr_distance`, `statcast_pitching_leaderboards.exit_velo_barrels.avg_hr_distance` |
+| `xba` | xBA | [Expected batting average](https://www.mlb.com/glossary/statcast/expected-batting-average) | Batting average a batter should have, given the exit velocity and launch angle (and for some balls, sprint speed) of each batted ball. | `rate3` | `statcast_batting_leaderboards.expected_stats.est_ba`, `statcast_pitching_leaderboards.expected_stats.est_ba`, `fangraphs.batting.x_avg` |
+| `xslg` | xSLG | [Expected slugging percentage](https://www.mlb.com/glossary/statcast/expected-slugging-percentage) | Slugging percentage a batter should have, based on the quality of contact. | `rate3` | `statcast_batting_leaderboards.expected_stats.est_slg`, `statcast_pitching_leaderboards.expected_stats.est_slg`, `fangraphs.batting.x_slg` |
+| `xwoba` | xwOBA | [Expected weighted on-base average](https://www.mlb.com/glossary/statcast/expected-woba) | wOBA a batter should have, based on quality of contact plus actual walks and strikeouts. | `rate3` | `statcast_batting_leaderboards.expected_stats.est_woba`, `statcast_pitching_leaderboards.expected_stats.est_woba`, `fangraphs.batting.xw_oba` |
+| `xba_diff` | BA - xBA | [Batting average minus expected batting average (needs review)](https://www.mlb.com/glossary/statcast/expected-batting-average) | Actual batting average minus xBA. Positive means the player has outperformed his contact quality. | `rate3` | `statcast_batting_leaderboards.expected_stats.est_ba_minus_ba_diff`, `statcast_pitching_leaderboards.expected_stats.est_ba_minus_ba_diff` |
+| `xera_diff` | ERA - xERA | [ERA minus expected ERA](https://www.mlb.com/glossary/statcast/expected-era) | Actual ERA minus xERA. | `decimal2` | `statcast_pitching_leaderboards.expected_stats.era_minus_xera_diff` |
+| `sprint_speed` | Sprint Speed | [Sprint speed](https://www.mlb.com/glossary/statcast/sprint-speed) | Feet per second covered in a player's fastest one-second window on competitive runs. | `fps1` | `statcast_running_leaderboards.sprint_speed.sprint_speed` |
+| `bolts` | Bolts | [Bolts](https://www.mlb.com/glossary/statcast/sprint-speed) | Competitive runs at a sprint speed of 30 ft/s or faster. | `int` | `statcast_running_leaderboards.sprint_speed.bolts` |
+| `competitive_runs` | Comp Runs | [Competitive runs](https://www.mlb.com/glossary/statcast/sprint-speed) | Runs that count toward sprint speed (maximum effort, not routine). | `int` | `statcast_running_leaderboards.sprint_speed.competitive_runs` |
+| `hp_to_1b` | HP to 1B | [Home plate to first base time](https://baseballsavant.mlb.com/csv-docs) | Seconds for a right- or left-handed batter to reach first base on competitive runs. | `seconds2` | `statcast_running_leaderboards.sprint_speed.hp_to_1b` |
+| `avg_bat_speed` | Bat Speed | [Average bat speed](https://www.mlb.com/glossary/statcast/bat-speed) | Average speed of the sweet spot of the bat on competitive swings, in mph. | `mph1` | `statcast_batting_leaderboards.bat_tracking.avg_bat_speed`, `fangraphs.batting.avg_bat_speed` |
+| `swing_length` | Swing Length | [Average swing length](https://www.mlb.com/glossary/statcast/swing-length) | Average distance the head of the bat travels during a swing, in feet. | `decimal1` | `statcast_batting_leaderboards.bat_tracking.swing_length`, `fangraphs.batting.swing_length` |
+| `hard_swing_rate` | Fast Swing% | [Fast swing rate (needs review)](https://www.mlb.com/glossary/statcast/bat-speed) | Share of competitive swings at 75 mph or faster. | `pct1` | `statcast_batting_leaderboards.bat_tracking.hard_swing_rate` |
+| `squared_up_per_swing` | Squared-Up/Swing | [Squared-up rate per swing](https://www.mlb.com/glossary/statcast/squared-up) | Share of swings that square up the ball (contact at or near the best possible exit velocity for the swing). | `pct1` | `statcast_batting_leaderboards.bat_tracking.squared_up_per_swing` |
+| `squared_up_per_contact` | Squared-Up/Contact | [Squared-up rate per bat contact](https://www.mlb.com/glossary/statcast/squared-up) | Share of contacts that square up the ball. | `pct1` | `statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact` |
+| `blast_per_swing` | Blast/Swing | [Blast rate per swing](https://www.mlb.com/glossary/statcast/blast) | Share of swings that are blasts (squared-up and fast). | `pct1` | `statcast_batting_leaderboards.bat_tracking.blast_per_swing` |
+| `blast_per_contact` | Blast/Contact | [Blast rate per bat contact](https://www.mlb.com/glossary/statcast/blast) | Share of contacts that are blasts. | `pct1` | `statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact` |
+| `swords` | Swords | [Swords (needs review)](https://www.mlb.com/glossary/statcast/swords) | Swings where the batter misses by a wide margin, a measure of awkward swings. | `int` | `statcast_batting_leaderboards.bat_tracking.swords`, `fangraphs.batting.swords` |
+| `whiff_pct` | Whiff% | [Whiff rate](https://www.mlb.com/glossary/statcast/whiff-rate) | Share of swings that miss. | `pct1` | `statcast_batting_leaderboards.bat_tracking.whiff_per_swing` |
+
+Notes:
+
+- `xba_diff`: Despite the column name, Savant defines this as xBA minus BA. Check the sign before showing it.
+
+### Fielding
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `oaa` | OAA | [Outs above average](https://www.mlb.com/glossary/statcast/outs-above-average) | Outs a fielder converted beyond what an average fielder would, given the difficulty of each play. | `signed1` | `statcast_fielding_leaderboards.outs_above_average.outs_above_average`, `statcast_fielding_leaderboards.outfield_catch_prob.oaa`, `fangraphs.fielding.oaa` |
+| `fielding_runs_prevented` | FRP | [Fielding runs prevented (needs review)](https://www.mlb.com/glossary/statcast/outs-above-average) | Statcast's OAA converted into runs. | `signed1` | `statcast_fielding_leaderboards.outs_above_average.fielding_runs_prevented` |
+| `framing_runs` | Framing Runs | [Catcher framing runs (needs review)](https://www.mlb.com/glossary/statcast/catcher-framing) | Runs a catcher saved or cost by getting more or fewer strike calls than average on borderline pitches. | `signed1` | `statcast_fielding_leaderboards.catcher_framing.rv_tot`, `statcast_fielding_leaderboards.fielding_run_value.framing_runs`, `fangraphs.fielding.c_framing` |
+| `pop_time_2b` | Pop Time 2B | [Pop time to second base](https://www.mlb.com/glossary/statcast/pop-time) | Seconds from the pitch reaching the catcher's mitt to the ball reaching the second baseman's glove on steal attempts. | `seconds2` | `statcast_fielding_leaderboards.catcher_poptime.pop_2b_sba` |
+| `inn` | Inn | [Innings played in the field (needs review)](https://library.fangraphs.com/defense/) | Innings played at the position. | `ip` | `fangraphs.fielding.inn`, `baseball_reference_war.war_batting.inn` |
+| `po` | PO | [Putouts](https://www.mlb.com/glossary/standard-stats/putout) | Outs a fielder records by catching a ball, tagging a runner, or forcing a runner out. | `int` | `fangraphs.fielding.po` |
+| `a` | A | [Assists](https://www.mlb.com/glossary/standard-stats/assist) | Times a fielder throws or deflects the ball in a way that leads to an out. | `int` | `fangraphs.fielding.a` |
+| `e` | E | [Errors](https://www.mlb.com/glossary/standard-stats/error) | Misplays by a fielder that allow a batter or runner to advance when the play should have been made. | `int` | `fangraphs.fielding.e` |
+| `dp` | DP | [Double plays](https://www.mlb.com/glossary/standard-stats/double-play) | Double plays a fielder takes part in. | `int` | `fangraphs.fielding.dp` |
+| `fp` | FP | [Fielding percentage](https://www.mlb.com/glossary/standard-stats/fielding-percentage) | Chances handled without an error, calculated as (PO + A) / (PO + A + E). | `rate3` | `fangraphs.fielding.fp` |
+| `drs` | DRS | [Defensive runs saved](https://library.fangraphs.com/defense/drs/) | Runs a fielder saved or cost compared to an average fielder at the position, from Sports Info Solutions. | `signed1` | `fangraphs.fielding.drs` |
+| `uzr` | UZR | [Ultimate zone rating](https://library.fangraphs.com/defense/uzr/) | Runs a fielder saved or cost compared to an average fielder at the position, from range, arm, double plays, and errors. | `signed1` | `fangraphs.fielding.uzr` |
+| `uzr_150` | UZR/150 | [UZR per 150 games](https://library.fangraphs.com/defense/uzr/) | UZR scaled to 150 defensive games. | `signed1` | `fangraphs.fielding.uzr_per_150` |
+| `tz` | TZ | [Total zone (needs review)](https://library.fangraphs.com/defense/tz/) | Older play-by-play fielding runs estimate, used for seasons before UZR and DRS. | `signed1` | `fangraphs.fielding.tz` |
+| `rng_r` | RngR | [UZR range runs](https://library.fangraphs.com/defense/uzr/) | The range component of UZR. | `signed1` | `fangraphs.fielding.rng_r` |
+| `err_r` | ErrR | [UZR error runs](https://library.fangraphs.com/defense/uzr/) | The error component of UZR. | `signed1` | `fangraphs.fielding.err_r` |
+| `arm_runs` | ARM | [UZR outfield arm runs (needs review)](https://library.fangraphs.com/defense/uzr/) | The outfield arm component of UZR. | `signed1` | `fangraphs.fielding.arm` |
+| `dpr` | DPR | [UZR double play runs](https://library.fangraphs.com/defense/uzr/) | The double play component of UZR (for infielders). | `signed1` | `fangraphs.fielding.dpr` |
+| `rzr` | RZR | [Revised zone rating](https://library.fangraphs.com/defense/rzr/) | Share of balls hit into a fielder's zone that he turns into outs. | `rate3` | `fangraphs.fielding.rzr` |
+| `pb` | PB | [Passed balls](https://www.mlb.com/glossary/standard-stats/passed-ball) | Pitches a catcher should have caught that allow runners to advance. | `int` | `fangraphs.fielding.pb` |
+| `sb_against` | SB | [Stolen bases allowed (catcher)](https://www.mlb.com/glossary/standard-stats/stolen-base) | Stolen bases by opposing runners while this player was catching. | `int` | `fangraphs.fielding.sb` |
+| `cs_by_catcher` | CS | [Runners caught stealing (catcher)](https://www.mlb.com/glossary/standard-stats/caught-stealing) | Runners thrown out stealing while this player was catching. | `int` | `fangraphs.fielding.cs` |
+
+Notes:
+
+- `inn`: Baseball Reference reports innings at all positions combined, and the unit may differ. Verify before merging.
+
+## Column families not yet defined
+
+A mart that uses one of these columns needs a dictionary entry first.
+
+- **fangraphs_pitch_type_pfx** (`pfx_*, pfxv_*, pfxw_*, pfxaa_*, pfxsp_*`): PITCHf/x pitch-type columns on FanGraphs batting and pitching tables (usage, velocity, movement, run values, plate discipline by pitch type).
+- **fangraphs_pitch_type_pi** (`pi_*, piv_*, piw_*`): Pitch Info pitch-type columns on FanGraphs tables, the same idea as pfx_* from the Pitch Info feed.
+- **fangraphs_statcast_pitch_type** (`sc_*`): Statcast-era pitch-type plate discipline columns on FanGraphs tables.
+- **fangraphs_pitch_values** (`w_fb*, w_sl*, w_cb*, w_ch*, w_sf*, w_kn*, w_ct*, *_v (fb_v, sl_v, ...), c_*v`): Pitch-type run values (wFB, wSL, wCB, wCH, wSF and per-100 versions) and velocities (vFA, FBv and similar).
+- **fangraphs_pitchingbot_stuff** (`pb_*, sp_*`): PitchingBot (pb_*) and Stuff+ (sp_*) grades by pitch type. pb_overall is defined in stats. The rest are by pitch type.
+- **fangraphs_plus_rates** (`*_plus (except w_rc_plus, stuff/location/pitching plus)`): Park- and league-adjusted "plus" versions of rate stats (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+, LD%+, GB%+, and the pitching equivalents).
+- **fangraphs_fielding_frp** (`frp, *_frp, prob*, made*`): Fielding runs prevented components (FRP, BFRP, DFRP, TFRP, FFRP, AFRP, CFRP, RFRP) and ball-in-zone probability columns (prob0-prob100, made0-made100).
+- **fangraphs_umpire_reviews** (`b_review, b_overturned, p_review, c_review, as_c_review, w_*_review, *_correct_pct`): Challenge and review columns (B-Review, P-Review, C-Review and their overturned and correct rates).
+- **fangraphs_run_value_misc** (`dollars, *_tv, *_sv, *_v, tilt, attack_*, depth_*, distance_off_plate`): Other FanGraphs run-value and tracking columns (dollar value, pptv, cptv, bptv, dsv, btv, ebv, esv and their r_* versions, tilt, attack_angle, attack_direction, depth_in_box, distance_off_plate).
+- **statcast_percentile_ranks** (`statcast_*_leaderboards.percentile_ranks.*`): Baseball Savant percentile ranks (0-100) for hitters and pitchers. Each column is the percentile of the stat with the same name. They are rank, not a rate, so marts name them with a _pctile suffix.
+- **statcast_pitch_arsenal** (`pitch_arsenal_stats.*, pitch_arsenals.*, pitch_movement.*, active_spin.*`): Pitch arsenal statistics by pitch type (run value, usage, whiff rate, put-away rate, expected stats), plus average speed, spin, and break per pitch type.
+- **statcast_fielding_detail** (`outfield_catch_prob.*, outfield_directional_oaa.*, outfielder_jump.*, fielding_run_value.*, catcher_framing.*`): Savant fielding detail beyond OAA headline numbers (outfield catch probability by star rating, outfield directional OAA, outfielder jump, fielding run value breakdown, catcher framing by zone, arm strength).
+- **statcast_running_splits** (`running_splits.seconds_since_hit_*`): Time to reach each 5-foot mark after contact (running_splits.seconds_since_hit_000 through _090).
+- **bbref_war_pitching_detail** (`war_pitching.*`): Baseball Reference pitching WAR inputs (xRA, park factor, balls in play, leverage, replacement runs).
+- **lahman_other_tables** (`lahman.*`): Lahman tables that are not season stat lines (awards, all-star games, Hall of Fame, managers, parks, salaries, schools, post-season, fielding by position).
+
+## Game-level and pitch-level sources
+
+- **statcast_pitches** (`statcast_pitches.pitches`): One row per pitch from Baseball Savant (pitch type, release, movement, location, batted-ball outcome, win expectancy, bat tracking). Pitch-level drill-down is deferred.
+- **retrosheet_game_logs** (`retrosheet.game_logs`): One row per game with the score, linescore, starters, umpires, and team batting, pitching, and fielding totals.
+- **retrosheet_events** (`retrosheet_events.retrosheet_game_logs_{box,deduced,full}`): One row per play, parsed with Chadwick from Retrosheet event files, in three levels of data completeness.
+- **retrosheet_schedules** (`retrosheet_schedules.schedules`): Season schedules, one row per scheduled game.
+- **retrosheet_rosters** (`retrosheet_rosters.rosters`): Player, team, season, bats, throws, and position rows from Retrosheet rosters.
+- **retrosheet_umpires** (`retrosheet_umpires.umpires`): Umpire IDs and names by season.
+- **mlb_statsapi_schedules** (`mlb_statsapi_schedules.{schedules,schedules_linescore_innings,schedules_officials}`): One row per game from the MLB Stats API schedule endpoint, with a child table of inning-by-inning linescores and one of officials.
+- **baseball_reference_draft** (`baseball_reference_draft.draft_results`): Draft picks by year with signing bonus and career totals.
+- **chadwick_register** (`chadwick_register.people`): One row per person with IDs across systems, birth and death dates, and debut and final-game dates.

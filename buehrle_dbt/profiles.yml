@@ -1,0 +1,32 @@
+# dbt connection for buehrle. Lives in the repo so a fresh clone needs no
+# ~/.dbt/profiles.yml. The target follows BUEHRLE_BACKEND, the same switch the
+# loaders use (see loaders/dlt_utils.py).
+#
+# Run dbt through `uv run buehrle dbt <args>`: it resolves the paths below with
+# the loaders' own helpers and passes them in as env vars. The fallbacks here
+# only matter when dbt is run by hand from this directory.
+#
+# dbt reads and writes the same database the loaders write to. Sources are the
+# loader schemas; models land in the `staging`, `intermediate`, and `marts`
+# schemas (see macros/generate_schema_name.sql).
+
+buehrle_dbt:
+  target: "{{ env_var('BUEHRLE_BACKEND', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('BUEHRLE_DB', '../data/buehrle-raw.duckdb') }}"
+      threads: 1
+
+    ducklake:
+      type: duckdb
+      path: ':memory:'
+      database: ducklake
+      extensions: [ducklake, postgres]
+      attach:
+        - path: "ducklake:postgres:{{ env_var('BUEHRLE_DUCKLAKE_CATALOG', 'postgresql://buehrle:buehrle@localhost:5432/buehrle_ducklake') }}"
+          alias: ducklake
+          options:
+            DATA_PATH: "{{ env_var('BUEHRLE_DUCKLAKE_STORAGE', '../data/ducklake/') }}"
+            METADATA_SCHEMA: ducklake
+      threads: 1

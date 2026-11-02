@@ -16,7 +16,7 @@ Each source has a Python loader under [loaders/](loaders/) that uses [dlt](https
 | Lahman | [loaders/lahman/](loaders/lahman/) | Full Lahman release (from local CSVs) |
 | Chadwick Bureau | [loaders/chadwick/](loaders/chadwick/) | Player ID crosswalk |
 
-A dbt project lives under [buehrle_dbt/](buehrle_dbt/) and reads from the loader-produced schemas. It is not documented yet.
+A dbt project lives under [buehrle_dbt/](buehrle_dbt/) and builds dashboard-ready tables from the loader-produced schemas. Run it with `uv run buehrle dbt build`; see [buehrle_dbt/README.md](buehrle_dbt/README.md).
 
 ## Backends
 

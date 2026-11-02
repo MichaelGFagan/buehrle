@@ -13,7 +13,7 @@ Column names returned by the FanGraphs API are inconsistent and often contain ch
 | `3B` | `_3b` | Starts with digit |
 | `-WPA` | `neg_wpa` | Leading `-` rule would mis-apply |
 | `+WPA` | `pos_wpa` | Leading `+` not otherwise handled |
-| `FB%1` | `fb_pct` | Duplicate of `FB%`; trailing digit disambiguates in FanGraphs |
+| `FB%1` | `fastball_pct` | Fastball usage. `FB%` is fly ball rate and already normalizes to `fb_pct`, so this one needs its own name |
 | `C+SwStr%` | `c_plus_sw_str_pct` | Mixed rules would produce wrong result |
 | `CFraming` | `c_framing` | Consecutive-caps rule captures `CF` instead of splitting at `F` |
 | `WAROld` | `war_old` | Consecutive-caps rule captures `WARO` instead of splitting at `O` |
@@ -35,7 +35,7 @@ These lowercase prefixes are treated as namespace prefixes and separated with an
 - `sc` — Statcast data (e.g. `scH-Swing%` → `sc_h_swing_pct`)
 - `pi` — Pitch Info data (e.g. `piFA%` → `pi_fa_pct`)
 
-`Pitches` is not affected because the prefix check is case-sensitive (lowercase `pi` only).
+`Pitches` is not affected because the prefix check is case-sensitive (lowercase `pi` only). A prefix only counts when the next character is uppercase, so dlt's own columns such as `schema_name` are left alone.
 
 ### 3. Character substitutions
 

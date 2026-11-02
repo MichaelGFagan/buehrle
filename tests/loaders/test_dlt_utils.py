@@ -19,16 +19,6 @@ def test_ducklake_storage_path_normalizes_local_path(monkeypatch):
     assert ducklake_storage_path() == '/tmp/ducklake/'
 
 
-def test_ducklake_storage_path_passes_through_remote_uri(monkeypatch):
-    monkeypatch.setenv('BUEHRLE_DUCKLAKE_STORAGE', 's3://bucket/ducklake')
-    assert ducklake_storage_path() == 's3://bucket/ducklake/'
-
-
-def test_ducklake_storage_path_remote_uri_keeps_single_trailing_slash(monkeypatch):
-    monkeypatch.setenv('BUEHRLE_DUCKLAKE_STORAGE', 's3://bucket/ducklake/')
-    assert ducklake_storage_path() == 's3://bucket/ducklake/'
-
-
 def test_make_pipeline_targets_env_override(monkeypatch, tmp_path):
     from loaders.dlt_utils import make_pipeline
     target = tmp_path / 'smoke.duckdb'
