@@ -17,23 +17,49 @@ task dbt -- build                           # same thing through Task
 | Layer | Schema | Built as | Contents |
 |---|---|---|---|
 | staging | `staging` | view | One cleaned model per source table: raw columns renamed to dictionary names, typed, percentages as fractions. |
-| intermediate | `intermediate` | view | Joins and the player ID crosswalk through Chadwick. |
+| seeds | `seeds` | table | Small reference files kept in the repo. `team_ids` maps FanGraphs team IDs to Baseball Reference team codes. |
+| intermediate | `intermediate` | view | Joins and the player ID crosswalk. |
 | marts | `marts` | table | What dashboards read. |
 
-Marts so far: `players` (one row per FanGraphs player with IDs from every source), `batting_seasons` and `pitching_seasons` (one row per player, season, team, and season leg; FanGraphs is the base).
+Staging covers Baseball Reference, Chadwick, FanGraphs, Lahman, MLB Stats API, Retrosheet, and Statcast.
 
-Dashboards read marts only. Staging is generated for FanGraphs and written by hand for Chadwick. Only the source tables the current marts need are staged so far.
+Dashboards read marts only.
+
+## Batting marts
+
+Three marts show the data in the Baseball Reference "Standard Batting" table, plus FanGraphs WAR next to B-R WAR:
+
+| Mart | One row per |
+|---|---|
+| `batting_team_seasons` | player, season, and team |
+| `batting_seasons` | player and season. A player with several teams gets a total row (`2TM`, `3TM`, ...) |
+| `batting_careers` | player |
+
+They cover regular season rows with at least one plate appearance, including pitchers and the Negro Leagues (1920 to 1948). FanGraphs supplies the counting stats, wOBA, wRC+, and fWAR. Baseball Reference supplies bWAR, OPS+, and league. Total rows add the counting stats and both WAR values, then recompute the rate stats from the totals. OPS+ uses the league totals in `tob_lg` and `tb_lg`. wOBA and wRC+ are weighted averages of the team season values.
+
+Player IDs come from `int_player_crosswalk`, which uses Chadwick first. Chadwick has no FanGraphs ID for Negro League players, so `int_player_crosswalk__negro_leagues` matches them by season, team, and name (tier 1 is the full name, tier 2 is the last name). The match uses both batting and pitching rows. 2,054 players match (2,001 before pitching rows were added). 302 FanGraphs Negro League players have no match, so they have no bWAR, OPS+, or ERA+. `negro_leagues_unmatched` warns when that count is above 302.
+
+## Pitching marts
+
+Three marts show the data in the Baseball Reference "Standard Pitching" table, plus FanGraphs WAR next to B-R WAR. They follow the batting marts and use the same player IDs:
+
+| Mart | One row per |
+|---|---|
+| `pitching_team_seasons` | player, season, and team |
+| `pitching_seasons` | player and season. A player with several teams gets a total row (`2TM`, `3TM`, ...) |
+| `pitching_careers` | player |
+
+FanGraphs supplies the counting stats and FIP. B-R supplies bWAR, league, and ERA+. Total rows add outs, not `ip`, because `ip` uses .1 and .2 for thirds of an inning. They recompute rate stats from the totals. ERA+ is `100 * er_lg / er`, and FIP is the average of season FIP weighted by innings. The formulas are in `macros/pitching_totals.sql`. The B-R columns Pos, Awards, and GF are not included.
+
+`seeds/team_ids.csv` is a copy of `data/team_ids.csv`. The source file stops at 2025, so the 2026 rows copy 2025. If a team changes its name, code, or league, edit that row by hand in both files.
+
+Not included: the B-R "Pos" and "Awards" columns, postseason rows, and "162 Game Avg" values.
 
 ## Column names and descriptions
 
-Column names and descriptions come from `docs/data_dictionary/stats.yml`. Run `task dbt-generate` after changing the dictionary or a model. It regenerates the FanGraphs staging SQL and every `_models.yml`, and it fails when a model has a column the dictionary doesn't. To add a mart column, add the dictionary entry first, then the column to the model's final `select` (one column per line, so the generator can read it), then regenerate. Don't edit `_models.yml` or the generated staging SQL by hand; tests in `tests/dbt/` fail when they are stale.
+Column names and descriptions follow `docs/data_dictionary/stats.yml`. Staging models and their YAML files are edited by hand. Each model has its own YAML file next to its SQL.
 
 ## Before the first build
 
 FanGraphs data loaded before `FangraphsNamingConvention` was wired into the loader has the wrong column names (`bbx`, `w_r_cx`). Reload it with `uv run buehrle load fangraphs --full-history --full-refresh` before building. Staging fails with a "column not found" error otherwise.
 
-## Known gaps
-
-- `team` keeps FanGraphs' abbreviations (`KCR`, `SFG`). The team crosswalk comes with the team page.
-- Players who were traded mid-season have one row per team and no season-total row.
-- Fielding, Statcast, Baseball Reference, and Lahman stats are not in the marts yet.
