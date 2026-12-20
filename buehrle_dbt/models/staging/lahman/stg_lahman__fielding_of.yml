@@ -1,0 +1,12 @@
+version: 2
+
+models:
+- name: stg_lahman__fielding_of
+  description: Lahman Database FieldingOF.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+  - name: season
+    description: Season. The calendar year of the season.
+  - name: stint
+    description: Stint. Order of a player's stints with different teams within one season (1 is the first team). https://sabr.org/lahman-database/

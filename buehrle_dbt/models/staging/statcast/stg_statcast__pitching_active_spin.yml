@@ -1,0 +1,26 @@
+version: 2
+
+models:
+- name: stg_statcast__pitching_active_spin
+  description: Statcast pitching leaderboard, active spin. One row per entity_id, year, spin_type.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+        - spin_type
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: spin_type
+    data_tests:
+    - not_null
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+- name: stg_lahman__fielding_of_split
+  description: Lahman Database FieldingOFsplit.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: season
+    description: Season. The calendar year of the season.
+  - name: stint
+    description: Stint. Order of a player's stints with different teams within one season (1 is the first team). https://sabr.org/lahman-database/
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: gs
+    description: Games started (GS). Games in which the player was in the starting lineup (batters) or was the starting pitcher (pitchers). https://www.mlb.com/glossary/standard-stats/games-started
+  - name: po
+    description: Putouts (PO). Outs a fielder records by catching a ball, tagging a runner, or forcing a runner out. https://www.mlb.com/glossary/standard-stats/putout
+  - name: a
+    description: Assists (A). Times a fielder throws or deflects the ball in a way that leads to an out. https://www.mlb.com/glossary/standard-stats/assist
+  - name: e
+    description: Errors (E). Misplays by a fielder that allow a batter or runner to advance when the play should have been made. https://www.mlb.com/glossary/standard-stats/error
+  - name: dp
+    description: Double plays (DP). Double plays a fielder takes part in. https://www.mlb.com/glossary/standard-stats/double-play
+  - name: pb
+    description: Passed balls (PB). Pitches a catcher should have caught that allow runners to advance. https://www.mlb.com/glossary/standard-stats/passed-ball
+  - name: sb
+    description: Stolen bases (SB). Bases a runner advances on his own while the pitcher is delivering the ball. https://www.mlb.com/glossary/standard-stats/stolen-base
+  - name: cs
+    description: Caught stealing (CS). Times a runner is thrown out or tagged out while trying to steal. https://www.mlb.com/glossary/standard-stats/caught-stealing

@@ -1,0 +1,6 @@
+version: 2
+sources:
+- name: chadwick_register
+  schema: chadwick_register
+  tables:
+  - name: people

@@ -1,0 +1,55 @@
+version: 2
+
+models:
+- name: stg_baseball_reference__draft_results
+  description: "Baseball-Reference draft picks. One row per pick."
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - draft_year
+        - draft_type
+        - overall_pick
+  columns:
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+  - name: round
+    data_tests:
+    - not_null
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: draft_type
+    data_tests:
+    - not_null
+  - name: draft_year
+    data_tests:
+    - not_null
+  - name: overall_pick
+    data_tests:
+    - not_null
+  - name: round_pick
+    description: "Round pick. The pick number within the round. In the 1965 June draft, starting in the eighth round,teams received one pick for each A-ball team in their system. This means a team could have multiple picks in a single round. For presentation reasons, Baseball-Reference re-labeled the rounds to be the number of the selection made by a team. As a result, round_pick is null for those picks. Source: https://www.baseball-reference.com/draft/"
+    data_tests:
+    - not_null:
+        config:
+          where: not (draft_year = 1965 and draft_type = 'junreg' and try_cast(round as bigint) > 7)
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: ab
+    description: At-bats (AB). Plate appearances that do not end in a walk, hit-by-pitch, sacrifice, or interference. https://www.mlb.com/glossary/standard-stats/at-bats
+  - name: hr
+    description: Home runs (HR). Hits that allow the batter to circle the bases without a fielding error. For pitchers, home runs allowed. https://www.mlb.com/glossary/standard-stats/home-run
+  - name: ops
+    description: On-base plus slugging (OPS). OBP plus SLG. https://www.mlb.com/glossary/standard-stats/on-base-plus-slugging
+  - name: w
+    description: Wins (W). Pitcher wins. https://www.mlb.com/glossary/standard-stats/win
+  - name: l
+    description: Losses (L). Pitcher losses. https://www.mlb.com/glossary/standard-stats/loss
+  - name: era
+    description: Earned run average (ERA). Earned runs allowed per nine innings pitched. https://www.mlb.com/glossary/standard-stats/earned-run-average
+  - name: whip
+    description: Walks plus hits per inning pitched (WHIP). Walks plus hits allowed, divided by innings pitched. https://www.mlb.com/glossary/standard-stats/walks-and-hits-per-inning-pitched
+  - name: sv
+    description: Saves (SV). Games a relief pitcher finishes while protecting a lead under the official save rules. https://www.mlb.com/glossary/standard-stats/save

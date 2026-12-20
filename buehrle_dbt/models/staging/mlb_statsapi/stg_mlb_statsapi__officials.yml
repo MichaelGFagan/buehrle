@@ -1,0 +1,5 @@
+version: 2
+
+models:
+- name: stg_mlb_statsapi__officials
+  description: MLB Stats API game officials. One row per game and official.

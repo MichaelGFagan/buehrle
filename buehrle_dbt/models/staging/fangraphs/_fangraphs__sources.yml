@@ -1,0 +1,8 @@
+version: 2
+sources:
+- name: fangraphs
+  schema: fangraphs
+  tables:
+  - name: batting
+  - name: pitching
+  - name: fielding

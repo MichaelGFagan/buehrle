@@ -1,0 +1,18 @@
+version: 2
+
+models:
+- name: stg_lahman__teams_half
+  description: Lahman Database TeamsHalf.csv.
+  columns:
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: season
+    description: Season. The calendar year of the season.
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: w
+    description: Wins (W). Pitcher wins. https://www.mlb.com/glossary/standard-stats/win
+  - name: l
+    description: Losses (L). Pitcher losses. https://www.mlb.com/glossary/standard-stats/loss

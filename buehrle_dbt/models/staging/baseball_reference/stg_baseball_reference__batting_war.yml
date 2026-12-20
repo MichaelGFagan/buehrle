@@ -1,0 +1,65 @@
+version: 2
+
+models:
+- name: stg_baseball_reference__batting_war
+  description: Baseball-Reference WAR file for hitters. One row per player, season, and stint.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - bbref_id
+        - season
+        - stint
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: age
+    description: Age. The player's age during the season. FanGraphs and Baseball Reference use the age on June 30. https://library.fangraphs.com/
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: stint
+    description: Stint. Order of a player's stints with different teams within one season (1 is the first team). https://sabr.org/lahman-database/
+    data_tests:
+    - not_null
+  - name: pa
+    description: Plate appearances (PA). Completed trips to the plate, including walks, hit-by-pitches, sacrifices, and reaching on interference. https://www.mlb.com/glossary/standard-stats/plate-appearances
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: inn
+    description: Innings played in the field (Inn). Innings played at the position. https://library.fangraphs.com/defense/
+  - name: bwar_runs_bat
+    description: Batting runs (Baseball Reference) (Rbat). Runs above average from hitting, used in bWAR. https://www.baseball-reference.com/about/war_explained_wraa.shtml
+  - name: bwar_runs_br
+    description: Base running runs (Baseball Reference) (Rbaser). Runs above average from base running, used in bWAR. https://www.baseball-reference.com/about/war_explained_wraa.shtml
+  - name: bwar_runs_dp
+    description: Double play runs (Baseball Reference) (Rdp). Runs above average from avoiding grounding into double plays, used in bWAR. https://www.baseball-reference.com/about/war_explained_wraa.shtml
+  - name: bwar_runs_field
+    description: Fielding runs (Baseball Reference) (Rfield). Runs above average from fielding, used in bWAR. https://www.baseball-reference.com/about/war_explained_glossary.shtml
+  - name: bwar_runs_position
+    description: Positional adjustment runs (Baseball Reference) (Rpos). Runs credited or debited for the difficulty of the position played, used in bWAR. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_runs_replacement
+    description: Replacement runs (Baseball Reference) (Rrep). Runs a replacement-level player would add over the same playing time, used in bWAR. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_waa
+    description: Wins above average (Baseball Reference) (WAA). Wins above a league-average player, instead of a replacement-level one. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar
+    description: Wins above replacement (Baseball Reference) (bWAR). Wins a player added beyond a replacement-level player, using Baseball Reference's method. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_def
+    description: Defensive WAR (Baseball Reference) (dWAR). The part of bWAR from fielding. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_off
+    description: Offensive WAR (Baseball Reference) (oWAR). The part of bWAR from batting and base running, before the positional adjustment. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_rep
+    description: Replacement-level wins (Baseball Reference) (WAR_rep). Wins credited for playing time against a replacement-level baseline, included in bWAR. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: ops_plus
+    description: OPS plus (OPS+). OPS adjusted for park and league, scaled so 100 is average. Baseball Reference's version, which is calculated differently from wRC+. https://www.baseball-reference.com/about/bat_glossary.shtml

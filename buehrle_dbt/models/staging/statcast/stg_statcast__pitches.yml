@@ -1,0 +1,28 @@
+version: 2
+
+models:
+- name: stg_statcast__pitches
+  description: Statcast pitches. One row per pitch.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - game_pk
+        - at_bat_number
+        - pitch_number
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: game_pk
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: at_bat_number
+    data_tests:
+    - not_null
+  - name: pitch_number
+    data_tests:
+    - not_null
+  - name: swing_length
+    description: Average swing length (Swing Length). Average distance the head of the bat travels during a swing, in feet. https://www.mlb.com/glossary/statcast/swing-length

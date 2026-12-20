@@ -1,0 +1,8 @@
+version: 2
+
+models:
+- name: stg_lahman__series_post
+  description: Lahman Database SeriesPost.csv.
+  columns:
+  - name: season
+    description: Season. The calendar year of the season.

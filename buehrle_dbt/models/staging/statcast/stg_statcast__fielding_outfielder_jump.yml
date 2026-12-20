@@ -1,0 +1,20 @@
+version: 2
+
+models:
+- name: stg_statcast__fielding_outfielder_jump
+  description: Statcast fielding leaderboard, outfielder jump. One row per resp_fielder_id, year.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

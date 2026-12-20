@@ -1,0 +1,64 @@
+version: 2
+
+models:
+- name: stg_fangraphs__fielding
+  description: FanGraphs fielding leaderboard. One row per player, season, team, position, and season leg.
+  columns:
+  - name: fangraphs_id
+    description: FanGraphs player ID. FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: leg
+    description: Season leg (Leg). Which part of the season a stat line covers. REG is the regular season. WC, DS, CS, and WS are the wild card series, division series, league championship series, and World Series.
+  - name: season
+    description: Season. The calendar year of the season.
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: gs
+    description: Games started (GS). Games in which the player was in the starting lineup (batters) or was the starting pitcher (pitchers). https://www.mlb.com/glossary/standard-stats/games-started
+  - name: inn
+    description: Innings played in the field (Inn). Innings played at the position. https://library.fangraphs.com/defense/
+  - name: po
+    description: Putouts (PO). Outs a fielder records by catching a ball, tagging a runner, or forcing a runner out. https://www.mlb.com/glossary/standard-stats/putout
+  - name: a
+    description: Assists (A). Times a fielder throws or deflects the ball in a way that leads to an out. https://www.mlb.com/glossary/standard-stats/assist
+  - name: e
+    description: Errors (E). Misplays by a fielder that allow a batter or runner to advance when the play should have been made. https://www.mlb.com/glossary/standard-stats/error
+  - name: dp
+    description: Double plays (DP). Double plays a fielder takes part in. https://www.mlb.com/glossary/standard-stats/double-play
+  - name: sb_against
+    description: Stolen bases allowed (catcher) (SB). Stolen bases by opposing runners while this player was catching. https://www.mlb.com/glossary/standard-stats/stolen-base
+  - name: cs_by_catcher
+    description: Runners caught stealing (catcher) (CS). Runners thrown out stealing while this player was catching. https://www.mlb.com/glossary/standard-stats/caught-stealing
+  - name: pb
+    description: Passed balls (PB). Pitches a catcher should have caught that allow runners to advance. https://www.mlb.com/glossary/standard-stats/passed-ball
+  - name: fp
+    description: Fielding percentage (FP). Chances handled without an error, calculated as (PO + A) / (PO + A + E). https://www.mlb.com/glossary/standard-stats/fielding-percentage
+  - name: tz
+    description: Total zone (TZ). Older play-by-play fielding runs estimate, used for seasons before UZR and DRS. https://library.fangraphs.com/defense/tz/
+  - name: drs
+    description: Defensive runs saved (DRS). Runs a fielder saved or cost compared to an average fielder at the position, from Sports Info Solutions. https://library.fangraphs.com/defense/drs/
+  - name: rzr
+    description: Revised zone rating (RZR). Share of balls hit into a fielder's zone that he turns into outs. https://library.fangraphs.com/defense/rzr/
+  - name: arm_runs
+    description: UZR outfield arm runs (ARM). The outfield arm component of UZR. https://library.fangraphs.com/defense/uzr/
+  - name: dpr
+    description: UZR double play runs (DPR). The double play component of UZR (for infielders). https://library.fangraphs.com/defense/uzr/
+  - name: rng_r
+    description: UZR range runs (RngR). The range component of UZR. https://library.fangraphs.com/defense/uzr/
+  - name: err_r
+    description: UZR error runs (ErrR). The error component of UZR. https://library.fangraphs.com/defense/uzr/
+  - name: uzr
+    description: Ultimate zone rating (UZR). Runs a fielder saved or cost compared to an average fielder at the position, from range, arm, double plays, and errors. https://library.fangraphs.com/defense/uzr/
+  - name: uzr_150
+    description: UZR per 150 games (UZR/150). UZR scaled to 150 defensive games. https://library.fangraphs.com/defense/uzr/
+  - name: framing_runs
+    description: Catcher framing runs (Framing Runs). Runs a catcher saved or cost by getting more or fewer strike calls than average on borderline pitches. https://www.mlb.com/glossary/statcast/catcher-framing
+  - name: oaa
+    description: Outs above average (OAA). Outs a fielder converted beyond what an average fielder would, given the difficulty of each play. https://www.mlb.com/glossary/statcast/outs-above-average
+  - name: is_postseason
+    description: Postseason flag (Post). True when the stat line is from the postseason, false for the regular season.

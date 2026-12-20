@@ -1,0 +1,28 @@
+version: 2
+
+models:
+- name: stg_statcast__running_running_splits
+  description: Statcast running leaderboard, running splits. One row per player_id, year, split_type.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+        - split_type
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: bats
+    description: Bats. Which side of the plate the player bats from (L, R, or S for switch).
+  - name: split_type
+    data_tests:
+    - not_null
+  - name: age
+    description: Age. The player's age during the season. FanGraphs and Baseball Reference use the age on June 30. https://library.fangraphs.com/
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

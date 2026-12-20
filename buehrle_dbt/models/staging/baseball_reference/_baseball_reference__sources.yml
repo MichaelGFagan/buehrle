@@ -1,0 +1,11 @@
+version: 2
+sources:
+- name: baseball_reference_draft
+  schema: baseball_reference_draft
+  tables:
+  - name: draft_results
+- name: baseball_reference_war
+  schema: baseball_reference_war
+  tables:
+  - name: war_batting
+  - name: war_pitching

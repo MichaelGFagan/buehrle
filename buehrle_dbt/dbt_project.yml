@@ -37,3 +37,8 @@ models:
     marts:
       +materialized: table
       +schema: marts
+
+# Seeds hold small reference files kept in the repo.
+seeds:
+  buehrle_dbt:
+    +schema: seeds

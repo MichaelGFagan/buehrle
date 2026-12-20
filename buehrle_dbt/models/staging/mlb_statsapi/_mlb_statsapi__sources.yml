@@ -1,0 +1,8 @@
+version: 2
+sources:
+- name: mlb_statsapi_schedules
+  schema: mlb_statsapi_schedules
+  tables:
+  - name: schedules
+  - name: schedules_linescore_innings
+  - name: schedules_officials

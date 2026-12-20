@@ -1,0 +1,26 @@
+version: 2
+
+models:
+- name: stg_statcast__fielding_catcher_framing
+  description: Statcast fielding leaderboard, catcher framing. One row per id, year.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: pitches
+    description: Pitches seen or thrown (Pitches). Pitches seen by the batter, or thrown by the pitcher. https://library.fangraphs.com/offense/plate-discipline/
+  - name: framing_runs
+    description: Catcher framing runs (Framing Runs). Runs a catcher saved or cost by getting more or fewer strike calls than average on borderline pitches. https://www.mlb.com/glossary/statcast/catcher-framing
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

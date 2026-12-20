@@ -1,0 +1,29 @@
+version: 2
+
+models:
+- name: stg_retrosheet__rosters
+  description: Retrosheet team rosters. One row per player, team, and season.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - retro_id
+        - team
+        - season
+  columns:
+  - name: retro_id
+    description: Retrosheet player ID. Retrosheet's player ID, such as judga001. https://www.retrosheet.org/
+    data_tests:
+    - not_null
+  - name: bats
+    description: Bats. Which side of the plate the player bats from (L, R, or S for switch).
+  - name: throws
+    description: Throws. Which hand the player throws with (L or R).
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+    data_tests:
+    - not_null
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

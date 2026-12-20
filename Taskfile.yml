@@ -106,11 +106,6 @@ tasks:
     cmds:
       - uv run buehrle dbt {{.CLI_ARGS}}
 
-  dbt-generate:
-    desc: Regenerate dbt staging models and column descriptions from the data dictionary
-    cmds:
-      - uv run python buehrle_dbt/generate.py
-
   # ---------- data operations ----------
 
   state:

@@ -1,0 +1,30 @@
+version: 2
+
+models:
+- name: stg_statcast__fielding_fielding_run_value
+  description: Statcast fielding leaderboard, fielding run value. One row per id, year, position.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+        - field_position
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: field_position
+    data_tests:
+    - not_null
+  - name: arm_runs
+    description: UZR outfield arm runs (ARM). The outfield arm component of UZR. https://library.fangraphs.com/defense/uzr/
+  - name: framing_runs
+    description: Catcher framing runs (Framing Runs). Runs a catcher saved or cost by getting more or fewer strike calls than average on borderline pitches. https://www.mlb.com/glossary/statcast/catcher-framing
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

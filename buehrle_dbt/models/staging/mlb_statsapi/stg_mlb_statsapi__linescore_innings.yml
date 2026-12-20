@@ -1,0 +1,18 @@
+version: 2
+
+models:
+- name: stg_mlb_statsapi__linescore_innings
+  description: MLB Stats API linescores. One row per game and inning.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - game_pk
+        - inning_num
+  columns:
+  - name: game_pk
+    data_tests:
+    - not_null
+  - name: inning_num
+    data_tests:
+    - not_null

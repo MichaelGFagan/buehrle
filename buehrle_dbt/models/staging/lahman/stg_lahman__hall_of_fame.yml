@@ -1,0 +1,10 @@
+version: 2
+
+models:
+- name: stg_lahman__hall_of_fame
+  description: Lahman Database HallOfFame.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+  - name: season
+    description: Season. The calendar year of the season.

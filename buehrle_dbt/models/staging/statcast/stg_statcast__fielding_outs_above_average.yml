@@ -1,0 +1,28 @@
+version: 2
+
+models:
+- name: stg_statcast__fielding_outs_above_average
+  description: Statcast fielding leaderboard, outs above average. One row per player_id, year, position.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+        - field_position
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: fielding_runs_prevented
+    description: Fielding runs prevented (FRP). Statcast's OAA converted into runs. https://www.mlb.com/glossary/statcast/outs-above-average
+  - name: oaa
+    description: Outs above average (OAA). Outs a fielder converted beyond what an average fielder would, given the difficulty of each play. https://www.mlb.com/glossary/statcast/outs-above-average
+  - name: field_position
+    data_tests:
+    - not_null

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+- name: stg_statcast__batting_expected_stats
+  description: Statcast batting leaderboard, expected stats. One row per player_id, year.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: pa
+    description: Plate appearances (PA). Completed trips to the plate, including walks, hit-by-pitches, sacrifices, and reaching on interference. https://www.mlb.com/glossary/standard-stats/plate-appearances
+  - name: xba
+    description: Expected batting average (xBA). Batting average a batter should have, given the exit velocity and launch angle (and for some balls, sprint speed) of each batted ball. https://www.mlb.com/glossary/statcast/expected-batting-average
+  - name: xba_diff
+    description: Batting average minus expected batting average (BA - xBA). Actual batting average minus xBA. Positive means the player has outperformed his contact quality. https://www.mlb.com/glossary/statcast/expected-batting-average
+  - name: slg
+    description: Slugging percentage (SLG). Total bases divided by at-bats, so extra-base hits count for more. https://www.mlb.com/glossary/standard-stats/slugging-percentage
+  - name: xslg
+    description: Expected slugging percentage (xSLG). Slugging percentage a batter should have, based on the quality of contact. https://www.mlb.com/glossary/statcast/expected-slugging-percentage
+  - name: woba
+    description: Weighted on-base average (wOBA). An on-base average that weights each way of reaching base by its run value, scaled to look like OBP. https://library.fangraphs.com/offense/woba/
+  - name: xwoba
+    description: Expected weighted on-base average (xwOBA). wOBA a batter should have, based on quality of contact plus actual walks and strikeouts. https://www.mlb.com/glossary/statcast/expected-woba

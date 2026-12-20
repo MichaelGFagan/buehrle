@@ -1,0 +1,10 @@
+version: 2
+
+models:
+- name: stg_lahman__franchises
+  description: Lahman Database TeamsFranchises.csv.
+  columns:
+  - name: franchise_id
+    data_tests:
+    - not_null
+    - unique

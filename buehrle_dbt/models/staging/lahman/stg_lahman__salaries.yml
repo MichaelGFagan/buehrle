@@ -1,0 +1,14 @@
+version: 2
+
+models:
+- name: stg_lahman__salaries
+  description: Lahman Database Salaries.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: season
+    description: Season. The calendar year of the season.

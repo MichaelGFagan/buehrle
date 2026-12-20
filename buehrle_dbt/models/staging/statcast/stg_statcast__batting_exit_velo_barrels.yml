@@ -1,0 +1,50 @@
+version: 2
+
+models:
+- name: stg_statcast__batting_exit_velo_barrels
+  description: Statcast batting leaderboard, exit velo barrels. One row per player_id, year.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: bbe
+    description: Batted ball events (BBE). Tracked batted balls (attempts) with exit velocity and launch angle. https://baseballsavant.mlb.com/csv-docs
+  - name: la
+    description: Average launch angle (LA). Average vertical angle of the ball off the bat, in degrees. https://baseballsavant.mlb.com/csv-docs
+  - name: sweet_spot_pct
+    description: Sweet spot rate (SwSp%). Share of batted balls with a launch angle between 8 and 32 degrees. https://www.mlb.com/glossary/statcast/sweet-spot
+  - name: max_ev
+    description: Maximum exit velocity (maxEV). Hardest-hit ball of the season, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: ev
+    description: Average exit velocity (EV). Average speed of the ball off the bat on batted balls, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: ev50
+    description: Average of the hardest 50% of batted balls (EV50). Average exit velocity on a player's hardest-hit half of batted balls, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: ev_fbld
+    description: Average exit velocity on fly balls and line drives (FB/LD EV). Average exit velocity on balls classified as fly balls or line drives, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: ev_gb
+    description: Average exit velocity on ground balls (GB EV). Average exit velocity on ground balls, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: max_distance
+    description: Maximum hit distance (Max Dist). Longest batted ball distance of the season, in feet. https://baseballsavant.mlb.com/csv-docs
+  - name: avg_hr_distance
+    description: Average home run distance (Avg HR Dist). Average distance of home runs, in feet. https://baseballsavant.mlb.com/csv-docs
+  - name: hard_hit
+    description: Hard-hit balls (HardHit). Count of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: hard_hit_pct
+    description: Hard-hit rate (HardHit%). Share of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: barrels
+    description: Barrels. Batted balls with the exit velocity and launch angle combination that historically produces at least a .500 average and 1.500 slugging. https://www.mlb.com/glossary/statcast/barrel
+  - name: barrel_pct
+    description: Barrel rate (Barrel%). Barrels divided by batted ball events. https://www.mlb.com/glossary/statcast/barrel
+  - name: barrel_pa_pct
+    description: Barrels per plate appearance (Brl/PA). Barrels divided by plate appearances. https://www.mlb.com/glossary/statcast/barrel
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

@@ -1,0 +1,32 @@
+version: 2
+sources:
+- name: lahman
+  schema: lahman
+  tables:
+  - name: all_star_full
+  - name: appearances
+  - name: awards_managers
+  - name: awards_players
+  - name: award_shares_managers
+  - name: award_shares_players
+  - name: batting
+  - name: batting_post
+  - name: college_playing
+  - name: fielding
+  - name: fielding_of
+  - name: fielding_of_split
+  - name: fielding_post
+  - name: franchises
+  - name: hall_of_fame
+  - name: home_games
+  - name: managers
+  - name: managers_half
+  - name: parks
+  - name: people
+  - name: pitching
+  - name: pitching_post
+  - name: salaries
+  - name: schools
+  - name: series_post
+  - name: teams
+  - name: teams_half

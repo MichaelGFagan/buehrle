@@ -1,0 +1,20 @@
+version: 2
+
+models:
+- name: stg_lahman__managers
+  description: Lahman Database Managers.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: season
+    description: Season. The calendar year of the season.
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: w
+    description: Wins (W). Pitcher wins. https://www.mlb.com/glossary/standard-stats/win
+  - name: l
+    description: Losses (L). Pitcher losses. https://www.mlb.com/glossary/standard-stats/loss

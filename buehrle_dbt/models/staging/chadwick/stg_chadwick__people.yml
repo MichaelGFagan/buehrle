@@ -1,0 +1,24 @@
+version: 2
+
+models:
+- name: stg_chadwick__people
+  description: Chadwick Bureau register. One row per person, with that person's ID in each system.
+  columns:
+  - name: chadwick_person_key
+    description: Chadwick person key. The Chadwick Register's own permanent person key. Every other ID maps to it, so joins between sources go through it. https://github.com/chadwickbureau/register
+  - name: chadwick_uuid
+    data_tests:
+    - not_null
+    - unique
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: retro_id
+    description: Retrosheet player ID. Retrosheet's player ID, such as judga001. https://www.retrosheet.org/
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+  - name: fangraphs_id
+    description: FanGraphs player ID. FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+  - name: first_mlb_season
+    description: First MLB season (Debut). The first season in which the player appeared in a major league game.
+  - name: last_mlb_season
+    description: Last MLB season (Last). The most recent season in which the player appeared in a major league game.

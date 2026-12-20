@@ -1,0 +1,18 @@
+version: 2
+
+models:
+- name: stg_retrosheet__events_full
+  description: Retrosheet play-by-play events parsed by Chadwick cwevent from full event files. One row per event.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - game_id
+        - event_id
+  columns:
+  - name: game_id
+    data_tests:
+    - not_null
+  - name: event_id
+    data_tests:
+    - not_null

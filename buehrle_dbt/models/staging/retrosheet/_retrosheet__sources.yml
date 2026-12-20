@@ -1,0 +1,24 @@
+version: 2
+sources:
+- name: retrosheet
+  schema: retrosheet
+  tables:
+  - name: game_logs
+- name: retrosheet_rosters
+  schema: retrosheet_rosters
+  tables:
+  - name: rosters
+- name: retrosheet_schedules
+  schema: retrosheet_schedules
+  tables:
+  - name: schedules
+- name: retrosheet_umpires
+  schema: retrosheet_umpires
+  tables:
+  - name: umpires
+- name: retrosheet_events
+  schema: retrosheet_events
+  tables:
+  - name: retrosheet_game_logs_full
+  - name: retrosheet_game_logs_box
+  - name: retrosheet_game_logs_deduced

@@ -1,0 +1,40 @@
+version: 2
+sources:
+- name: statcast_pitches
+  schema: statcast_pitches
+  tables:
+  - name: pitches
+- name: statcast_batting_leaderboards
+  schema: statcast_batting_leaderboards
+  tables:
+  - name: exit_velo_barrels
+  - name: expected_stats
+  - name: percentile_ranks
+  - name: pitch_arsenal_stats
+  - name: bat_tracking
+- name: statcast_fielding_leaderboards
+  schema: statcast_fielding_leaderboards
+  tables:
+  - name: outs_above_average
+  - name: fielding_run_value
+  - name: outfield_directional_oaa
+  - name: outfield_catch_prob
+  - name: outfielder_jump
+  - name: catcher_poptime
+  - name: catcher_framing
+- name: statcast_pitching_leaderboards
+  schema: statcast_pitching_leaderboards
+  tables:
+  - name: exit_velo_barrels
+  - name: expected_stats
+  - name: percentile_ranks
+  - name: pitch_arsenals
+  - name: pitch_arsenal_stats
+  - name: pitch_movement
+  - name: active_spin
+  - name: bat_tracking
+- name: statcast_running_leaderboards
+  schema: statcast_running_leaderboards
+  tables:
+  - name: sprint_speed
+  - name: running_splits

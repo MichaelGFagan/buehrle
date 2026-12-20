@@ -1,0 +1,34 @@
+version: 2
+
+models:
+- name: stg_statcast__pitching_bat_tracking
+  description: Statcast pitching leaderboard, bat tracking. One row per id, year.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: avg_bat_speed
+    description: Average bat speed (Bat Speed). Average speed of the sweet spot of the bat on competitive swings, in mph. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: hard_swing_rate
+    description: Fast swing rate (Fast Swing%). Share of competitive swings at 75 mph or faster. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: squared_up_per_swing
+    description: Squared-up rate per swing (Squared-Up/Swing). Share of swings that square up the ball (contact at or near the best possible exit velocity for the swing). https://www.mlb.com/glossary/statcast/squared-up
+  - name: blast_per_swing
+    description: Blast rate per swing (Blast/Swing). Share of swings that are blasts (squared-up and fast). https://www.mlb.com/glossary/statcast/blast
+  - name: swing_length
+    description: Average swing length (Swing Length). Average distance the head of the bat travels during a swing, in feet. https://www.mlb.com/glossary/statcast/swing-length
+  - name: swords
+    description: Swords. Swings where the batter misses by a wide margin, a measure of awkward swings. https://www.mlb.com/glossary/statcast/swords
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null

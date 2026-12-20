@@ -1,0 +1,10 @@
+version: 2
+
+models:
+- name: stg_lahman__schools
+  description: Lahman Database Schools.csv.
+  columns:
+  - name: school_id
+    data_tests:
+    - not_null
+    - unique

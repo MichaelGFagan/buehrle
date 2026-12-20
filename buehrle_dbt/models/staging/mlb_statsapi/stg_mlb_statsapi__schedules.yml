@@ -1,0 +1,12 @@
+version: 2
+
+models:
+- name: stg_mlb_statsapi__schedules
+  description: MLB Stats API schedule. One row per game.
+  columns:
+  - name: game_pk
+    data_tests:
+    - not_null
+    - unique
+  - name: season
+    description: Season. The calendar year of the season.

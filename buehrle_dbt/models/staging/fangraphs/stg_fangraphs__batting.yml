@@ -1,0 +1,220 @@
+version: 2
+
+models:
+- name: stg_fangraphs__batting
+  description: FanGraphs batting leaderboard. One row per player, season, FanGraphs team ID, and season leg. Two franchises can share an abbreviation in one season (such as the 1886 St. Louis teams), so the key uses teamid.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - fangraphs_id
+        - season
+        - teamid
+        - leg
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: fangraphs_id
+    description: FanGraphs player ID. FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+    data_tests:
+    - not_null
+  - name: bats
+    description: Bats. Which side of the plate the player bats from (L, R, or S for switch).
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+    data_tests:
+    - not_null
+  - name: leg
+    description: Season leg (Leg). Which part of the season a stat line covers. REG is the regular season. WC, DS, CS, and WS are the wild card series, division series, league championship series, and World Series.
+    data_tests:
+    - not_null
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: age
+    description: Age. The player's age during the season. FanGraphs and Baseball Reference use the age on June 30. https://library.fangraphs.com/
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: ab
+    description: At-bats (AB). Plate appearances that do not end in a walk, hit-by-pitch, sacrifice, or interference. https://www.mlb.com/glossary/standard-stats/at-bats
+  - name: pa
+    description: Plate appearances (PA). Completed trips to the plate, including walks, hit-by-pitches, sacrifices, and reaching on interference. https://www.mlb.com/glossary/standard-stats/plate-appearances
+  - name: h
+    description: Hits (H). Times a batter reaches base on a batted ball without an error or fielder's choice. For pitchers, hits allowed. https://www.mlb.com/glossary/standard-stats/hits
+  - name: singles
+    description: Singles (1B). Hits on which the batter reaches first base safely. Named in full because a column cannot start with a digit. https://www.mlb.com/glossary/standard-stats/single
+  - name: doubles
+    description: Doubles (2B). Hits on which the batter reaches second base safely. https://www.mlb.com/glossary/standard-stats/double
+  - name: triples
+    description: Triples (3B). Hits on which the batter reaches third base safely. https://www.mlb.com/glossary/standard-stats/triple
+  - name: hr
+    description: Home runs (HR). Hits that allow the batter to circle the bases without a fielding error. For pitchers, home runs allowed. https://www.mlb.com/glossary/standard-stats/home-run
+  - name: r
+    description: Runs (R). Times a player crosses home plate. For pitchers, all runs allowed (earned or not). https://www.mlb.com/glossary/standard-stats/runs
+  - name: rbi
+    description: Runs batted in (RBI). Runs that score because of a batter's plate appearance, such as a hit, walk with bases loaded, or sacrifice fly. https://www.mlb.com/glossary/standard-stats/runs-batted-in
+  - name: bb
+    description: Walks (BB). Plate appearances in which the batter is awarded first base after four balls (intentional walks included). For pitchers, walks allowed. https://www.mlb.com/glossary/standard-stats/walk
+  - name: ibb
+    description: Intentional walks (IBB). Walks issued deliberately by the defense. https://www.mlb.com/glossary/standard-stats/intentional-walk
+  - name: so
+    description: Strikeouts (SO). Plate appearances that end on a third strike. For pitchers, strikeouts recorded. https://www.mlb.com/glossary/standard-stats/strikeout
+  - name: hbp
+    description: Hit by pitch (HBP). Times a batter is awarded first base after being hit by a pitch. For pitchers, batters hit. https://www.mlb.com/glossary/standard-stats/hit-by-pitch
+  - name: sf
+    description: Sacrifice flies (SF). Fly outs that score a runner from third base. https://www.mlb.com/glossary/standard-stats/sacrifice-fly
+  - name: sh
+    description: Sacrifice hits (SH). Sacrifice bunts that advance a runner. https://www.mlb.com/glossary/standard-stats/sacrifice-bunt
+  - name: gdp
+    description: Grounded into double plays (GDP). Times a batter hits into a double play on a ground ball. https://www.mlb.com/glossary/standard-stats/grounded-into-double-play
+  - name: sb
+    description: Stolen bases (SB). Bases a runner advances on his own while the pitcher is delivering the ball. https://www.mlb.com/glossary/standard-stats/stolen-base
+  - name: cs
+    description: Caught stealing (CS). Times a runner is thrown out or tagged out while trying to steal. https://www.mlb.com/glossary/standard-stats/caught-stealing
+  - name: avg
+    description: Batting average (AVG). A player's hits divided by their at-bats. For pitchers, the batting average of opposing hitters. https://www.mlb.com/glossary/standard-stats/batting-average
+  - name: pitches
+    description: Pitches seen or thrown (Pitches). Pitches seen by the batter, or thrown by the pitcher. https://library.fangraphs.com/offense/plate-discipline/
+  - name: bb_pct
+    description: Walk rate (BB%). Walks divided by plate appearances. For pitchers, walks divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: k_pct
+    description: Strikeout rate (K%). Strikeouts divided by plate appearances. For pitchers, strikeouts divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_k
+    description: Walk-to-strikeout ratio (BB/K). Walks divided by strikeouts. https://library.fangraphs.com/offense/rate-stats/
+  - name: obp
+    description: On-base percentage (OBP). How often a batter reaches base, calculated as (H + BB + HBP) / (AB + BB + HBP + SF). https://www.mlb.com/glossary/standard-stats/on-base-percentage
+  - name: slg
+    description: Slugging percentage (SLG). Total bases divided by at-bats, so extra-base hits count for more. https://www.mlb.com/glossary/standard-stats/slugging-percentage
+  - name: ops
+    description: On-base plus slugging (OPS). OBP plus SLG. https://www.mlb.com/glossary/standard-stats/on-base-plus-slugging
+  - name: iso
+    description: Isolated power (ISO). Slugging percentage minus batting average. Measures extra-base power. https://library.fangraphs.com/offense/iso/
+  - name: babip
+    description: Batting average on balls in play (BABIP). Batting average counting only balls put in play, calculated as (H - HR) / (AB - SO - HR + SF). For pitchers, the same figure for batters they faced. https://library.fangraphs.com/offense/babip/
+  - name: gb_fb
+    description: Ground ball to fly ball ratio (GB/FB). Ground balls divided by fly balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: ld_pct
+    description: Line drive rate (LD%). Share of balls in play that are line drives. https://library.fangraphs.com/offense/batted-ball/
+  - name: gb_pct
+    description: Ground ball rate (GB%). Share of balls in play that are ground balls. For pitchers, ground balls induced. https://library.fangraphs.com/offense/batted-ball/
+  - name: fb_pct
+    description: Fly ball rate (FB%). Share of balls in play that are fly balls. FanGraphs also returns fastball usage under the similar name FB%1, which the loader names fastball_pct. https://library.fangraphs.com/offense/batted-ball/
+  - name: iffb_pct
+    description: Infield fly ball rate (IFFB%). Share of fly balls that are infield pop-ups. https://library.fangraphs.com/offense/batted-ball/
+  - name: hr_fb
+    description: Home run per fly ball rate (HR/FB). Share of fly balls that become home runs. https://library.fangraphs.com/offense/batted-ball/
+  - name: woba
+    description: Weighted on-base average (wOBA). An on-base average that weights each way of reaching base by its run value, scaled to look like OBP. https://library.fangraphs.com/offense/woba/
+  - name: wraa
+    description: Weighted runs above average (wRAA). Runs a batter contributed above a league-average hitter, based on wOBA. https://library.fangraphs.com/offense/wraa/
+  - name: wrc
+    description: Weighted runs created (wRC). Runs a batter created, based on wOBA and plate appearances. https://library.fangraphs.com/offense/wrc/
+  - name: bat_runs
+    description: Batting runs (FanGraphs) (Batting). Runs above average from hitting and base running, the offense input to fWAR before the positional adjustment. https://library.fangraphs.com/war/war-position-players/
+  - name: fld_runs
+    description: Fielding runs (FanGraphs) (Fielding). Runs above average from fielding, the defense input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: rep_runs
+    description: Replacement runs (FanGraphs) (Replacement). Runs added by playing time against a replacement-level baseline, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: pos_runs
+    description: Positional adjustment runs (FanGraphs) (Positional). Runs credited or debited for the difficulty of the position played, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: lg_runs
+    description: League adjustment runs (FanGraphs) (wLeague). Run adjustment that sets the league average to the right replacement baseline, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: def_runs
+    description: Defensive runs (FanGraphs) (Def). Fielding runs plus the positional adjustment. https://library.fangraphs.com/war/war-position-players/
+  - name: off_runs
+    description: Offensive runs (FanGraphs). Batting runs plus base running runs. https://library.fangraphs.com/war/war-position-players/
+  - name: rar
+    description: Runs above replacement (RAR). Runs a player added beyond a replacement-level player. WAR is RAR divided by the runs-per-win figure for the season. https://library.fangraphs.com/misc/war/
+  - name: fwar
+    description: Wins above replacement (FanGraphs) (fWAR). Wins a player added beyond a replacement-level player, using FanGraphs' method (wRC-based offense, UZR/DRS-based defense, FIP-based pitching). https://library.fangraphs.com/misc/war/
+  - name: bsr
+    description: 'Base running runs (BsR). Runs above average from all base running: stolen bases (wSB), ultimate base running (UBR), and grounding into double plays (wGDP). https://library.fangraphs.com/offense/bsr/'
+  - name: spd
+    description: Speed score (Spd). Bill James' speed score, from stolen base frequency and success, triples, runs scored, and double plays avoided. https://library.fangraphs.com/offense/spd/
+  - name: wrc_plus
+    description: Weighted runs created plus (wRC+). Total offensive value per plate appearance, adjusted for park and league. 100 is league average and each point above is one percent better. https://library.fangraphs.com/offense/wrc/
+  - name: wsb
+    description: Weighted stolen base runs (wSB). Runs above average from stolen bases and caught stealing. https://library.fangraphs.com/offense/wsb/
+  - name: wpa
+    description: Win probability added (WPA). Sum of the change in the team's win probability across a player's plate appearances (or batters faced). https://library.fangraphs.com/misc/wpa/
+  - name: re24
+    description: Run expectancy based on 24 base-out states (RE24). Runs a player added or cost, based on the change in run expectancy across the 24 base-out states. https://library.fangraphs.com/misc/re24/
+  - name: rew
+    description: Run expectancy wins (REW). RE24 converted to wins. https://library.fangraphs.com/misc/re24/
+  - name: p_li
+    description: Average leverage index (pLI). How high-pressure the situations a player faced were on average. 1.0 is an average situation. https://library.fangraphs.com/misc/li/
+  - name: wpa_per_li
+    description: Context-neutral win probability added (WPA/LI). WPA divided by the leverage of each situation, which removes the effect of when the plays happened. https://library.fangraphs.com/misc/wpa/
+  - name: clutch
+    description: Clutch. How much better or worse a player performed in high-leverage situations than in a neutral context. https://library.fangraphs.com/misc/clutch/
+  - name: o_swing_pct
+    description: Chase rate (O-Swing%). Share of pitches outside the strike zone that the batter swings at. https://library.fangraphs.com/offense/plate-discipline/
+  - name: z_swing_pct
+    description: Zone swing rate (Z-Swing%). Share of pitches inside the strike zone that the batter swings at. https://library.fangraphs.com/offense/plate-discipline/
+  - name: swing_pct
+    description: Swing rate (Swing%). Share of all pitches the batter swings at. https://library.fangraphs.com/offense/plate-discipline/
+  - name: o_contact_pct
+    description: Chase contact rate (O-Contact%). Share of swings at pitches outside the zone that make contact. https://library.fangraphs.com/offense/plate-discipline/
+  - name: z_contact_pct
+    description: Zone contact rate (Z-Contact%). Share of swings at pitches inside the zone that make contact. https://library.fangraphs.com/offense/plate-discipline/
+  - name: contact_pct
+    description: Contact rate (Contact%). Share of swings that make contact. https://library.fangraphs.com/offense/plate-discipline/
+  - name: zone_pct
+    description: Zone rate (Zone%). Share of pitches thrown inside the strike zone. https://library.fangraphs.com/offense/plate-discipline/
+  - name: f_strike_pct
+    description: First-pitch strike rate (F-Strike%). Share of plate appearances that begin with a strike. https://library.fangraphs.com/offense/plate-discipline/
+  - name: swstr_pct
+    description: Swinging strike rate (SwStr%). Share of all pitches that are swinging strikes. https://library.fangraphs.com/offense/plate-discipline/
+  - name: cstr_pct
+    description: Called strike rate (CStr%). Share of all pitches that are called strikes. https://library.fangraphs.com/offense/plate-discipline/
+  - name: csw_pct
+    description: Called plus swinging strike rate (CSW%). Called strikes plus whiffs, divided by total pitches. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pull_pct
+    description: Pull rate (Pull%). Share of balls in play hit to the pull side. https://library.fangraphs.com/offense/batted-ball/
+  - name: cent_pct
+    description: Center rate (Cent%). Share of balls in play hit to center field. https://library.fangraphs.com/offense/batted-ball/
+  - name: oppo_pct
+    description: Opposite field rate (Oppo%). Share of balls in play hit to the opposite field. https://library.fangraphs.com/offense/batted-ball/
+  - name: soft_pct
+    description: Soft contact rate (Soft%). Share of balls in play hit softly, per FanGraphs' (Inside Edge) contact classification. https://library.fangraphs.com/offense/batted-ball/
+  - name: med_pct
+    description: Medium contact rate (Med%). Share of balls in play hit with medium contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: hard_pct
+    description: Hard contact rate (Hard%). Share of balls in play hit hard. https://library.fangraphs.com/offense/batted-ball/
+  - name: ubr
+    description: Ultimate base running (UBR). Runs above average from non-stolen-base running, such as taking extra bases on hits. https://library.fangraphs.com/offense/ubr/
+  - name: wgdp
+    description: Grounded into double play runs (wGDP). Runs above average from avoiding (or hitting into) double plays. https://library.fangraphs.com/offense/wgdp/
+  - name: avg_plus
+    description: Batting average plus (AVG+). Batting average relative to the league, scaled so 100 is average. All FanGraphs "plus" rates (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+) follow the same idea. https://library.fangraphs.com/offense/rate-stats/
+  - name: xwoba
+    description: Expected weighted on-base average (xwOBA). wOBA a batter should have, based on quality of contact plus actual walks and strikeouts. https://www.mlb.com/glossary/statcast/expected-woba
+  - name: xba
+    description: Expected batting average (xBA). Batting average a batter should have, given the exit velocity and launch angle (and for some balls, sprint speed) of each batted ball. https://www.mlb.com/glossary/statcast/expected-batting-average
+  - name: xslg
+    description: Expected slugging percentage (xSLG). Slugging percentage a batter should have, based on the quality of contact. https://www.mlb.com/glossary/statcast/expected-slugging-percentage
+  - name: avg_bat_speed
+    description: Average bat speed (Bat Speed). Average speed of the sweet spot of the bat on competitive swings, in mph. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: swing_length
+    description: Average swing length (Swing Length). Average distance the head of the bat travels during a swing, in feet. https://www.mlb.com/glossary/statcast/swing-length
+  - name: swords
+    description: Swords. Swings where the batter misses by a wide margin, a measure of awkward swings. https://www.mlb.com/glossary/statcast/swords
+  - name: ev
+    description: Average exit velocity (EV). Average speed of the ball off the bat on batted balls, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: la
+    description: Average launch angle (LA). Average vertical angle of the ball off the bat, in degrees. https://baseballsavant.mlb.com/csv-docs
+  - name: barrels
+    description: Barrels. Batted balls with the exit velocity and launch angle combination that historically produces at least a .500 average and 1.500 slugging. https://www.mlb.com/glossary/statcast/barrel
+  - name: barrel_pct
+    description: Barrel rate (Barrel%). Barrels divided by batted ball events. https://www.mlb.com/glossary/statcast/barrel
+  - name: max_ev
+    description: Maximum exit velocity (maxEV). Hardest-hit ball of the season, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: hard_hit
+    description: Hard-hit balls (HardHit). Count of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: hard_hit_pct
+    description: Hard-hit rate (HardHit%). Share of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: is_postseason
+    description: Postseason flag (Post). True when the stat line is from the postseason, false for the regular season.

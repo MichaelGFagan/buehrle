@@ -1,0 +1,36 @@
+version: 2
+
+models:
+- name: stg_statcast__batting_percentile_ranks
+  description: Statcast batting leaderboard, percentile ranks. One row per player_id, year.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - mlbam_id
+        - season
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: xwoba
+    description: Expected weighted on-base average (xwOBA). wOBA a batter should have, based on quality of contact plus actual walks and strikeouts. https://www.mlb.com/glossary/statcast/expected-woba
+  - name: xba
+    description: Expected batting average (xBA). Batting average a batter should have, given the exit velocity and launch angle (and for some balls, sprint speed) of each batted ball. https://www.mlb.com/glossary/statcast/expected-batting-average
+  - name: xslg
+    description: Expected slugging percentage (xSLG). Slugging percentage a batter should have, based on the quality of contact. https://www.mlb.com/glossary/statcast/expected-slugging-percentage
+  - name: max_ev
+    description: Maximum exit velocity (maxEV). Hardest-hit ball of the season, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: sprint_speed
+    description: Sprint speed (Sprint Speed). Feet per second covered in a player's fastest one-second window on competitive runs. https://www.mlb.com/glossary/statcast/sprint-speed
+  - name: oaa
+    description: Outs above average (OAA). Outs a fielder converted beyond what an average fielder would, given the difficulty of each play. https://www.mlb.com/glossary/statcast/outs-above-average
+  - name: swing_length
+    description: Average swing length (Swing Length). Average distance the head of the bat travels during a swing, in feet. https://www.mlb.com/glossary/statcast/swing-length

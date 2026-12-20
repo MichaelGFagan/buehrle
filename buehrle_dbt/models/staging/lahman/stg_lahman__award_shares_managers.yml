@@ -1,0 +1,12 @@
+version: 2
+
+models:
+- name: stg_lahman__award_shares_managers
+  description: Lahman Database AwardsShareManagers.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: season
+    description: Season. The calendar year of the season.

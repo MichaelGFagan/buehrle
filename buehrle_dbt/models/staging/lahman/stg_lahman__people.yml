@@ -1,0 +1,19 @@
+version: 2
+
+models:
+- name: stg_lahman__people
+  description: Lahman Database People.csv.
+  columns:
+  - name: lahman_id
+    description: Lahman player ID. The Lahman database's playerID, such as judgeaa01. Usually equal to the Baseball Reference ID, but they are separate columns. https://sabr.org/lahman-database/
+    data_tests:
+    - not_null
+    - unique
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+  - name: retro_id
+    description: Retrosheet player ID. Retrosheet's player ID, such as judga001. https://www.retrosheet.org/
+  - name: bats
+    description: Bats. Which side of the plate the player bats from (L, R, or S for switch).
+  - name: throws
+    description: Throws. Which hand the player throws with (L or R).

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+- name: stg_baseball_reference__pitching_war
+  description: Baseball-Reference WAR file for pitchers. One row per player, season, and stint.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - bbref_id
+        - season
+        - stint
+  columns:
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+    data_tests:
+    - not_null
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: team
+    description: Team. Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: league
+    description: League (Lg). League of the stat line (AL, NL, or a historical league).
+  - name: age
+    description: Age. The player's age during the season. FanGraphs and Baseball Reference use the age on June 30. https://library.fangraphs.com/
+  - name: season
+    description: Season. The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: stint
+    description: Stint. Order of a player's stints with different teams within one season (1 is the first team). https://sabr.org/lahman-database/
+    data_tests:
+    - not_null
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: gs
+    description: Games started (GS). Games in which the player was in the starting lineup (batters) or was the starting pitcher (pitchers). https://www.mlb.com/glossary/standard-stats/games-started
+  - name: bwar
+    description: Wins above replacement (Baseball Reference) (bWAR). Wins a player added beyond a replacement-level player, using Baseball Reference's method. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_waa
+    description: Wins above average (Baseball Reference) (WAA). Wins above a league-average player, instead of a replacement-level one. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_rep
+    description: Replacement-level wins (Baseball Reference) (WAR_rep). Wins credited for playing time against a replacement-level baseline, included in bWAR. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: era_plus
+    description: ERA plus (ERA+). ERA adjusted for park and league, where 100 is average and higher is better. Baseball Reference's version. https://www.baseball-reference.com/about/pitch_glossary.shtml
