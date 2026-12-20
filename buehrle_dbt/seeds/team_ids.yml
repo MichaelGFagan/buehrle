@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+- name: team_ids
+  description: Team crosswalk. One row per team season, with the FanGraphs team ID and the Baseball Reference team code. Copied from data/team_ids.csv, which stops at 2025 in the source; 2026 rows copy 2025 and need a hand edit if a team changes its name, code, or league.
+  config:
+    column_types:
+      yearID: bigint
+      teamIDfg: bigint
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - yearID
+        - teamIDfg
+  columns:
+  - name: yearID
+    description: Season.
+    data_tests:
+    - not_null
+  - name: lgID
+    description: League code.
+  - name: teamID
+    description: Lahman team code.
+  - name: franchID
+    description: Lahman franchise code.
+  - name: teamIDfg
+    description: FanGraphs team ID.
+    data_tests:
+    - not_null
+  - name: teamIDBR
+    description: Baseball Reference team code.
+  - name: teamIDretro
+    description: Retrosheet team code.

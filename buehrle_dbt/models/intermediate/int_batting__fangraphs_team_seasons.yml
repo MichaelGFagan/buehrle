@@ -1,0 +1,24 @@
+version: 2
+
+models:
+- name: int_batting__fangraphs_team_seasons
+  description: FanGraphs regular season batting rows with at least one plate appearance. One row per player, season, and team. Team is the Baseball Reference team code.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - fangraphs_id
+        - season
+        - team
+  columns:
+  - name: fangraphs_id
+    data_tests:
+    - not_null
+  - name: chadwick_person_key
+    description: Chadwick person key. Empty for players that come from the Negro League crosswalk.
+  - name: bbref_id
+    description: Baseball Reference player ID. Empty when the crosswalk has no match.
+  - name: team
+    description: Baseball Reference team code, from the team_ids seed. Falls back to the FanGraphs code when the seed has no row.
+    data_tests:
+    - not_null

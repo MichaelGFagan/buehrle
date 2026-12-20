@@ -1,0 +1,83 @@
+version: 2
+
+models:
+- name: batting_careers
+  description: Baseball Reference Standard Batting career totals. One row per player, all seasons added together. Rate stats are recomputed from the totals.
+  columns:
+  - name: fangraphs_id
+    description: FanGraphs player ID. FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+    data_tests:
+    - not_null
+    - unique
+  - name: chadwick_person_key
+    description: Chadwick person key. The Chadwick Register's own permanent person key. Every other ID maps to it, so joins between sources go through it. https://github.com/chadwickbureau/register
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: retro_id
+    description: Retrosheet player ID. Retrosheet's player ID, such as judga001. https://www.retrosheet.org/
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: first_season
+    description: First season (First). The first season in which the player has a batting row.
+  - name: last_season
+    description: Last season (Last). The most recent season in which the player has a batting row.
+  - name: season_count
+    description: Season count (Seasons). Number of seasons in which the player has a batting row.
+  - name: g
+    description: Games (G). Games in which the player appeared. https://www.mlb.com/glossary/standard-stats/games-played
+  - name: pa
+    description: Plate appearances (PA). Completed trips to the plate, including walks, hit-by-pitches, sacrifices, and reaching on interference. https://www.mlb.com/glossary/standard-stats/plate-appearances
+  - name: ab
+    description: At-bats (AB). Plate appearances that do not end in a walk, hit-by-pitch, sacrifice, or interference. https://www.mlb.com/glossary/standard-stats/at-bats
+  - name: r
+    description: Runs (R). Times a player crosses home plate. For pitchers, all runs allowed (earned or not). https://www.mlb.com/glossary/standard-stats/runs
+  - name: h
+    description: Hits (H). Times a batter reaches base on a batted ball without an error or fielder's choice. For pitchers, hits allowed. https://www.mlb.com/glossary/standard-stats/hits
+  - name: doubles
+    description: Doubles (2B). Hits on which the batter reaches second base safely. https://www.mlb.com/glossary/standard-stats/double
+  - name: triples
+    description: Triples (3B). Hits on which the batter reaches third base safely. https://www.mlb.com/glossary/standard-stats/triple
+  - name: hr
+    description: Home runs (HR). Hits that allow the batter to circle the bases without a fielding error. For pitchers, home runs allowed. https://www.mlb.com/glossary/standard-stats/home-run
+  - name: rbi
+    description: Runs batted in (RBI). Runs that score because of a batter's plate appearance, such as a hit, walk with bases loaded, or sacrifice fly. https://www.mlb.com/glossary/standard-stats/runs-batted-in
+  - name: sb
+    description: Stolen bases (SB). Bases a runner advances on his own while the pitcher is delivering the ball. https://www.mlb.com/glossary/standard-stats/stolen-base
+  - name: cs
+    description: Caught stealing (CS). Times a runner is thrown out or tagged out while trying to steal. https://www.mlb.com/glossary/standard-stats/caught-stealing
+  - name: bb
+    description: Walks (BB). Plate appearances in which the batter is awarded first base after four balls (intentional walks included). For pitchers, walks allowed. https://www.mlb.com/glossary/standard-stats/walk
+  - name: so
+    description: Strikeouts (SO). Plate appearances that end on a third strike. For pitchers, strikeouts recorded. https://www.mlb.com/glossary/standard-stats/strikeout
+  - name: tb
+    description: Total bases (TB). Hits plus doubles, plus two times triples, plus three times home runs. A single counts one base, a double two, a triple three, and a home run four. https://www.mlb.com/glossary/standard-stats/total-bases
+  - name: gdp
+    description: Grounded into double plays (GDP). Times a batter hits into a double play on a ground ball. https://www.mlb.com/glossary/standard-stats/grounded-into-double-play
+  - name: hbp
+    description: Hit by pitch (HBP). Times a batter is awarded first base after being hit by a pitch. For pitchers, batters hit. https://www.mlb.com/glossary/standard-stats/hit-by-pitch
+  - name: sh
+    description: Sacrifice hits (SH). Sacrifice bunts that advance a runner. https://www.mlb.com/glossary/standard-stats/sacrifice-bunt
+  - name: sf
+    description: Sacrifice flies (SF). Fly outs that score a runner from third base. https://www.mlb.com/glossary/standard-stats/sacrifice-fly
+  - name: ibb
+    description: Intentional walks (IBB). Walks issued deliberately by the defense. https://www.mlb.com/glossary/standard-stats/intentional-walk
+  - name: avg
+    description: Batting average (AVG). A player's hits divided by their at-bats. For pitchers, the batting average of opposing hitters. https://www.mlb.com/glossary/standard-stats/batting-average
+  - name: obp
+    description: On-base percentage (OBP). How often a batter reaches base, calculated as (H + BB + HBP) / (AB + BB + HBP + SF). https://www.mlb.com/glossary/standard-stats/on-base-percentage
+  - name: slg
+    description: Slugging percentage (SLG). Total bases divided by at-bats, so extra-base hits count for more. https://www.mlb.com/glossary/standard-stats/slugging-percentage
+  - name: ops
+    description: On-base plus slugging (OPS). OBP plus SLG. https://www.mlb.com/glossary/standard-stats/on-base-plus-slugging
+  - name: ops_plus
+    description: OPS plus (OPS+). OPS adjusted for park and league, scaled so 100 is average. Baseball Reference's version, which is calculated differently from wRC+. https://www.baseball-reference.com/about/bat_glossary.shtml
+  - name: woba
+    description: Weighted on-base average (wOBA). An on-base average that weights each way of reaching base by its run value, scaled to look like OBP. https://library.fangraphs.com/offense/woba/
+  - name: wrc_plus
+    description: Weighted runs created plus (wRC+). Total offensive value per plate appearance, adjusted for park and league. 100 is league average and each point above is one percent better. https://library.fangraphs.com/offense/wrc/
+  - name: bwar
+    description: Wins above replacement (Baseball Reference) (bWAR). Wins a player added beyond a replacement-level player, using Baseball Reference's method. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: fwar
+    description: Wins above replacement (FanGraphs) (fWAR). Wins a player added beyond a replacement-level player, using FanGraphs' method (wRC-based offense, UZR/DRS-based defense, FIP-based pitching). https://library.fangraphs.com/misc/war/

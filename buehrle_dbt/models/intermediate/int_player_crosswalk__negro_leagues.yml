@@ -1,0 +1,24 @@
+version: 2
+
+models:
+- name: int_player_crosswalk__negro_leagues
+  description: Matches FanGraphs Negro League players (1920 to 1948, no MLBAM ID) to Baseball Reference players. A pair is a candidate when both players have a row for the same season and team. Tier 1 is an exact full-name match. Tier 2 is a last-name match for players with no tier 1 candidate. Only pairs that are unique on both sides match. One row per matched FanGraphs player.
+  columns:
+  - name: fangraphs_id
+    description: FanGraphs player ID. FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+    data_tests:
+    - not_null
+    - unique
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+    data_tests:
+    - not_null
+    - unique
+  - name: mlbam_id
+    description: MLBAM ID from the B-R WAR file. Empty for some players, such as Josh Gibson. https://baseballsavant.mlb.com/csv-docs
+  - name: match_tier
+    description: How the pair matched. 1 is an exact full-name match. 2 is a last-name match.
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: [1, 2]

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+- name: int_player_crosswalk
+  description: Player ID crosswalk. One row per player with a FanGraphs ID. Chadwick comes first. The Negro League crosswalk fills in only when Chadwick has no FanGraphs ID for the B-R player.
+  columns:
+  - name: chadwick_person_key
+    description: Chadwick person key. The Chadwick Register's own permanent person key. Empty for players that come from the Negro League crosswalk. https://github.com/chadwickbureau/register
+  - name: fangraphs_id
+    description: FanGraphs player ID. FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+    data_tests:
+    - not_null
+    - unique
+  - name: bbref_id
+    description: Baseball Reference player ID. Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+    data_tests:
+    - unique
+  - name: mlbam_id
+    description: MLBAM ID. MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: retro_id
+    description: Retrosheet player ID. Retrosheet's player ID, such as judga001. https://www.retrosheet.org/

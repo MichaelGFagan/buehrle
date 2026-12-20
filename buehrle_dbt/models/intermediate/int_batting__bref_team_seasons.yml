@@ -1,0 +1,24 @@
+version: 2
+
+models:
+- name: int_batting__bref_team_seasons
+  description: Baseball Reference batting WAR rows. One row per player, season, and team. Stints with the same team are added together.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - bbref_id
+        - season
+        - team
+  columns:
+  - name: bbref_id
+    data_tests:
+    - not_null
+  - name: league
+    description: League of the team. Baseball Reference code, including the Negro Leagues.
+  - name: bwar
+    description: Baseball Reference WAR, added across stints.
+  - name: tob_lg
+    description: League times on base, added across stints.
+  - name: tb_lg
+    description: League total bases, added across stints.
