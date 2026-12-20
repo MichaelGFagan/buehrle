@@ -1,3 +1,7 @@
+# Local instructions
+
+If `AGENTS.local.md` exists in the repo root, read it and follow it. It holds instructions for one machine and is not tracked by git.
+
 # Loader CLI conventions
 
 Loaders should default to a small/recent scope (e.g. current season) and require an explicit flag for a full backfill. This protects against accidentally hammering external APIs or producing large loads.
@@ -138,6 +142,8 @@ In practice, prefer `loaders.dlt_utils.to_arrow(df, primary_keys)`, which encaps
 ## Backends
 
 The destination backend is controlled by `BUEHRLE_BACKEND` (`duckdb` default | `ducklake`). All backend selection lives in `loaders/dlt_utils.py`; loaders, `cli.py`, and `run_loader` need no changes when switching backends.
+
+`loaders/dlt_utils.py` loads the repo's untracked `.env` when it is imported, so `BUEHRLE_BACKEND=ducklake` in `.env` makes DuckLake the default on that machine. Shell variables win over `.env`. Tests clear these variables (see `tests/conftest.py`), so they always run against a throwaway DuckDB file.
 
 DuckLake-specific env vars (all optional - defaults point at the local Docker instance):
 - `BUEHRLE_DUCKLAKE_CATALOG` - Postgres DSN (default: `postgresql://buehrle:buehrle@localhost:5432/buehrle_ducklake`)

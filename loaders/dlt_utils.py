@@ -4,6 +4,15 @@ import dlt
 import polars as pl
 import pyarrow as pa
 from dlt.destinations.exceptions import DatabaseUndefinedRelation
+from dotenv import load_dotenv
+
+REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
+
+# Read the repo's untracked .env (e.g. BUEHRLE_BACKEND=ducklake) so a local
+# machine can change the default backend without exporting anything. Variables
+# already set in the shell win over .env values (override=False). Every resolve_*
+# function below reads os.environ at call time, so they all see these values.
+load_dotenv(os.path.join(REPO_ROOT, '.env'), override=False)
 
 DEFAULT_DB_PATH = os.path.join(os.path.dirname(__file__), '../data/buehrle-raw.duckdb')
 

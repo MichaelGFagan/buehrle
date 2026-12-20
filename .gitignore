@@ -8,4 +8,5 @@ MLB-StatsAPI/
 data/ducklake/
 deploy/
 .env
+AGENTS.local.md
 games/
