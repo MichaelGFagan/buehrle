@@ -47,7 +47,7 @@ def _event_files(season_dir: str, extensions: set[str]) -> list[str]:
 
 def _run_cwevent(year: int, season_dir: str, filenames: list[str]) -> pa.Table | None:
     result = subprocess.run(
-        ['cwevent', '-y', str(year), '-n', '-f', '0-63', '-x', '0-63', '-q'] + filenames,
+        ['cwevent', '-y', str(year), '-n', '-f', '0-63', '-x', '0-63', '-Q'] + filenames,
         cwd=season_dir,
         capture_output=True,
         text=True,
