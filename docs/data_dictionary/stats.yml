@@ -104,6 +104,38 @@ stats:
     format: text
     category: context
     sources: [baseball_reference_war.war_batting.lg_id, baseball_reference_war.war_pitching.lg_id, lahman.batting.lgid, lahman.pitching.lgid, lahman.teams.lgid]
+  team_count:
+    abbr: Tm#
+    name: Team count
+    definition: Number of teams the player batted or pitched for in the season.
+    format: int
+    category: context
+    sources: []
+    notes: Computed in the marts. A season with team_count above 1 shows team as 2TM, 3TM, and so on.
+  first_season:
+    abbr: First
+    name: First season
+    definition: The first season in which the player has a batting row.
+    format: id
+    category: context
+    sources: []
+    notes: Computed in the career mart.
+  last_season:
+    abbr: Last
+    name: Last season
+    definition: The most recent season in which the player has a batting row.
+    format: id
+    category: context
+    sources: []
+    notes: Computed in the career mart.
+  season_count:
+    abbr: Seasons
+    name: Season count
+    definition: Number of seasons in which the player has a batting row.
+    format: int
+    category: context
+    sources: []
+    notes: Computed in the career mart.
   stint:
     abbr: Stint
     name: Stint
@@ -132,7 +164,7 @@ stats:
     definition: The player's full name as FanGraphs shows it.
     format: text
     category: context
-    sources: [fangraphs.batting.name, fangraphs.pitching.name]
+    sources: [fangraphs.batting.name, fangraphs.pitching.name, fangraphs.fielding.name]
     notes: FanGraphs returns this as an HTML link, so staging strips the markup. Chadwick has name_first and name_last as a fallback.
   birth_date:
     abbr: Born
@@ -292,6 +324,16 @@ stats:
     category: counting
     roles: [batting, pitching]
     sources: [fangraphs.batting.bb, fangraphs.pitching.bb, lahman.batting.bb, lahman.pitching.bb, lahman.teams.bb]
+  tb:
+    abbr: TB
+    name: Total bases
+    definition: Hits plus doubles, plus two times triples, plus three times home runs. A single counts one base, a double two, a triple three, and a home run four.
+    url: https://www.mlb.com/glossary/standard-stats/total-bases
+    format: int
+    category: counting
+    roles: [batting]
+    sources: []
+    notes: Computed in the marts from hits and extra-base hits. No loader column holds it.
   ibb:
     abbr: IBB
     name: Intentional walks
@@ -496,6 +538,26 @@ stats:
     category: rate
     roles: [batting]
     sources: [baseball_reference_war.war_batting.ops_plus]
+  tob_lg:
+    abbr: TOB lg
+    name: League times on base
+    definition: Times on base (hits, walks, and hit-by-pitches) by the league's batters, scaled to the player's plate appearances. It is the league baseline in the OPS+ formula.
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: decimal1
+    category: value
+    roles: [batting]
+    sources: [baseball_reference_war.war_batting.tob_lg]
+    notes: Summed across a player's stints, seasons, and careers to recompute OPS+.
+  tb_lg:
+    abbr: TB lg
+    name: League total bases
+    definition: Total bases by the league's batters, scaled to the player's at-bats. It is the league slugging baseline in the OPS+ formula.
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: decimal1
+    category: value
+    roles: [batting]
+    sources: [baseball_reference_war.war_batting.tb_lg]
+    notes: Summed across a player's stints, seasons, and careers to recompute OPS+.
   avg_plus:
     abbr: AVG+
     name: Batting average plus
@@ -1115,6 +1177,51 @@ stats:
     category: counting
     roles: [pitching]
     sources: [fangraphs.pitching.tbf, lahman.pitching.bfp]
+  win_pct:
+    abbr: W-L%
+    name: Win-loss percentage
+    definition: Wins divided by wins plus losses.
+    url: https://www.baseball-reference.com/about/pitch_glossary.shtml
+    format: rate3
+    category: rate
+    roles: [pitching]
+    sources: []
+    notes: Computed in the marts from w and l.
+  bk:
+    abbr: BK
+    name: Balks
+    definition: Illegal pitching motions that let baserunners advance one base.
+    url: https://www.mlb.com/glossary/standard-stats/balk
+    format: int
+    category: counting
+    roles: [pitching]
+    sources: [fangraphs.pitching.bk]
+  wp:
+    abbr: WP
+    name: Wild pitches
+    definition: Pitches so far from the catcher's reach that a baserunner advances.
+    url: https://www.mlb.com/glossary/standard-stats/wild-pitch
+    format: int
+    category: counting
+    roles: [pitching]
+    sources: [fangraphs.pitching.wp]
+  er_lg:
+    abbr: ER(lg)
+    name: League earned runs
+    definition: Earned runs the average league pitcher would allow over the same innings, with a park adjustment. 100 * er_lg / er gives ERA+.
+    format: decimal1
+    category: context
+    sources: [baseball_reference_war.war_pitching.er_lg]
+    notes: Kept in the marts so season and career ERA+ can be computed from sums.
+  outs:
+    abbr: Outs
+    name: Outs recorded
+    definition: Innings pitched converted to outs (221.1 IP is 664 outs).
+    format: int
+    category: context
+    roles: [pitching]
+    sources: []
+    notes: Computed from ip. Used to add innings exactly, since ip uses .1 and .2 for thirds.
   era:
     abbr: ERA
     name: Earned run average

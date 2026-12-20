@@ -78,22 +78,34 @@ Sources: `chadwick_register.people.key_person`
 | `age` | Age | [Age](https://library.fangraphs.com/) | The player's age during the season. FanGraphs and Baseball Reference use the age on June 30. | `int` | `fangraphs.batting.age`, `fangraphs.pitching.age`, `baseball_reference_war.war_batting.age`, `baseball_reference_war.war_pitching.age`, `statcast_running_leaderboards.sprint_speed.age` |
 | `team` | Team | Team | Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk. | `text` | `fangraphs.batting.team`, `fangraphs.pitching.team`, `fangraphs.fielding.team`, `baseball_reference_war.war_batting.team_id`, `lahman.batting.teamid`, `statcast_running_leaderboards.sprint_speed.team` |
 | `league` | Lg | League | League of the stat line (AL, NL, or a historical league). | `text` | `baseball_reference_war.war_batting.lg_id`, `baseball_reference_war.war_pitching.lg_id`, `lahman.batting.lgid`, `lahman.pitching.lgid`, `lahman.teams.lgid` |
+| `team_count` | Tm# | Team count | Number of teams the player batted or pitched for in the season. | `int` | none |
+| `first_season` | First | First season | The first season in which the player has a batting row. | `id` | none |
+| `last_season` | Last | Last season | The most recent season in which the player has a batting row. | `id` | none |
+| `season_count` | Seasons | Season count | Number of seasons in which the player has a batting row. | `int` | none |
 | `stint` | Stint | [Stint](https://sabr.org/lahman-database/) | Order of a player's stints with different teams within one season (1 is the first team). | `int` | `baseball_reference_war.war_batting.stint_id`, `baseball_reference_war.war_pitching.stint_id`, `lahman.batting.stint`, `lahman.pitching.stint` |
 | `bats` | Bats | Bats | Which side of the plate the player bats from (L, R, or S for switch). | `text` | `fangraphs.batting.bats`, `lahman.people.bats`, `retrosheet_rosters.rosters.bats`, `statcast_running_leaderboards.running_splits.bat_side` |
 | `throws` | Throws | Throws | Which hand the player throws with (L or R). | `text` | `fangraphs.pitching.throws`, `lahman.people.throws`, `retrosheet_rosters.rosters.throws` |
-| `player_name` | Name | Player name | The player's full name as FanGraphs shows it. | `text` | `fangraphs.batting.name`, `fangraphs.pitching.name` |
+| `player_name` | Name | Player name | The player's full name as FanGraphs shows it. | `text` | `fangraphs.batting.name`, `fangraphs.pitching.name`, `fangraphs.fielding.name` |
 | `birth_date` | Born | Birth date | The player's date of birth. | `date` | none |
 | `first_mlb_season` | Debut | First MLB season | The first season in which the player appeared in a major league game. | `id` | `chadwick_register.people.mlb_played_first` |
 | `last_mlb_season` | Last | Last MLB season | The most recent season in which the player appeared in a major league game. | `id` | `chadwick_register.people.mlb_played_last` |
 | `leg` | Leg | Season leg | Which part of the season a stat line covers. REG is the regular season. WC, DS, CS, and WS are the wild card series, division series, league championship series, and World Series. | `text` | `fangraphs.batting.leg`, `fangraphs.pitching.leg`, `fangraphs.fielding.leg` |
 | `is_postseason` | Post | Postseason flag | True when the stat line is from the postseason, false for the regular season. | `text` | `fangraphs.batting.is_postseason`, `fangraphs.pitching.is_postseason`, `fangraphs.fielding.is_postseason` |
+| `er_lg` | ER(lg) | League earned runs | Earned runs the average league pitcher would allow over the same innings, with a park adjustment. 100 * er_lg / er gives ERA+. | `decimal1` | `baseball_reference_war.war_pitching.er_lg` |
+| `outs` | Outs | Outs recorded | Innings pitched converted to outs (221.1 IP is 664 outs). | `int` | none |
 
 Notes:
 
+- `team_count`: Computed in the marts. A season with team_count above 1 shows team as 2TM, 3TM, and so on.
+- `first_season`: Computed in the career mart.
+- `last_season`: Computed in the career mart.
+- `season_count`: Computed in the career mart.
 - `player_name`: FanGraphs returns this as an HTML link, so staging strips the markup. Chadwick has name_first and name_last as a fallback.
 - `birth_date`: Built from Chadwick birth_year, birth_month, and birth_day. It is null when any part is missing.
 - `leg`: Added by the FanGraphs loader, not returned by the FanGraphs API.
 - `is_postseason`: Added by the FanGraphs loader, not returned by the FanGraphs API.
+- `er_lg`: Kept in the marts so season and career ERA+ can be computed from sums.
+- `outs`: Computed from ip. Used to add innings exactly, since ip uses .1 and .2 for thirds.
 
 ### Counting
 
@@ -112,6 +124,7 @@ Notes:
 | `er` | ER | [Earned runs](https://www.mlb.com/glossary/standard-stats/earned-run) | Runs allowed that scored without the help of an error or passed ball. | `int` | `fangraphs.pitching.er`, `lahman.pitching.er` |
 | `rbi` | RBI | [Runs batted in](https://www.mlb.com/glossary/standard-stats/runs-batted-in) | Runs that score because of a batter's plate appearance, such as a hit, walk with bases loaded, or sacrifice fly. | `int` | `fangraphs.batting.rbi`, `lahman.batting.rbi` |
 | `bb` | BB | [Walks](https://www.mlb.com/glossary/standard-stats/walk) | Plate appearances in which the batter is awarded first base after four balls (intentional walks included). For pitchers, walks allowed. | `int` | `fangraphs.batting.bb`, `fangraphs.pitching.bb`, `lahman.batting.bb`, `lahman.pitching.bb`, `lahman.teams.bb` |
+| `tb` | TB | [Total bases](https://www.mlb.com/glossary/standard-stats/total-bases) | Hits plus doubles, plus two times triples, plus three times home runs. A single counts one base, a double two, a triple three, and a home run four. | `int` | none |
 | `ibb` | IBB | [Intentional walks](https://www.mlb.com/glossary/standard-stats/intentional-walk) | Walks issued deliberately by the defense. | `int` | `fangraphs.batting.ibb`, `fangraphs.pitching.ibb`, `lahman.batting.ibb`, `lahman.pitching.ibb` |
 | `so` | SO | [Strikeouts](https://www.mlb.com/glossary/standard-stats/strikeout) | Plate appearances that end on a third strike. For pitchers, strikeouts recorded. | `int` | `fangraphs.batting.so`, `fangraphs.pitching.so`, `lahman.batting.so`, `lahman.pitching.so`, `lahman.teams.so` |
 | `hbp` | HBP | [Hit by pitch](https://www.mlb.com/glossary/standard-stats/hit-by-pitch) | Times a batter is awarded first base after being hit by a pitch. For pitchers, batters hit. | `int` | `fangraphs.batting.hbp`, `fangraphs.pitching.hbp`, `lahman.batting.hbp`, `lahman.pitching.hbp` |
@@ -131,10 +144,13 @@ Notes:
 | `qs` | QS | [Quality starts](https://www.mlb.com/glossary/standard-stats/quality-start) | Starts in which the pitcher goes at least six innings and allows three or fewer earned runs. | `int` | `fangraphs.pitching.qs` |
 | `ip` | IP | [Innings pitched](https://www.mlb.com/glossary/standard-stats/innings-pitched) | Outs recorded by a pitcher divided by three, written with .1 and .2 for one and two extra outs. | `ip` | `fangraphs.pitching.ip`, `lahman.pitching.ipouts` |
 | `tbf` | TBF | [Total batters faced](https://www.mlb.com/glossary/standard-stats/batters-faced) | Number of plate appearances against a pitcher. | `int` | `fangraphs.pitching.tbf`, `lahman.pitching.bfp` |
+| `bk` | BK | [Balks](https://www.mlb.com/glossary/standard-stats/balk) | Illegal pitching motions that let baserunners advance one base. | `int` | `fangraphs.pitching.bk` |
+| `wp` | WP | [Wild pitches](https://www.mlb.com/glossary/standard-stats/wild-pitch) | Pitches so far from the catcher's reach that a baserunner advances. | `int` | `fangraphs.pitching.wp` |
 
 Notes:
 
 - `singles`: Lahman has no singles column. A staging model derives it as h - doubles - triples - hr.
+- `tb`: Computed in the marts from hits and extra-base hits. No loader column holds it.
 - `sb`: fangraphs.fielding.sb is steals against a catcher. That is a different stat, see sb_against.
 - `cs`: fangraphs.fielding.cs is runners caught by a catcher. See cs_by_catcher.
 - `ip`: Lahman stores outs (ipouts). A staging model converts to innings.
@@ -156,6 +172,7 @@ Notes:
 | `wrc_plus` | wRC+ | [Weighted runs created plus](https://library.fangraphs.com/offense/wrc/) | Total offensive value per plate appearance, adjusted for park and league. 100 is league average and each point above is one percent better. | `index` | `fangraphs.batting.w_rc_plus` |
 | `ops_plus` | OPS+ | [OPS plus](https://www.baseball-reference.com/about/bat_glossary.shtml) | OPS adjusted for park and league, scaled so 100 is average. Baseball Reference's version, which is calculated differently from wRC+. | `index` | `baseball_reference_war.war_batting.ops_plus` |
 | `avg_plus` | AVG+ | [Batting average plus (needs review)](https://library.fangraphs.com/offense/rate-stats/) | Batting average relative to the league, scaled so 100 is average. All FanGraphs "plus" rates (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+) follow the same idea. | `index` | `fangraphs.batting.avg_plus`, `fangraphs.pitching.avg_plus` |
+| `win_pct` | W-L% | [Win-loss percentage](https://www.baseball-reference.com/about/pitch_glossary.shtml) | Wins divided by wins plus losses. | `rate3` | none |
 | `era` | ERA | [Earned run average](https://www.mlb.com/glossary/standard-stats/earned-run-average) | Earned runs allowed per nine innings pitched. | `decimal2` | `fangraphs.pitching.era`, `lahman.pitching.era` |
 | `whip` | WHIP | [Walks plus hits per inning pitched](https://www.mlb.com/glossary/standard-stats/walks-and-hits-per-inning-pitched) | Walks plus hits allowed, divided by innings pitched. | `decimal2` | `fangraphs.pitching.whip` |
 | `k_9` | K/9 | [Strikeouts per nine innings](https://library.fangraphs.com/pitching/rate-stats/) | Strikeouts per nine innings pitched. | `decimal2` | `fangraphs.pitching.k_per_9` |
@@ -179,6 +196,7 @@ Notes:
 - `avg`: Lahman has no batting average column for batters. A staging model derives it as h / ab.
 - `bb_pct`: The live database was loaded under an older naming convention that wrote this column as bbx. Reload FanGraphs to get bb_pct.
 - `avg_plus`: The sibling columns (bb_pct_plus, k_pct_plus, obp_plus, slg_plus, iso_plus, babip_plus) are covered by the same definition. Add individual entries when a mart uses them.
+- `win_pct`: Computed in the marts from w and l.
 
 ### Value
 
@@ -186,6 +204,8 @@ Notes:
 |---|---|---|---|---|---|
 | `wraa` | wRAA | [Weighted runs above average](https://library.fangraphs.com/offense/wraa/) | Runs a batter contributed above a league-average hitter, based on wOBA. | `signed1` | `fangraphs.batting.w_raa` |
 | `wrc` | wRC | [Weighted runs created](https://library.fangraphs.com/offense/wrc/) | Runs a batter created, based on wOBA and plate appearances. | `int` | `fangraphs.batting.w_rc` |
+| `tob_lg` | TOB lg | [League times on base](https://www.baseball-reference.com/about/bat_glossary.shtml) | Times on base (hits, walks, and hit-by-pitches) by the league's batters, scaled to the player's plate appearances. It is the league baseline in the OPS+ formula. | `decimal1` | `baseball_reference_war.war_batting.tob_lg` |
+| `tb_lg` | TB lg | [League total bases](https://www.baseball-reference.com/about/bat_glossary.shtml) | Total bases by the league's batters, scaled to the player's at-bats. It is the league slugging baseline in the OPS+ formula. | `decimal1` | `baseball_reference_war.war_batting.tb_lg` |
 | `spd` | Spd | [Speed score](https://library.fangraphs.com/offense/spd/) | Bill James' speed score, from stolen base frequency and success, triples, runs scored, and double plays avoided. | `decimal1` | `fangraphs.batting.spd` |
 | `bsr` | BsR | [Base running runs (needs review)](https://library.fangraphs.com/offense/bsr/) | Runs above average from all base running: stolen bases (wSB), ultimate base running (UBR), and grounding into double plays (wGDP). | `signed1` | `fangraphs.batting.base_running` |
 | `wsb` | wSB | [Weighted stolen base runs (needs review)](https://library.fangraphs.com/offense/wsb/) | Runs above average from stolen bases and caught stealing. | `signed1` | `fangraphs.batting.w_bs_r` |
@@ -215,6 +235,8 @@ Notes:
 
 Notes:
 
+- `tob_lg`: Summed across a player's stints, seasons, and careers to recompute OPS+.
+- `tb_lg`: Summed across a player's stints, seasons, and careers to recompute OPS+.
 - `wsb`: The loaded column comes from the FanGraphs API key wBsR. Confirm it is the stolen-base component before building a mart on it.
 - `fwar`: Not the same stat as bwar. The two use different run values, defense, and replacement levels.
 - `ra9_war`: The loaded column comes from the FanGraphs API key RA9-Wins. Confirm it is RA9-WAR before building a mart on it.
