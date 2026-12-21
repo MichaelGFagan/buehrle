@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "dbt-duckdb>=1.10.1",
+    "discord-py>=2.4",
     "dlt[duckdb]>=1.24.0",
     "duckdb>=1.5.5", # match the DuckLake extension version to the duckdb CLI (v1.5.5)
     "pandas>=2.3.3",
@@ -25,7 +26,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["loaders"]
+packages = ["loaders", "discord_bot"]
 
 [tool.uv.sources]
 pybaseball = { git = "https://github.com/MichaelGFagan/pybaseball.git", rev = "413003a0c854b4a4bb64ff27fed915f4d995056e" }
