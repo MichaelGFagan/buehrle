@@ -97,14 +97,11 @@ These facts come from the local DuckLake data.
 
 - Show tables in a Discord code block, so the columns align.
 - Show rates (AVG, OBP, SLG) with three decimal places and no leading zero, for example `.312`.
-- Show ERA, FIP, SO/9, BB/9, and H/9 with two decimal places.
-- Show WAR with one decimal place.
+- Show ERA and FIP with two decimal places.
+- Show SO/9, BB/9, H/9, and WAR with one decimal place.
 - Discord messages have a limit of 2,000 characters.
-  A long career with 10 or more columns is longer than this limit.
-- Show a maximum of 10 seasons on one page. Add Previous and Next buttons to change the page.
-- Show the career row at the bottom of each page.
-- Use the `discord.ui.View` class of discord.py for the buttons.
-  After the view times out, disable the buttons.
+- Show all seasons in one message, with the career row at the bottom. Do not use pages.
+- If a message is longer than the limit, send the title as the message and the table as a `.txt` file.
 
 ## 7. Technical items
 
@@ -138,7 +135,7 @@ These facts come from the local DuckLake data.
 | `discord_bot/__main__.py` | Starts the bot |
 | `discord_bot/bot.py` | The Discord client and the three commands |
 | `discord_bot/queries.py` | SQL and name match. No Discord code |
-| `discord_bot/format.py` | Makes the text tables and the pages. No Discord code |
+| `discord_bot/format.py` | Makes the text tables. No Discord code |
 | `tests/discord_bot/` | Tests for `queries.py` and `format.py` |
 | `deploy/systemd/buehrle-discord-bot.service` | The systemd service |
 
@@ -152,8 +149,8 @@ Keep the Discord code in `bot.py` only. Then you can test the queries and the fo
 - Test that "griffey jr" matches "Ken Griffey Jr.".
 - Test that an input with digits only is used as an ID.
 - Test the sort by fWAR, and that a player who batted and pitched shows one time.
-- Test the pages: 27 seasons make 3 pages, and the career row is on each page.
-- Test that each page is shorter than 2,000 characters.
+- Test that 27 seasons fit in one message.
+- Test that a message over 2,000 characters becomes a file.
 - Test the `2TM` row for a player who changed teams in a season.
 
 ## 10. Open items

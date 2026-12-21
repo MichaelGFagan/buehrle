@@ -1,6 +1,5 @@
-"""Text tables and pages for Discord messages. No Discord code here."""
+"""Text tables for Discord messages. No Discord code here."""
 
-SEASONS_PER_PAGE = 10
 MESSAGE_LIMIT = 2000
 
 
@@ -40,9 +39,9 @@ COLUMNS = {
     'pitching': (
         ('G', 'g', _count),
         ('IP', 'ip', _one_decimal),
-        ('SO/9', 'k_9', _two_decimals),
-        ('BB/9', 'bb_9', _two_decimals),
-        ('H/9', 'h_9', _two_decimals),
+        ('SO/9', 'k_9', _one_decimal),
+        ('BB/9', 'bb_9', _one_decimal),
+        ('H/9', 'h_9', _one_decimal),
         ('ERA', 'era', _two_decimals),
         ('ERA+', 'era_plus', _count),
         ('FIP', 'fip', _two_decimals),
@@ -66,8 +65,8 @@ def format_player_list(players: list, match_count: int) -> str:
     return f'{header}\n```\n{body}\n```'.strip()
 
 
-def format_stat_pages(title: str, kind: str, season_rows: list[dict], career_row: dict | None) -> list[str]:
-    """One message per SEASONS_PER_PAGE seasons. The career row is on every page."""
+def format_stat_table(title: str, kind: str, season_rows: list[dict], career_row: dict | None) -> str:
+    """Every season in one table, with the career row at the bottom."""
     columns = COLUMNS[kind]
     header = ['Year', 'Team'] + [name for name, _, _ in columns]
 
@@ -77,7 +76,6 @@ def format_stat_pages(title: str, kind: str, season_rows: list[dict], career_row
     seasons = [cells(row, str(row['season']), row['team'] or '-') for row in season_rows]
     career = cells(career_row, 'Career', '') if career_row else None
 
-    # Widths cover every page, so columns stay put when the page changes.
     everything = [header, *seasons] + ([career] if career else [])
     widths = [max(len(line[index]) for line in everything) for index in range(len(header))]
 
@@ -86,13 +84,17 @@ def format_stat_pages(title: str, kind: str, season_rows: list[dict], career_row
         right = [value.rjust(width) for value, width in zip(values[2:], widths[2:])]
         return ' '.join(left + right).rstrip()
 
-    chunks = [seasons[start:start + SEASONS_PER_PAGE] for start in range(0, len(seasons), SEASONS_PER_PAGE)]
-    pages = []
-    for number, chunk in enumerate(chunks, start=1):
-        lines = [line(header)] + [line(values) for values in chunk]
-        if career:
-            lines += ['-' * len(line(header)), line(career)]
-        page_label = f'\nPage {number} of {len(chunks)}' if len(chunks) > 1 else ''
-        body = '\n'.join(lines)
-        pages.append(f'**{title}**\n```\n{body}\n```{page_label}')
-    return pages
+    lines = [line(header)] + [line(values) for values in seasons]
+    if career:
+        lines += ['-' * len(line(header)), line(career)]
+    body = '\n'.join(lines)
+    return f'**{title}**\n```\n{body}\n```'
+
+
+def split_long_message(message: str) -> tuple[str, str | None]:
+    """A message over the limit becomes its title plus the text of a .txt file."""
+    if len(message) <= MESSAGE_LIMIT:
+        return message, None
+    title = message.split('\n', 1)[0]
+    file_text = message.replace('**', '').replace('```\n', '').replace('\n```', '')
+    return title, file_text

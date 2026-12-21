@@ -1,20 +1,20 @@
 """The Discord client and the slash commands."""
 
 import asyncio
+import io
 import logging
 
 import discord
 from discord import app_commands
 
+from discord_bot.format import split_long_message
 from discord_bot.replies import player_reply, stats_reply
 from loaders.dlt_utils import open_read_connection
 
 logger = logging.getLogger(__name__)
 
-BUTTON_TIMEOUT_SECONDS = 300
 
-
-def _query(build_reply, *args) -> list[str]:
+def _query(build_reply, *args) -> str:
     """Run one reply builder on its own read-only connection."""
     con = open_read_connection()
     try:
@@ -23,59 +23,23 @@ def _query(build_reply, *args) -> list[str]:
         con.close()
 
 
-class Pages(discord.ui.View):
-    """Previous and Next buttons over a list of messages."""
-
-    def __init__(self, pages: list[str]):
-        super().__init__(timeout=BUTTON_TIMEOUT_SECONDS)
-        self.pages = pages
-        self.index = 0
-        self.message: discord.Message | None = None
-        self._update_buttons()
-
-    def _update_buttons(self):
-        self.previous_page.disabled = self.index == 0
-        self.next_page.disabled = self.index == len(self.pages) - 1
-
-    async def _show(self, interaction: discord.Interaction, index: int):
-        self.index = index
-        self._update_buttons()
-        await interaction.response.edit_message(content=self.pages[index], view=self)
-
-    @discord.ui.button(label='Previous')
-    async def previous_page(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._show(interaction, self.index - 1)
-
-    @discord.ui.button(label='Next')
-    async def next_page(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._show(interaction, self.index + 1)
-
-    async def on_timeout(self):
-        for item in self.children:
-            item.disabled = True
-        if self.message:
-            try:
-                await self.message.edit(view=self)
-            except discord.HTTPException:
-                logger.warning('Could not disable the page buttons', exc_info=True)
-
-
 async def _respond(interaction: discord.Interaction, build_reply, *args):
     # Discord drops a command that gets no answer in 3 seconds.
     await interaction.response.defer()
     try:
         # DuckDB blocks, so keep it off the event loop.
-        pages = await asyncio.to_thread(_query, build_reply, *args)
+        message = await asyncio.to_thread(_query, build_reply, *args)
     except Exception:
         logger.exception('Query failed')
         await interaction.followup.send('Something went wrong. Check the bot logs.')
         return
 
-    if len(pages) == 1:
-        await interaction.followup.send(pages[0])
+    content, file_text = split_long_message(message)
+    if file_text is None:
+        await interaction.followup.send(content)
         return
-    view = Pages(pages)
-    view.message = await interaction.followup.send(pages[0], view=view, wait=True)
+    attachment = discord.File(io.BytesIO(file_text.encode()), filename='stats.txt')
+    await interaction.followup.send(content, file=attachment)
 
 
 class StatsBot(discord.Client):

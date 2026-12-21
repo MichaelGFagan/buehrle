@@ -3,7 +3,7 @@
 import duckdb
 import pytest
 
-from discord_bot.format import MESSAGE_LIMIT, format_player_list
+from discord_bot.format import MESSAGE_LIMIT, format_player_list, split_long_message
 from discord_bot.queries import find_players
 from discord_bot.replies import player_reply, stats_reply
 
@@ -104,7 +104,7 @@ def test_player_list_caps_at_ten(con):
     for number in range(12):
         add_player(con, 'batting', str(number), f'John Smith{number}', [(2000, ['NYY'])], fwar=number)
 
-    [reply] = player_reply(con, 'john')
+    reply = player_reply(con, 'john')
 
     assert 'Showing 10 of 12 matches.' in reply
     assert 'John Smith11' in reply
@@ -122,33 +122,40 @@ def test_longest_player_list_fits_in_one_message(con):
 def test_digits_are_an_id(con):
     add_player(con, 'batting', '19755', 'Shohei Ohtani', [(2018, ['LAA'])])
 
-    assert 'Shohei Ohtani - batting (ID 19755)' in stats_reply(con, 'batting', ' 19755 ')[0]
-    assert stats_reply(con, 'batting', '999') == ['No player found.']
+    assert 'Shohei Ohtani - batting (ID 19755)' in stats_reply(con, 'batting', ' 19755 ')
+    assert stats_reply(con, 'batting', '999') == 'No player found.'
 
 
 def test_ambiguous_name_shows_list(named):
-    [reply] = stats_reply(named, 'batting', 'griffey')
+    reply = stats_reply(named, 'batting', 'griffey')
 
     assert 'ID 2' in reply and 'ID 3' in reply
     assert 'AVG' not in reply
 
 
-def test_pages(con):
+def test_long_career_is_one_message(con):
     add_player(con, 'batting', '1', 'Long Career', [(year, ['CHW']) for year in range(1990, 2017)])
 
-    pages = stats_reply(con, 'batting', 'long')
+    reply = stats_reply(con, 'batting', 'long')
 
-    assert len(pages) == 3
-    assert all('Career' in page for page in pages)
-    assert all(len(page) < MESSAGE_LIMIT for page in pages)
-    assert '1999' in pages[0] and '2000' not in pages[0]
-    assert 'Page 3 of 3' in pages[2]
+    assert '1990' in reply and '2016' in reply
+    assert 'Career' in reply
+    assert split_long_message(reply) == (reply, None)
+
+
+def test_message_over_the_limit_becomes_a_file():
+    message = '**Title**\n```\n' + 'x' * MESSAGE_LIMIT + '\n```'
+
+    content, file_text = split_long_message(message)
+
+    assert content == '**Title**'
+    assert file_text == 'Title\n' + 'x' * MESSAGE_LIMIT
 
 
 def test_one_season_has_no_career_row(con):
     add_player(con, 'batting', '1', 'Mike Trout', [(2012, ['LAA']), (2013, ['LAA'])])
 
-    [reply] = stats_reply(con, 'batting', 'trout', 2013)
+    reply = stats_reply(con, 'batting', 'trout', 2013)
 
     assert '2013' in reply and '2012' not in reply
     assert 'Career' not in reply
@@ -158,7 +165,7 @@ def test_one_season_has_no_career_row(con):
 def test_total_row_for_traded_player(con):
     add_player(con, 'pitching', '1', 'Traded Pitcher', [(2017, ['DET', 'HOU'])])
 
-    [reply] = stats_reply(con, 'pitching', 'traded')
+    reply = stats_reply(con, 'pitching', 'traded')
 
     assert '2TM' in reply
     assert 'DET' not in reply
@@ -168,5 +175,5 @@ def test_total_row_for_traded_player(con):
 def test_missing_stats_messages(con):
     add_player(con, 'pitching', '1', 'Only Pitcher', [(2017, ['DET'])])
 
-    assert stats_reply(con, 'batting', 'pitcher') == ['No batting stats for Only Pitcher.']
-    assert stats_reply(con, 'pitching', 'pitcher', 2001) == ['Only Pitcher did not pitch in 2001.']
+    assert stats_reply(con, 'batting', 'pitcher') == 'No batting stats for Only Pitcher.'
+    assert stats_reply(con, 'pitching', 'pitcher', 2001) == 'Only Pitcher did not pitch in 2001.'
