@@ -5,7 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "dbt-core>=1.12.8,<2",
     "dbt-duckdb>=1.10.1",
+    "dbt-metricflow[dbt-duckdb]>=0.16.0",
     "discord-py>=2.4",
     "dlt[duckdb]>=1.24.0",
     "duckdb>=1.5.5", # match the DuckLake extension version to the duckdb CLI (v1.5.5)
