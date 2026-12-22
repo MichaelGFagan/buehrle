@@ -91,6 +91,50 @@ def format_stat_table(title: str, kind: str, season_rows: list[dict], career_row
     return f'**{title}**\n```\n{body}\n```'
 
 
+def _innings(outs) -> str:
+    """Outs as innings in baseball notation: 664 is 221.1"""
+    return '-' if outs is None else f'{int(outs) // 3}.{int(outs) % 3}'
+
+
+_LEADER_FORMATS = {
+    'count': _count,
+    'rate3': _rate,
+    'one_decimal': _one_decimal,
+    'two_decimals': _two_decimals,
+    'innings': _innings,
+}
+
+
+def format_leaders(title: str, stat, rows: list[dict], single_season: bool, minimum: str | None) -> str:
+    """A ranked table. A rate stat also shows PA or IP, and the minimum below."""
+    header = ['#', 'Player', 'Year' if single_season else 'Years', stat.label.rsplit(' (', 1)[0]]
+    time_format = _count if stat.kind == 'batting' else _innings
+    if stat.minimum:
+        header.append('PA' if stat.kind == 'batting' else 'IP')
+
+    table = [header]
+    for row in rows:
+        first, last = row['first_season'], row['last_season']
+        years = str(first) if first == last else f'{first}-{last}'
+        cells = [str(row['rank']), row['player_name'], years, _LEADER_FORMATS[stat.format](row['value'])]
+        if stat.minimum:
+            cells.append(time_format(row['playing_time']))
+        table.append(cells)
+
+    widths = [max(len(line[index]) for line in table) for index in range(len(header))]
+
+    def line(values: list[str]) -> str:
+        cells = [
+            value.ljust(width) if index in (1, 2) else value.rjust(width)
+            for index, (value, width) in enumerate(zip(values, widths))
+        ]
+        return ' '.join(cells).rstrip()
+
+    body = '\n'.join(line(values) for values in table)
+    footer = f'\n{minimum}' if minimum else ''
+    return f'**{title}**\n```\n{body}\n```{footer}'
+
+
 def split_long_message(message: str) -> tuple[str, str | None]:
     """A message over the limit becomes its title plus the text of a .txt file."""
     if len(message) <= MESSAGE_LIMIT:

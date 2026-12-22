@@ -23,13 +23,13 @@ grouped as (
 )
 
 select
-    fangraphs_id,
+    grouped.fangraphs_id,
     chadwick_person_key,
     bbref_id,
     mlbam_id,
     retro_id,
     player_name,
-    season,
+    grouped.season,
     age,
     case when team_count = 1 then team_single else team_count || 'TM' end as team,
     league,
@@ -37,5 +37,10 @@ select
     g, pa, ab, r, h, doubles, triples, hr, rbi, sb, cs, bb, so, tb, gdp, hbp, sh, sf, ibb,
     {{ batting_rates() }},
     bwar,
-    fwar
+    fwar,
+    -- Totals that the leaderboard metrics add up.
+    tob_lg, tb_lg, woba_weighted, woba_weight, wrc_plus_weighted, wrc_plus_weight,
+    pa_minimum, pa_minimum_over_mlb, negro_league_ab
 from grouped
+left join {{ ref('batting_season_minimums') }} as minimums
+    using (fangraphs_id, season)

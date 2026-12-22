@@ -1,6 +1,374 @@
 version: 2
 models:
 - name: pitching_seasons
+  semantic_model:
+    enabled: true
+  agg_time_dimension: season_start
+  derived_semantics:
+    dimensions:
+    - name: season_start
+      type: time
+      granularity: day
+      expr: make_date(season, 1, 1)
+    - name: season_number
+      type: categorical
+      expr: season
+    entities:
+    - name: player
+      type: foreign
+      expr: fangraphs_id
+    - name: pitching_season
+      type: primary
+      expr: fangraphs_id || '-' || season
+  metrics:
+  - name: pitching_w
+    label: 'Wins (pitching)'
+    type: simple
+    agg: sum
+    expr: 'w'
+    config:
+      meta:
+        leaderboard:
+          label: 'Wins (pitching)'
+          aliases: ['w', 'wins']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_l
+    label: 'Losses (pitching)'
+    type: simple
+    agg: sum
+    expr: 'l'
+    config:
+      meta:
+        leaderboard:
+          label: 'Losses (pitching)'
+          aliases: ['l', 'losses']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_g
+    label: 'Games pitched (pitching)'
+    type: simple
+    agg: sum
+    expr: 'g'
+    config:
+      meta:
+        leaderboard:
+          label: 'Games pitched (pitching)'
+          aliases: ['games pitched', 'pitching games', 'appearances']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_gs
+    label: 'Games started (pitching)'
+    type: simple
+    agg: sum
+    expr: 'gs'
+    config:
+      meta:
+        leaderboard:
+          label: 'Games started (pitching)'
+          aliases: ['gs', 'games started', 'starts']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_cg
+    label: 'Complete games (pitching)'
+    type: simple
+    agg: sum
+    expr: 'cg'
+    config:
+      meta:
+        leaderboard:
+          label: 'Complete games (pitching)'
+          aliases: ['cg', 'complete games']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_sho
+    label: 'Shutouts (pitching)'
+    type: simple
+    agg: sum
+    expr: 'sho'
+    config:
+      meta:
+        leaderboard:
+          label: 'Shutouts (pitching)'
+          aliases: ['sho', 'shutouts']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_sv
+    label: 'Saves (pitching)'
+    type: simple
+    agg: sum
+    expr: 'sv'
+    config:
+      meta:
+        leaderboard:
+          label: 'Saves (pitching)'
+          aliases: ['sv', 'saves']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_so
+    label: 'Strikeouts (pitching)'
+    type: simple
+    agg: sum
+    expr: 'so'
+    config:
+      meta:
+        leaderboard:
+          label: 'Strikeouts (pitching)'
+          aliases: ['pitching strikeouts', 'pitcher strikeouts', 'strikeouts pitched', 'pitching so', 'pitching k']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_hr
+    label: 'Home runs allowed (pitching)'
+    type: simple
+    agg: sum
+    expr: 'hr'
+    config:
+      meta:
+        leaderboard:
+          label: 'Home runs allowed (pitching)'
+          aliases: ['home runs allowed', 'hr allowed', 'homers allowed', 'pitching hr']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_bb
+    label: 'Walks allowed (pitching)'
+    type: simple
+    agg: sum
+    expr: 'bb'
+    config:
+      meta:
+        leaderboard:
+          label: 'Walks allowed (pitching)'
+          aliases: ['walks allowed', 'bb allowed', 'pitching walks', 'pitching bb']
+          format: 'count'
+          order: 'desc'
+  - name: pitching_outs
+    label: 'Innings pitched (pitching)'
+    type: simple
+    agg: sum
+    expr: 'outs'
+    config:
+      meta:
+        leaderboard:
+          label: 'Innings pitched (pitching)'
+          aliases: ['ip', 'innings', 'innings pitched']
+          format: 'innings'
+          order: 'desc'
+  - name: pitching_bwar
+    label: 'bWAR (pitching)'
+    type: simple
+    agg: sum
+    expr: 'bwar'
+    config:
+      meta:
+        leaderboard:
+          label: 'bWAR (pitching)'
+          aliases: ['pitching bwar', 'pitching war', 'pitcher war']
+          format: 'one_decimal'
+          order: 'desc'
+  - name: pitching_fwar
+    label: 'fWAR (pitching)'
+    type: simple
+    agg: sum
+    expr: 'fwar'
+    config:
+      meta:
+        leaderboard:
+          label: 'fWAR (pitching)'
+          aliases: ['pitching fwar']
+          format: 'one_decimal'
+          order: 'desc'
+  - name: pitching_h
+    label: 'pitching_h'
+    type: simple
+    agg: sum
+    expr: 'h'
+  - name: pitching_er
+    label: 'pitching_er'
+    type: simple
+    agg: sum
+    expr: 'er'
+  - name: pitching_er_lg
+    label: 'pitching_er_lg'
+    type: simple
+    agg: sum
+    expr: 'er_lg'
+  - name: pitching_seasons_without_league_totals
+    label: 'pitching_seasons_without_league_totals'
+    type: simple
+    agg: sum
+    expr: 'case when er_lg is null then 1 else 0 end'
+  - name: pitching_fip_weighted
+    label: 'pitching_fip_weighted'
+    type: simple
+    agg: sum
+    expr: 'fip_weighted'
+  - name: pitching_fip_weight
+    label: 'pitching_fip_weight'
+    type: simple
+    agg: sum
+    expr: 'fip_weight'
+  - name: pitching_outs_minimum_over_mlb
+    label: 'pitching_outs_minimum_over_mlb'
+    type: simple
+    agg: sum
+    expr: 'outs_minimum_over_mlb'
+  - name: pitching_negro_league_outs
+    label: 'pitching_negro_league_outs'
+    type: simple
+    agg: sum
+    expr: 'negro_league_outs'
+  - name: pitching_era
+    label: 'ERA (pitching)'
+    type: derived
+    expr: '9 * pitching_er / nullif(pitching_outs / 3.0, 0)'
+    input_metrics:
+    - name: pitching_er
+    - name: pitching_outs
+    config:
+      meta:
+        leaderboard:
+          label: 'ERA (pitching)'
+          aliases: ['era', 'earned run average']
+          format: 'two_decimals'
+          order: 'asc'
+          minimum: 'playing_time'
+  - name: pitching_fip
+    label: 'FIP (pitching)'
+    type: derived
+    expr: 'pitching_fip_weighted / nullif(pitching_fip_weight, 0)'
+    input_metrics:
+    - name: pitching_fip_weight
+    - name: pitching_fip_weighted
+    config:
+      meta:
+        leaderboard:
+          label: 'FIP (pitching)'
+          aliases: ['fip']
+          format: 'two_decimals'
+          order: 'asc'
+          minimum: 'playing_time'
+  - name: pitching_whip
+    label: 'WHIP (pitching)'
+    type: derived
+    expr: '(pitching_bb + pitching_h) / nullif(pitching_outs / 3.0, 0)'
+    input_metrics:
+    - name: pitching_bb
+    - name: pitching_h
+    - name: pitching_outs
+    config:
+      meta:
+        leaderboard:
+          label: 'WHIP (pitching)'
+          aliases: ['whip']
+          format: 'two_decimals'
+          order: 'asc'
+          minimum: 'playing_time'
+  - name: pitching_bb_9
+    label: 'BB/9 (pitching)'
+    type: derived
+    expr: '9 * pitching_bb / nullif(pitching_outs / 3.0, 0)'
+    input_metrics:
+    - name: pitching_bb
+    - name: pitching_outs
+    config:
+      meta:
+        leaderboard:
+          label: 'BB/9 (pitching)'
+          aliases: ['bb/9', 'bb9', 'walks per 9']
+          format: 'two_decimals'
+          order: 'asc'
+          minimum: 'playing_time'
+  - name: pitching_h_9
+    label: 'H/9 (pitching)'
+    type: derived
+    expr: '9 * pitching_h / nullif(pitching_outs / 3.0, 0)'
+    input_metrics:
+    - name: pitching_h
+    - name: pitching_outs
+    config:
+      meta:
+        leaderboard:
+          label: 'H/9 (pitching)'
+          aliases: ['h/9', 'h9', 'hits per 9']
+          format: 'two_decimals'
+          order: 'asc'
+          minimum: 'playing_time'
+  - name: pitching_hr_9
+    label: 'HR/9 (pitching)'
+    type: derived
+    expr: '9 * pitching_hr / nullif(pitching_outs / 3.0, 0)'
+    input_metrics:
+    - name: pitching_hr
+    - name: pitching_outs
+    config:
+      meta:
+        leaderboard:
+          label: 'HR/9 (pitching)'
+          aliases: ['hr/9', 'hr9', 'home runs per 9']
+          format: 'two_decimals'
+          order: 'asc'
+          minimum: 'playing_time'
+  - name: pitching_era_plus
+    label: 'ERA+ (pitching)'
+    type: derived
+    expr: 'case when pitching_seasons_without_league_totals = 0 then 100 * pitching_er_lg / nullif(pitching_er, 0) end'
+    input_metrics:
+    - name: pitching_er
+    - name: pitching_er_lg
+    - name: pitching_seasons_without_league_totals
+    config:
+      meta:
+        leaderboard:
+          label: 'ERA+ (pitching)'
+          aliases: ['era+', 'era plus']
+          format: 'count'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: pitching_k_9
+    label: 'SO/9 (pitching)'
+    type: derived
+    expr: '9 * pitching_so / nullif(pitching_outs / 3.0, 0)'
+    input_metrics:
+    - name: pitching_outs
+    - name: pitching_so
+    config:
+      meta:
+        leaderboard:
+          label: 'SO/9 (pitching)'
+          aliases: ['so/9', 'k/9', 'k9', 'so9', 'strikeouts per 9']
+          format: 'two_decimals'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: pitching_k_bb
+    label: 'SO/BB (pitching)'
+    type: derived
+    expr: 'pitching_so / nullif(pitching_bb, 0)'
+    input_metrics:
+    - name: pitching_bb
+    - name: pitching_so
+    config:
+      meta:
+        leaderboard:
+          label: 'SO/BB (pitching)'
+          aliases: ['so/bb', 'k/bb', 'strikeout to walk ratio']
+          format: 'two_decimals'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: pitching_win_pct
+    label: 'W-L% (pitching)'
+    type: derived
+    expr: 'pitching_w / nullif(pitching_w + pitching_l, 0)'
+    input_metrics:
+    - name: pitching_l
+    - name: pitching_w
+    config:
+      meta:
+        leaderboard:
+          label: 'W-L% (pitching)'
+          aliases: ['w-l%', 'wl%', 'win percentage', 'winning percentage']
+          format: 'rate3'
+          order: 'desc'
+          minimum: 'decisions'
   description: Baseball Reference Standard Pitching rows. One row per player and season. A player with more than one team has one total row, with team 2TM, 3TM, and so on. Rate stats are recomputed from the totals. outs is kept to check the totals.
   data_tests:
   - dbt_utils.unique_combination_of_columns:
@@ -99,3 +467,15 @@ models:
     description: Wins above replacement (FanGraphs) (fWAR). Wins a player added beyond a replacement-level player, using FanGraphs' method (wRC-based offense, UZR/DRS-based defense, FIP-based pitching). https://library.fangraphs.com/misc/war/
   - name: outs
     description: Outs recorded. Innings pitched converted to outs (221.1 IP is 664 outs). Used to add innings exactly.
+  - name: er_lg
+    description: League earned runs, for ERA+.
+  - name: fip_weighted
+    description: FIP times innings.
+  - name: fip_weight
+    description: Innings that have a FIP.
+  - name: outs_minimum
+    description: Outs needed to qualify in this season.
+  - name: outs_minimum_over_mlb
+    description: outs_minimum less the AL/NL minimum.
+  - name: negro_league_outs
+    description: Outs pitched in the Negro Leagues.

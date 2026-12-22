@@ -1,0 +1,14 @@
+version: 2
+
+models:
+- name: team_season_leagues
+  description: One row per team and season, with its league and games played.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [season, team]
+  columns:
+  - name: season
+    data_tests: [not_null]
+  - name: team
+    data_tests: [not_null]

@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+- name: negro_league_games
+  description: Scheduled games for each Negro Leagues season, from MLB. MLB uses them for rate stat minimums. https://www.mlb.com/glossary/standard-stats/rate-stats-qualifiers
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [league, season]
+  columns:
+  - name: league
+    description: League code, as in the marts.
+    data_tests: [not_null]
+  - name: season
+    data_tests: [not_null]
+  - name: games
+    description: Games per team that MLB uses for the minimum.
+    data_tests: [not_null]

@@ -42,3 +42,8 @@ models:
 seeds:
   buehrle_dbt:
     +schema: seeds
+
+# Partial parsing fails after an edit to a file with derived metrics
+# ("dbt found two metrics with the name ..."), so always parse everything.
+flags:
+  partial_parse: false

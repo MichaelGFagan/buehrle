@@ -3,6 +3,12 @@
 from dataclasses import dataclass
 
 MAX_PLAYERS = 10
+MAX_LEADERS = 25
+
+# All-time minimums for rate stats (Baseball-Reference), and MLB's exception for
+# players with that much time in the Negro Leagues.
+PA_CAP, OUTS_CAP, DECISIONS_MINIMUM = 3000, 1000 * 3, 100
+NEGRO_LEAGUE_AB, NEGRO_LEAGUE_OUTS = 1800, 600 * 3
 
 # Table names come from this dict only, never from user input.
 KINDS = ('batting', 'pitching')
@@ -151,3 +157,107 @@ def get_career_row(con, kind: str, fangraphs_id: str) -> dict | None:
         raise ValueError(f'Unknown kind: {kind}')
     rows = _rows(con, f'select * from marts.{kind}_careers where fangraphs_id = $id', {'id': fangraphs_id})
     return rows[0] if rows else None
+
+
+def get_season_range(con, kind: str) -> tuple[int, int]:
+    if kind not in KINDS:
+        raise ValueError(f'Unknown kind: {kind}')
+    return con.execute(f'select min(season), max(season) from marts.{kind}_seasons').fetchone()
+
+
+def get_range_minimum(con, kind: str, from_year: int, to_year: int) -> int:
+    """PA (batting) or outs (pitching) that the AL/NL seasons in a range add up to."""
+    column = {'batting': 'pa_minimum', 'pitching': 'outs_minimum'}[kind]
+    return con.execute(
+        f"select coalesce(sum({column}), 0) from marts.league_games "
+        "where league = 'MLB' and season between ? and ?",
+        [from_year, to_year],
+    ).fetchone()[0]
+
+
+def get_leaders(
+    con, stat, metric_sql: str, single_season: bool, from_year: int, to_year: int, limit: int
+) -> list[dict]:
+    """Ranked rows for a leaderboard.
+
+    stat is a metrics.Stat and metric_sql is its SQL from MetricFlow. Rows have
+    rank, player_name, first_season, last_season, value, and playing_time (PA, or
+    outs for pitching; None for a counting stat).
+    """
+    kind = stat.kind
+    cap, exception = {'batting': (PA_CAP, NEGRO_LEAGUE_AB), 'pitching': (OUTS_CAP, NEGRO_LEAGUE_OUTS)}[kind]
+    playing_time, over_mlb, negro = {
+        'batting': ('batting_pa', 'batting_pa_minimum_over_mlb', 'batting_negro_league_ab'),
+        'pitching': ('pitching_outs', 'pitching_outs_minimum_over_mlb', 'pitching_negro_league_outs'),
+    }[kind]
+    season = stat.season_column
+
+    parameters = {'from_year': from_year, 'to_year': to_year}
+    qualified = 'true'
+    if stat.minimum and single_season:
+        # One season: the player's own minimum is the AL/NL one plus the adjustment.
+        column = {'batting': 'pa_minimum', 'pitching': 'outs_minimum'}[kind]
+        qualified = f"""
+            {playing_time} >= {over_mlb} + (
+                select {column} from marts.league_games
+                where league = 'MLB' and league_games.season = metric_rows.{season}
+            )
+        """
+    elif stat.minimum:
+        parameters['range_minimum'] = get_range_minimum(con, kind, from_year, to_year)
+        required = f'least({cap}, $range_minimum + {over_mlb})'
+        if stat.minimum == 'decisions':
+            # Below the cap, W-L% uses innings like other rate stats.
+            qualified = f"""
+                case when {required} = {cap} then pitching_w + pitching_l >= {DECISIONS_MINIMUM}
+                else {playing_time} >= {required} end
+            """
+        else:
+            qualified = f"""
+                {playing_time} >= {required}
+                or ({required} = {cap} and {negro} >= {exception})
+            """
+
+    season_column = f', metric_rows.{season} as season' if single_season else ''
+    season_match = f'and metric_rows.{season} = names.season' if single_season else ''
+    names_season = ', season' if single_season else ''
+    direction = 'asc' if stat.ascending else 'desc'
+    time_column = f'metric_rows.{playing_time}' if stat.minimum else 'null'
+
+    return _rows(
+        con,
+        f"""
+        with metric_rows as ({metric_sql.strip().rstrip(';')}),
+        names as (
+            select
+                fangraphs_id{names_season},
+                max(player_name) as player_name,
+                min(season) as first_season,
+                max(season) as last_season
+            from marts.{kind}_seasons as seasons
+            where seasons.season between $from_year and $to_year
+            group by fangraphs_id{names_season}
+        ),
+        ranked as (
+            select
+                names.player_name,
+                names.first_season,
+                names.last_season,
+                metric_rows.player as fangraphs_id,
+                metric_rows.{stat.metric} as value,
+                {time_column} as playing_time
+                {season_column}
+            from metric_rows
+            join names on metric_rows.player = names.fangraphs_id {season_match}
+            where metric_rows.{stat.metric} is not null and ({qualified})
+        )
+        select
+            -- Round so that float noise does not split a tie.
+            rank() over (order by round(value, 9) {direction}) as rank,
+            *
+        from ranked
+        order by rank, player_name, fangraphs_id, first_season
+        limit {min(max(int(limit), 1), MAX_LEADERS)}
+        """,
+        parameters,
+    )

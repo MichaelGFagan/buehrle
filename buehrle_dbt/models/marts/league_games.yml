@@ -1,0 +1,14 @@
+version: 2
+
+models:
+- name: league_games
+  description: Games and rate stat minimums for each season and league. The MLB row is for the AL and NL together.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [season, league]
+  columns:
+  - name: season
+    data_tests: [not_null]
+  - name: league
+    data_tests: [not_null]

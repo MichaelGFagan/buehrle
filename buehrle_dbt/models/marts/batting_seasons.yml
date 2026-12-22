@@ -2,6 +2,378 @@ version: 2
 
 models:
 - name: batting_seasons
+  semantic_model:
+    enabled: true
+  agg_time_dimension: season_start
+  derived_semantics:
+    dimensions:
+    - name: season_start
+      type: time
+      granularity: day
+      expr: make_date(season, 1, 1)
+    - name: season_number
+      type: categorical
+      expr: season
+    entities:
+    - name: player
+      type: foreign
+      expr: fangraphs_id
+    - name: batting_season
+      type: primary
+      expr: fangraphs_id || '-' || season
+  metrics:
+  - name: batting_g
+    label: 'Games (batting)'
+    type: simple
+    agg: sum
+    expr: 'g'
+    config:
+      meta:
+        leaderboard:
+          label: 'Games (batting)'
+          aliases: ['g', 'games', 'games played']
+          format: 'count'
+          order: 'desc'
+  - name: batting_pa
+    label: 'Plate appearances (batting)'
+    type: simple
+    agg: sum
+    expr: 'pa'
+    config:
+      meta:
+        leaderboard:
+          label: 'Plate appearances (batting)'
+          aliases: ['pa', 'plate appearances']
+          format: 'count'
+          order: 'desc'
+  - name: batting_ab
+    label: 'At bats (batting)'
+    type: simple
+    agg: sum
+    expr: 'ab'
+    config:
+      meta:
+        leaderboard:
+          label: 'At bats (batting)'
+          aliases: ['ab', 'at bats', 'at-bats']
+          format: 'count'
+          order: 'desc'
+  - name: batting_r
+    label: 'Runs (batting)'
+    type: simple
+    agg: sum
+    expr: 'r'
+    config:
+      meta:
+        leaderboard:
+          label: 'Runs (batting)'
+          aliases: ['r', 'runs', 'runs scored']
+          format: 'count'
+          order: 'desc'
+  - name: batting_h
+    label: 'Hits (batting)'
+    type: simple
+    agg: sum
+    expr: 'h'
+    config:
+      meta:
+        leaderboard:
+          label: 'Hits (batting)'
+          aliases: ['h', 'hits']
+          format: 'count'
+          order: 'desc'
+  - name: batting_doubles
+    label: 'Doubles (batting)'
+    type: simple
+    agg: sum
+    expr: 'doubles'
+    config:
+      meta:
+        leaderboard:
+          label: 'Doubles (batting)'
+          aliases: ['2b', 'doubles']
+          format: 'count'
+          order: 'desc'
+  - name: batting_triples
+    label: 'Triples (batting)'
+    type: simple
+    agg: sum
+    expr: 'triples'
+    config:
+      meta:
+        leaderboard:
+          label: 'Triples (batting)'
+          aliases: ['3b', 'triples']
+          format: 'count'
+          order: 'desc'
+  - name: batting_hr
+    label: 'Home runs (batting)'
+    type: simple
+    agg: sum
+    expr: 'hr'
+    config:
+      meta:
+        leaderboard:
+          label: 'Home runs (batting)'
+          aliases: ['hr', 'hrs', 'home runs', 'homers', 'homeruns', 'dingers']
+          format: 'count'
+          order: 'desc'
+  - name: batting_rbi
+    label: 'RBI (batting)'
+    type: simple
+    agg: sum
+    expr: 'rbi'
+    config:
+      meta:
+        leaderboard:
+          label: 'RBI (batting)'
+          aliases: ['rbi', 'rbis', 'runs batted in']
+          format: 'count'
+          order: 'desc'
+  - name: batting_sb
+    label: 'Stolen bases (batting)'
+    type: simple
+    agg: sum
+    expr: 'sb'
+    config:
+      meta:
+        leaderboard:
+          label: 'Stolen bases (batting)'
+          aliases: ['sb', 'stolen bases', 'steals']
+          format: 'count'
+          order: 'desc'
+  - name: batting_bb
+    label: 'Walks (batting)'
+    type: simple
+    agg: sum
+    expr: 'bb'
+    config:
+      meta:
+        leaderboard:
+          label: 'Walks (batting)'
+          aliases: ['bb', 'walks', 'base on balls']
+          format: 'count'
+          order: 'desc'
+  - name: batting_so
+    label: 'Strikeouts (batting)'
+    type: simple
+    agg: sum
+    expr: 'so'
+    config:
+      meta:
+        leaderboard:
+          label: 'Strikeouts (batting)'
+          aliases: ['so', 'k', 'strikeouts']
+          format: 'count'
+          order: 'desc'
+  - name: batting_tb
+    label: 'Total bases (batting)'
+    type: simple
+    agg: sum
+    expr: 'tb'
+    config:
+      meta:
+        leaderboard:
+          label: 'Total bases (batting)'
+          aliases: ['tb', 'total bases']
+          format: 'count'
+          order: 'desc'
+  - name: batting_bwar
+    label: 'bWAR (batting)'
+    type: simple
+    agg: sum
+    expr: 'bwar'
+    config:
+      meta:
+        leaderboard:
+          label: 'bWAR (batting)'
+          aliases: ['bwar', 'war', 'rwar']
+          format: 'one_decimal'
+          order: 'desc'
+  - name: batting_fwar
+    label: 'fWAR (batting)'
+    type: simple
+    agg: sum
+    expr: 'fwar'
+    config:
+      meta:
+        leaderboard:
+          label: 'fWAR (batting)'
+          aliases: ['fwar']
+          format: 'one_decimal'
+          order: 'desc'
+  - name: batting_hbp
+    label: 'batting_hbp'
+    type: simple
+    agg: sum
+    expr: 'hbp'
+  - name: batting_sf
+    label: 'batting_sf'
+    type: simple
+    agg: sum
+    expr: 'sf'
+  - name: batting_tob_lg
+    label: 'batting_tob_lg'
+    type: simple
+    agg: sum
+    expr: 'tob_lg'
+  - name: batting_tb_lg
+    label: 'batting_tb_lg'
+    type: simple
+    agg: sum
+    expr: 'tb_lg'
+  - name: batting_seasons_without_league_totals
+    label: 'batting_seasons_without_league_totals'
+    type: simple
+    agg: sum
+    expr: 'case when tob_lg is null or tb_lg is null then 1 else 0 end'
+  - name: batting_woba_weighted
+    label: 'batting_woba_weighted'
+    type: simple
+    agg: sum
+    expr: 'woba_weighted'
+  - name: batting_woba_weight
+    label: 'batting_woba_weight'
+    type: simple
+    agg: sum
+    expr: 'woba_weight'
+  - name: batting_wrc_plus_weighted
+    label: 'batting_wrc_plus_weighted'
+    type: simple
+    agg: sum
+    expr: 'wrc_plus_weighted'
+  - name: batting_wrc_plus_weight
+    label: 'batting_wrc_plus_weight'
+    type: simple
+    agg: sum
+    expr: 'wrc_plus_weight'
+  - name: batting_pa_minimum_over_mlb
+    label: 'batting_pa_minimum_over_mlb'
+    type: simple
+    agg: sum
+    expr: 'pa_minimum_over_mlb'
+  - name: batting_negro_league_ab
+    label: 'batting_negro_league_ab'
+    type: simple
+    agg: sum
+    expr: 'negro_league_ab'
+  - name: batting_avg
+    label: 'AVG (batting)'
+    type: derived
+    expr: 'batting_h / nullif(batting_ab, 0)'
+    input_metrics:
+    - name: batting_ab
+    - name: batting_h
+    config:
+      meta:
+        leaderboard:
+          label: 'AVG (batting)'
+          aliases: ['avg', 'ba', 'batting average', 'average']
+          format: 'rate3'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: batting_obp
+    label: 'OBP (batting)'
+    type: derived
+    expr: '(batting_h + batting_bb + batting_hbp) / nullif(batting_ab + batting_bb + batting_hbp + batting_sf, 0)'
+    input_metrics:
+    - name: batting_ab
+    - name: batting_bb
+    - name: batting_h
+    - name: batting_hbp
+    - name: batting_sf
+    config:
+      meta:
+        leaderboard:
+          label: 'OBP (batting)'
+          aliases: ['obp', 'on base percentage', 'on-base percentage']
+          format: 'rate3'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: batting_slg
+    label: 'SLG (batting)'
+    type: derived
+    expr: 'batting_tb / nullif(batting_ab, 0)'
+    input_metrics:
+    - name: batting_ab
+    - name: batting_tb
+    config:
+      meta:
+        leaderboard:
+          label: 'SLG (batting)'
+          aliases: ['slg', 'slugging', 'slugging percentage']
+          format: 'rate3'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: batting_ops
+    label: 'OPS (batting)'
+    type: derived
+    expr: '(batting_h + batting_bb + batting_hbp) / nullif(batting_ab + batting_bb + batting_hbp + batting_sf, 0) + batting_tb / nullif(batting_ab, 0)'
+    input_metrics:
+    - name: batting_ab
+    - name: batting_bb
+    - name: batting_h
+    - name: batting_hbp
+    - name: batting_sf
+    - name: batting_tb
+    config:
+      meta:
+        leaderboard:
+          label: 'OPS (batting)'
+          aliases: ['ops', 'on base plus slugging']
+          format: 'rate3'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: batting_ops_plus
+    label: 'OPS+ (batting)'
+    type: derived
+    expr: 'case when batting_seasons_without_league_totals = 0 then 100 * ((batting_h + batting_bb + batting_hbp) / nullif(batting_tob_lg, 0) + batting_tb / nullif(batting_tb_lg, 0) - 1) end'
+    input_metrics:
+    - name: batting_bb
+    - name: batting_h
+    - name: batting_hbp
+    - name: batting_seasons_without_league_totals
+    - name: batting_tb
+    - name: batting_tb_lg
+    - name: batting_tob_lg
+    config:
+      meta:
+        leaderboard:
+          label: 'OPS+ (batting)'
+          aliases: ['ops+', 'ops plus']
+          format: 'count'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: batting_woba
+    label: 'wOBA (batting)'
+    type: derived
+    expr: 'batting_woba_weighted / nullif(batting_woba_weight, 0)'
+    input_metrics:
+    - name: batting_woba_weight
+    - name: batting_woba_weighted
+    config:
+      meta:
+        leaderboard:
+          label: 'wOBA (batting)'
+          aliases: ['woba', 'weighted on base average']
+          format: 'rate3'
+          order: 'desc'
+          minimum: 'playing_time'
+  - name: batting_wrc_plus
+    label: 'wRC+ (batting)'
+    type: derived
+    expr: 'batting_wrc_plus_weighted / nullif(batting_wrc_plus_weight, 0)'
+    input_metrics:
+    - name: batting_wrc_plus_weight
+    - name: batting_wrc_plus_weighted
+    config:
+      meta:
+        leaderboard:
+          label: 'wRC+ (batting)'
+          aliases: ['wrc+', 'wrc', 'wrc plus']
+          format: 'count'
+          order: 'desc'
+          minimum: 'playing_time'
   description: Baseball Reference Standard Batting rows. One row per player and season. A player with more than one team has one total row, with team 2TM, 3TM, and so on. Rate stats are recomputed from the totals.
   data_tests:
   - dbt_utils.unique_combination_of_columns:
@@ -92,3 +464,21 @@ models:
     description: Wins above replacement (Baseball Reference) (bWAR). Wins a player added beyond a replacement-level player, using Baseball Reference's method. https://www.baseball-reference.com/about/war_explained.shtml
   - name: fwar
     description: Wins above replacement (FanGraphs) (fWAR). Wins a player added beyond a replacement-level player, using FanGraphs' method (wRC-based offense, UZR/DRS-based defense, FIP-based pitching). https://library.fangraphs.com/misc/war/
+  - name: tob_lg
+    description: League times on base, for OPS+.
+  - name: tb_lg
+    description: League total bases, for OPS+.
+  - name: woba_weighted
+    description: wOBA times its weight.
+  - name: woba_weight
+    description: Plate appearances that have a wOBA.
+  - name: wrc_plus_weighted
+    description: wRC+ times plate appearances.
+  - name: wrc_plus_weight
+    description: Plate appearances that have a wRC+.
+  - name: pa_minimum
+    description: Plate appearances needed to qualify in this season.
+  - name: pa_minimum_over_mlb
+    description: pa_minimum less the AL/NL minimum.
+  - name: negro_league_ab
+    description: At bats in the Negro Leagues.
