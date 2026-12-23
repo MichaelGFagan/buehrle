@@ -64,45 +64,75 @@ def stub_fetch(monkeypatch):
     return calls
 
 
-def test_pipeline_loads_single_month(tmp_path, stub_fetch):
+def test_pipeline_loads_one_request(tmp_path, stub_fetch):
     pipeline = _build_pipeline(tmp_path)
-    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 30)))
+    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)))
 
-    assert stub_fetch == [(datetime.date(2024, 4, 1), datetime.date(2024, 4, 30))]
+    assert stub_fetch == [(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4))]
     con = duckdb.connect(str(tmp_path / 'test.duckdb'))
     rows = con.execute('SELECT game_pk FROM statcast_pitches_test.pitches').fetchall()
     assert rows == [('game_1',)]
 
 
-def test_pipeline_iterates_across_year_boundary(tmp_path, stub_fetch):
+def test_requests_cover_every_date_across_year_boundary(tmp_path, stub_fetch):
     pipeline = _build_pipeline(tmp_path)
-    pipeline.run(sp.statcast_source(datetime.date(2024, 11, 15), datetime.date(2025, 2, 28)))
+    pipeline.run(sp.statcast_source(datetime.date(2024, 12, 27), datetime.date(2025, 1, 5)))
 
     assert stub_fetch == [
-        (datetime.date(2024, 11, 15), datetime.date(2024, 11, 30)),
-        (datetime.date(2024, 12, 1), datetime.date(2024, 12, 31)),
-        (datetime.date(2025, 1, 1), datetime.date(2025, 1, 31)),
-        (datetime.date(2025, 2, 1), datetime.date(2025, 2, 28)),
+        (datetime.date(2024, 12, 27), datetime.date(2024, 12, 30)),
+        (datetime.date(2024, 12, 31), datetime.date(2025, 1, 3)),
+        (datetime.date(2025, 1, 4), datetime.date(2025, 1, 5)),
     ]
 
 
 def test_end_date_clamped_to_today(tmp_path, stub_fetch):
-    """A season window ending Dec 31 must not fetch months past today."""
+    """A season window ending Dec 31 must not fetch dates past today."""
     pipeline = _build_pipeline(tmp_path)
     pipeline.run(sp.statcast_source(
-        datetime.date(2026, 3, 1), datetime.date(2026, 12, 31),
+        datetime.date(2026, 8, 1), datetime.date(2026, 12, 31),
         today=datetime.date(2026, 8, 9),
     ))
 
-    # Stops at August (today), never Sep–Dec; last month is capped at the 9th.
     assert stub_fetch == [
-        (datetime.date(2026, 3, 1), datetime.date(2026, 3, 31)),
-        (datetime.date(2026, 4, 1), datetime.date(2026, 4, 30)),
-        (datetime.date(2026, 5, 1), datetime.date(2026, 5, 31)),
-        (datetime.date(2026, 6, 1), datetime.date(2026, 6, 30)),
-        (datetime.date(2026, 7, 1), datetime.date(2026, 7, 31)),
-        (datetime.date(2026, 8, 1), datetime.date(2026, 8, 9)),
+        (datetime.date(2026, 8, 1), datetime.date(2026, 8, 4)),
+        (datetime.date(2026, 8, 5), datetime.date(2026, 8, 8)),
+        (datetime.date(2026, 8, 9), datetime.date(2026, 8, 9)),
     ]
+
+
+@pytest.fixture
+def capped_fetch(monkeypatch):
+    """Replace _fetch_range with a Savant that has 10 pitches a day and a 25-row cap."""
+    calls = []
+
+    def fake(start, end):
+        calls.append((start, end))
+        days = [start + datetime.timedelta(days=offset) for offset in range((end - start).days + 1)]
+        pitches = [f'{day}_{number}' for day in reversed(days) for number in range(10)]
+        return pa.table({'game_pk': pitches[:sp.MAX_ROWS]})
+
+    monkeypatch.setattr(sp, 'MAX_ROWS', 25)
+    monkeypatch.setattr(sp, '_fetch_range', fake)
+    return calls
+
+
+def test_capped_response_is_split(capped_fetch):
+    tables = list(sp._fetch_complete(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)))
+
+    assert capped_fetch == [
+        (datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)),
+        (datetime.date(2024, 4, 1), datetime.date(2024, 4, 2)),
+        (datetime.date(2024, 4, 3), datetime.date(2024, 4, 4)),
+    ]
+    # Every pitch once: the cut-off response is not kept.
+    pitches = [pitch for table in tables for pitch in table['game_pk'].to_pylist()]
+    assert len(pitches) == len(set(pitches)) == 40
+
+
+def test_capped_single_day_raises(capped_fetch, monkeypatch):
+    monkeypatch.setattr(sp, 'MAX_ROWS', 10)
+    with pytest.raises(RuntimeError, match='2024-04-01'):
+        list(sp._fetch_complete(datetime.date(2024, 4, 1), datetime.date(2024, 4, 1)))
 
 
 def test_no_fetch_when_start_after_today(tmp_path, stub_fetch):
@@ -115,38 +145,34 @@ def test_no_fetch_when_start_after_today(tmp_path, stub_fetch):
     assert stub_fetch == []
 
 
-def test_state_advances_to_last_month_end(tmp_path, stub_fetch):
+def test_state_advances_to_end_date(tmp_path, stub_fetch):
     pipeline = _build_pipeline(tmp_path)
-    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 5, 15)))
+    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 10)))
 
     state = pipeline.state['sources']['statcast_source']['resources']['pitches']
-    assert state['last_date'] == '2024-05-15'
+    assert state['last_date'] == '2024-04-10'
 
 
 def test_resumes_from_state_when_update_not_set(tmp_path, stub_fetch):
     pipeline = _build_pipeline(tmp_path)
-    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 30)))
+    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)))
     assert len(stub_fetch) == 1
 
-    # state['last_date']='2024-04-30'. Second run without update should resume from there,
-    # not from start_date=Jan 1.
-    pipeline.run(sp.statcast_source(datetime.date(2024, 1, 1), datetime.date(2024, 5, 31)))
+    # The second run starts at the last loaded date, not at start_date.
+    pipeline.run(sp.statcast_source(datetime.date(2024, 1, 1), datetime.date(2024, 4, 9)))
     assert stub_fetch[1:] == [
-        (datetime.date(2024, 4, 30), datetime.date(2024, 4, 30)),
-        (datetime.date(2024, 5, 1), datetime.date(2024, 5, 31)),
+        (datetime.date(2024, 4, 4), datetime.date(2024, 4, 7)),
+        (datetime.date(2024, 4, 8), datetime.date(2024, 4, 9)),
     ]
 
 
 def test_update_flag_bypasses_state(tmp_path, stub_fetch):
     pipeline = _build_pipeline(tmp_path)
-    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 30)))
-    assert len(stub_fetch) == 1
-
+    pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)))
     pipeline.run(sp.statcast_source(
-        datetime.date(2024, 1, 1), datetime.date(2024, 4, 30), update=True,
+        datetime.date(2024, 3, 28), datetime.date(2024, 4, 4), update=True,
     ))
-    # update=True restarts from Jan 1; without it state would resume from Apr 30.
-    assert len(stub_fetch) == 5
+    assert stub_fetch[1] == (datetime.date(2024, 3, 28), datetime.date(2024, 3, 31))
 
 
 @responses.activate

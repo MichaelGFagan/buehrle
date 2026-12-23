@@ -1,6 +1,5 @@
 import datetime
 import logging
-from calendar import monthrange
 from collections.abc import Iterator
 
 import dlt
@@ -32,6 +31,13 @@ PRIMARY_KEYS = {'game_pk', 'at_bat_number', 'pitch_number'}
 # column distinguishes them.
 GAME_TYPES = 'R|F|D|L|W|'
 
+# Savant returns at most this many rows. It keeps the newest pitches and drops the
+# rest without an error, so a response this long is missing data.
+MAX_ROWS = 25_000
+# The busiest day so far has 5,369 pitches, so 4 days stay under the cap.
+DAYS_PER_REQUEST = 4
+REQUEST_TIMEOUT_SECONDS = 120
+
 PIPELINE_NAME = 'statcast_pitches'  # destination schema (== dlt pipeline/dataset name)
 # Status-grid watermark: {table: SQL expression yielding its time dimension}.
 WATERMARKS = {'pitches': 'game_date'}
@@ -53,12 +59,27 @@ def _fetch_range(start_date: datetime.date, end_date: datetime.date):
     }
 
     logging.info(f'Fetching statcast {start_date} to {end_date}')
-    response = requests.get(BASE_STATCAST_URL, params=params)
+    response = requests.get(BASE_STATCAST_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
     response.raise_for_status()
 
     df = pl.read_csv(response.content, infer_schema=False)
     df = df.rename({k: v for k, v in COLUMN_RENAMES.items() if k in df.columns})
     return to_arrow(df, PRIMARY_KEYS)
+
+
+def _fetch_complete(start_date: datetime.date, end_date: datetime.date) -> Iterator:
+    """Yield every pitch in a date range, splitting the range if Savant cuts it off."""
+    table = _fetch_range(start_date, end_date)
+    if table.num_rows < MAX_ROWS:
+        yield table
+        return
+    if start_date == end_date:
+        raise RuntimeError(f'Savant returned {table.num_rows} rows for {start_date}, so the day may be incomplete.')
+
+    logging.info(f'{start_date} to {end_date} reached the row cap, splitting it')
+    middle = start_date + (end_date - start_date) // 2
+    yield from _fetch_complete(start_date, middle)
+    yield from _fetch_complete(middle + datetime.timedelta(days=1), end_date)
 
 
 @dlt.resource(
@@ -74,24 +95,15 @@ def pitches(start_date: datetime.date, end_date: datetime.date, update: bool = F
     else:
         from_date = datetime.date.fromisoformat(state['last_date'])
 
-    # Never request future months: the season window ends Dec 31, but Statcast
+    # Never request future dates: the season window ends Dec 31, but Statcast
     # has no data past today, so fetching them just wastes empty requests.
     if end_date > today:
         end_date = today
-    if from_date > end_date:
-        return
-
-    year, month = from_date.year, from_date.month
-    while datetime.date(year, month, 1) <= end_date:
-        month_start = max(datetime.date(year, month, 1), from_date)
-        month_end = min(datetime.date(year, month, monthrange(year, month)[1]), end_date)
-
-        yield _fetch_range(month_start, month_end)
-        state['last_date'] = month_end.isoformat()
-
-        month += 1
-        if month > 12:
-            year, month = year + 1, 1
+    while from_date <= end_date:
+        chunk_end = min(from_date + datetime.timedelta(days=DAYS_PER_REQUEST - 1), end_date)
+        yield from _fetch_complete(from_date, chunk_end)
+        state['last_date'] = chunk_end.isoformat()
+        from_date = chunk_end + datetime.timedelta(days=1)
 
 
 @dlt.source
