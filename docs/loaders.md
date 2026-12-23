@@ -80,7 +80,7 @@ Column naming is non-trivial — see [fangraphs_column_naming.md](fangraphs_colu
 | [statcast/statcast_fielding_leaderboards.py](../loaders/statcast/statcast_fielding_leaderboards.py) | Savant fielding leaderboards (OAA, framing, etc.) | Current season | `merge` per resource |
 | [statcast/statcast_running_leaderboards.py](../loaders/statcast/statcast_running_leaderboards.py) | Sprint speed, running splits | Current season | `merge` per resource |
 
-`statcast_pitches` is stateful: it stores `last_date` per resource and resumes from there on the next run rather than re-fetching the whole season. Pass `--update` to force a re-fetch of the full requested range.
+`statcast_pitches` is stateful: it stores `last_date` per resource and resumes from there on the next run rather than re-fetching the whole season. Pass `--update` to force a re-fetch of the full requested range. It downloads 4 days per request and 4 requests at once; `--workers N` changes the number of requests at once.
 
 ### Baseball Reference
 

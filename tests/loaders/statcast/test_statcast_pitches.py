@@ -1,5 +1,7 @@
 import datetime
 import sys
+import threading
+import time
 
 import dlt
 import duckdb
@@ -117,7 +119,7 @@ def capped_fetch(monkeypatch):
 
 
 def test_capped_response_is_split(capped_fetch):
-    tables = list(sp._fetch_complete(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)))
+    tables = sp._fetch_complete(datetime.date(2024, 4, 1), datetime.date(2024, 4, 4))
 
     assert capped_fetch == [
         (datetime.date(2024, 4, 1), datetime.date(2024, 4, 4)),
@@ -132,7 +134,48 @@ def test_capped_response_is_split(capped_fetch):
 def test_capped_single_day_raises(capped_fetch, monkeypatch):
     monkeypatch.setattr(sp, 'MAX_ROWS', 10)
     with pytest.raises(RuntimeError, match='2024-04-01'):
-        list(sp._fetch_complete(datetime.date(2024, 4, 1), datetime.date(2024, 4, 1)))
+        sp._fetch_complete(datetime.date(2024, 4, 1), datetime.date(2024, 4, 1))
+
+
+def test_workers_download_at_once_and_keep_date_order(monkeypatch):
+    # Passes only if 3 requests are in flight together.
+    barrier = threading.Barrier(3, timeout=5)
+
+    def fake(start, end):
+        barrier.wait()
+        # The earliest chunk finishes last.
+        time.sleep(0.02 * (10 - start.day) if start.day < 10 else 0)
+        return pa.table({'game_pk': [start.isoformat()]})
+
+    monkeypatch.setattr(sp, '_fetch_range', fake)
+    chunks = list(sp._fetch_chunks(datetime.date(2024, 4, 1), datetime.date(2024, 4, 12), workers=3))
+
+    assert [end.day for end, _ in chunks] == [4, 8, 12]
+    assert [tables[0]['game_pk'][0].as_py() for _, tables in chunks] == ['2024-04-01', '2024-04-05', '2024-04-09']
+
+
+def test_failed_request_stops_the_load(tmp_path, monkeypatch):
+    def fake(start, end):
+        if start.day == 5:
+            raise RuntimeError('Savant is down')
+        return to_arrow(
+            pl.DataFrame({'game_pk': ['1'], 'at_bat_number': ['1'], 'pitch_number': ['1']}), sp.PRIMARY_KEYS
+        )
+
+    monkeypatch.setattr(sp, '_fetch_range', fake)
+    pipeline = _build_pipeline(tmp_path)
+    with pytest.raises(Exception, match='Savant is down'):
+        pipeline.run(sp.statcast_source(datetime.date(2024, 4, 1), datetime.date(2024, 4, 30), workers=2))
+
+    # The saved date did not move, so the next run starts over.
+    assert 'last_date' not in str(pipeline.state)
+
+
+@pytest.mark.parametrize('workers', ['0', '-1', 'x'])
+def test_workers_must_be_positive(monkeypatch, workers):
+    monkeypatch.setattr(sys, 'argv', ['buehrle', 'load', 'statcast-pitches', '--workers', workers])
+    with pytest.raises(SystemExit):
+        loaders_main.main()
 
 
 def test_no_fetch_when_start_after_today(tmp_path, stub_fetch):

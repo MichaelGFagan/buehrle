@@ -1,9 +1,13 @@
+import argparse
 import datetime
 import logging
+from collections import deque
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 
 import dlt
 import polars as pl
+import pyarrow as pa
 from dlt.sources.helpers import requests
 
 from loaders.cli import add_date_args, add_season_args, resolve_dates, run_loader, validate_scope_args
@@ -37,6 +41,7 @@ MAX_ROWS = 25_000
 # The busiest day so far has 5,369 pitches, so 4 days stay under the cap.
 DAYS_PER_REQUEST = 4
 REQUEST_TIMEOUT_SECONDS = 120
+DEFAULT_WORKERS = 4  # requests at once
 
 PIPELINE_NAME = 'statcast_pitches'  # destination schema (== dlt pipeline/dataset name)
 # Status-grid watermark: {table: SQL expression yielding its time dimension}.
@@ -67,19 +72,45 @@ def _fetch_range(start_date: datetime.date, end_date: datetime.date):
     return to_arrow(df, PRIMARY_KEYS)
 
 
-def _fetch_complete(start_date: datetime.date, end_date: datetime.date) -> Iterator:
-    """Yield every pitch in a date range, splitting the range if Savant cuts it off."""
+def _fetch_complete(start_date: datetime.date, end_date: datetime.date) -> list[pa.Table]:
+    """Return every pitch in a date range, splitting the range if Savant cuts it off."""
     table = _fetch_range(start_date, end_date)
     if table.num_rows < MAX_ROWS:
-        yield table
-        return
+        return [table]
     if start_date == end_date:
         raise RuntimeError(f'Savant returned {table.num_rows} rows for {start_date}, so the day may be incomplete.')
 
     logging.info(f'{start_date} to {end_date} reached the row cap, splitting it')
     middle = start_date + (end_date - start_date) // 2
-    yield from _fetch_complete(start_date, middle)
-    yield from _fetch_complete(middle + datetime.timedelta(days=1), end_date)
+    return _fetch_complete(start_date, middle) + _fetch_complete(middle + datetime.timedelta(days=1), end_date)
+
+
+def _date_chunks(start_date: datetime.date, end_date: datetime.date) -> Iterator[tuple[datetime.date, datetime.date]]:
+    while start_date <= end_date:
+        chunk_end = min(start_date + datetime.timedelta(days=DAYS_PER_REQUEST - 1), end_date)
+        yield start_date, chunk_end
+        start_date = chunk_end + datetime.timedelta(days=1)
+
+
+def _fetch_chunks(
+    start_date: datetime.date, end_date: datetime.date, workers: int
+) -> Iterator[tuple[datetime.date, list[pa.Table]]]:
+    """Yield (last date, tables) for each chunk in date order, downloading several at once."""
+    executor = ThreadPoolExecutor(max_workers=workers)
+    pending = deque()
+    try:
+        for chunk_start, chunk_end in _date_chunks(start_date, end_date):
+            pending.append((chunk_end, executor.submit(_fetch_complete, chunk_start, chunk_end)))
+            # Wait for the oldest chunk before adding more, so few tables sit in memory.
+            if len(pending) == workers:
+                finished_end, future = pending.popleft()
+                yield finished_end, future.result()
+        while pending:
+            finished_end, future = pending.popleft()
+            yield finished_end, future.result()
+    finally:
+        # After an error, don't start the requests that are still waiting.
+        executor.shutdown(cancel_futures=True)
 
 
 @dlt.resource(
@@ -88,7 +119,7 @@ def _fetch_complete(start_date: datetime.date, end_date: datetime.date) -> Itera
     primary_key=['game_pk', 'at_bat_number', 'pitch_number'],
 )
 def pitches(start_date: datetime.date, end_date: datetime.date, update: bool = False,
-            today: datetime.date = TODAY) -> Iterator:
+            today: datetime.date = TODAY, workers: int = 1) -> Iterator:
     state = dlt.current.resource_state()
     if update or 'last_date' not in state:
         from_date = start_date
@@ -99,21 +130,26 @@ def pitches(start_date: datetime.date, end_date: datetime.date, update: bool = F
     # has no data past today, so fetching them just wastes empty requests.
     if end_date > today:
         end_date = today
-    while from_date <= end_date:
-        chunk_end = min(from_date + datetime.timedelta(days=DAYS_PER_REQUEST - 1), end_date)
-        yield from _fetch_complete(from_date, chunk_end)
+    for chunk_end, tables in _fetch_chunks(from_date, end_date, workers):
+        yield from tables
         state['last_date'] = chunk_end.isoformat()
-        from_date = chunk_end + datetime.timedelta(days=1)
 
 
 @dlt.source
 def statcast_source(start_date: datetime.date, end_date: datetime.date, update: bool = False,
-                    today: datetime.date = TODAY):
-    yield pitches(start_date, end_date, update, today)
+                    today: datetime.date = TODAY, workers: int = 1):
+    yield pitches(start_date, end_date, update, today, workers)
 
 
 def _season_bounds(year: int) -> tuple[datetime.date, datetime.date]:
     return datetime.date(year, SEASON_START_MONTH, 1), datetime.date(year, SEASON_END_MONTH, SEASON_END_DAY)
+
+
+def _positive_int(text: str) -> int:
+    number = int(text)
+    if number < 1:
+        raise argparse.ArgumentTypeError('must be 1 or more')
+    return number
 
 
 def register(subparsers):
@@ -122,6 +158,8 @@ def register(subparsers):
     add_date_args(parser)
     parser.add_argument('--full-refresh', action='store_true')
     parser.add_argument('--update', action='store_true')
+    parser.add_argument('--workers', type=_positive_int, default=DEFAULT_WORKERS,
+                        help=f'Savant requests at once (default: {DEFAULT_WORKERS})')
     parser.set_defaults(func=lambda args: main(parser, args))
 
 
@@ -135,6 +173,7 @@ def main(parser, args):
         start_date=start_date,
         end_date=end_date,
         update=args.update,
+        workers=args.workers,
     )
 
     run_loader(pipeline, source, args)
