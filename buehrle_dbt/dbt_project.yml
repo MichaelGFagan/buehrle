@@ -37,6 +37,8 @@ models:
     marts:
       +materialized: table
       +schema: marts
+      display:
+        +materialized: view
 
 # Seeds hold small reference files kept in the repo.
 seeds:
