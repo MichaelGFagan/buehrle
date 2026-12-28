@@ -146,6 +146,16 @@ tasks:
       - for: { var: REPLACE_LOADERS }
         cmd: uv run buehrle load {{.ITEM}} --full-refresh
 
+  sql-ducklake:
+    desc: Open DuckLake (read-only) in the DuckDB shell
+    interactive: true
+    dotenv: ['.env']
+    cmds:
+      - |
+        duckdb -cmd "INSTALL ducklake; INSTALL postgres;
+        ATTACH 'ducklake:postgres:${BUEHRLE_DUCKLAKE_CATALOG:-postgresql://buehrle:buehrle@localhost:5432/buehrle_ducklake}' AS ducklake (READ_ONLY, METADATA_SCHEMA 'ducklake');
+        USE ducklake;"
+
   drop-db:
     desc: 'Delete the active backend (destructive). Use --target duckdb|ducklake|both to override. Full DuckLake wipe: task drop-db -- --target both, then docker compose down -v'
     cmds:
