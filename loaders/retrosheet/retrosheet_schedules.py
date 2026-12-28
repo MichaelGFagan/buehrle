@@ -8,7 +8,7 @@ import pyarrow as pa
 
 from loaders.cli import add_season_args, resolve_seasons, run_loader, validate_season_args
 from loaders.dlt_utils import make_pipeline, to_arrow
-from loaders.retrosheet.retrosheet_sync import REPO_DIR, sync
+from loaders.retrosheet.retrosheet_sync import REPO_DIR, find_file, sync
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
 
@@ -57,15 +57,13 @@ def schedules(start_season: int, end_season: int, update: bool = False) -> Itera
     from_season = start_season if update else state.get('last_season', start_season)
 
     for season in range(from_season, end_season + 1):
-        path = SCHEDULE_PATH.format(season=season)
-        for candidate in [path, path.lower()]:
-            try:
-                table = _fetch(candidate)
-                break
-            except Exception:
-                continue
-        else:
-            logging.warning(f'Could not load schedule for {season}')
+        path = find_file(SCHEDULE_PATH.format(season=season))
+        try:
+            if path is None:
+                raise FileNotFoundError('no schedule file')
+            table = _fetch(path)
+        except Exception as e:
+            logging.warning(f'Could not load schedule for {season}: {e}')
             continue
         yield table
         state['last_season'] = season

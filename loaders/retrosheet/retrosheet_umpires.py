@@ -8,7 +8,7 @@ import pyarrow as pa
 
 from loaders.cli import add_season_args, resolve_seasons, run_loader, validate_season_args
 from loaders.dlt_utils import make_pipeline, to_arrow
-from loaders.retrosheet.retrosheet_sync import REPO_DIR, check
+from loaders.retrosheet.retrosheet_sync import REPO_DIR, check, find_file
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
 
@@ -21,8 +21,7 @@ PIPELINE_NAME = 'retrosheet_umpires'  # destination schema (== dlt pipeline/data
 WATERMARKS = {'umpires': 'season'}
 
 
-def _load_season(season: int) -> pa.Table:
-    path = os.path.join(REPO_DIR, f'seasons/{season}/UMPIRES{season}.txt')
+def _load_season(season: int, path: str) -> pa.Table:
     df = (
         pl.read_csv(path, infer_schema_length=0)
         .rename(COLUMN_RENAMES)
@@ -41,13 +40,13 @@ def umpires(start_season: int, end_season: int, update: bool = False) -> Iterato
     from_season = start_season if update else state.get('last_season', start_season)
 
     for season in range(from_season, end_season + 1):
-        path = os.path.join(REPO_DIR, f'seasons/{season}/UMPIRES{season}.txt')
-        if not os.path.exists(path):
+        path = find_file(os.path.join(REPO_DIR, f'seasons/{season}/UMPIRES{season}.txt'))
+        if path is None:
             logging.warning(f'No umpires file for {season}')
             continue
 
         logging.info(f'Loading umpires for {season}')
-        yield _load_season(season)
+        yield _load_season(season, path)
         state['last_season'] = season
 
 

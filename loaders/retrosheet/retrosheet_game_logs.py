@@ -9,7 +9,7 @@ import pyarrow as pa
 
 from loaders.cli import add_season_args, resolve_seasons, run_loader, validate_season_args
 from loaders.dlt_utils import make_pipeline, to_arrow
-from loaders.retrosheet.retrosheet_sync import REPO_DIR, check
+from loaders.retrosheet.retrosheet_sync import REPO_DIR, check, find_file
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
 
@@ -118,15 +118,13 @@ def game_logs(
 
     if playoffs != 'only':
         for season in range(from_season, end_season + 1):
-            path = SEASON_PATH.format(season=season)
-            for candidate in [path, path.lower()]:
-                try:
-                    df = _fetch(candidate)
-                    break
-                except Exception:
-                    continue
-            else:
-                logging.warning(f'Could not load season {season}')
+            path = find_file(SEASON_PATH.format(season=season))
+            try:
+                if path is None:
+                    raise FileNotFoundError('no game log file')
+                df = _fetch(path)
+            except Exception as e:
+                logging.warning(f'Could not load season {season}: {e}')
                 continue
             yield _add_game_type(df, 'regular_season')
             state['last_season'] = season
@@ -134,7 +132,10 @@ def game_logs(
     if playoffs in ('include', 'only'):
         for playoff in RetrosheetPlayoff:
             try:
-                df = _fetch(PLAYOFF_PATH.format(suffix=playoff.value))
+                path = find_file(PLAYOFF_PATH.format(suffix=playoff.value))
+                if path is None:
+                    raise FileNotFoundError('no game log file')
+                df = _fetch(path)
                 yield _add_game_type(df, playoff.game_type())
             except Exception as e:
                 logging.warning(f'Could not load {playoff.name}: {e}')

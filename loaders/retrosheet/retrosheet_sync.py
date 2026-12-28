@@ -21,6 +21,20 @@ def check() -> None:
         )
 
 
+def find_file(path: str) -> str | None:
+    """Return the file at ``path``, ignoring the case of its name, or ``None``.
+
+    Retrosheet's filename case varies between seasons, and Linux is case-sensitive.
+    """
+    directory, filename = os.path.split(path)
+    if not os.path.isdir(directory):
+        return None
+    for entry in os.listdir(directory):
+        if entry.lower() == filename.lower():
+            return os.path.join(directory, entry)
+    return None
+
+
 def sync():
     if os.path.isdir(os.path.join(REPO_DIR, '.git')):
         logging.info(f'Repo already cloned at {REPO_DIR}, pulling latest...')
