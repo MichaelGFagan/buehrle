@@ -206,12 +206,12 @@ models:
     label: 'batting_hbp'
     type: simple
     agg: sum
-    expr: 'hbp'
+    expr: 'coalesce(hbp, 0)'
   - name: batting_sf
     label: 'batting_sf'
     type: simple
     agg: sum
-    expr: 'sf'
+    expr: 'coalesce(sf, 0)'
   - name: batting_tob_lg
     label: 'batting_tob_lg'
     type: simple

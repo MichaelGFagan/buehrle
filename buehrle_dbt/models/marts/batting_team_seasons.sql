@@ -35,7 +35,7 @@ select
     fg.obp,
     fg.slg,
     fg.ops,
-    100 * ((fg.h + fg.bb + fg.hbp) / bref.tob_lg + fg.tb / bref.tb_lg - 1) as ops_plus,
+    100 * ((fg.h + fg.bb + coalesce(fg.hbp, 0)) / bref.tob_lg + fg.tb / bref.tb_lg - 1) as ops_plus,
     fg.woba,
     fg.wrc_plus,
     bref.bwar,

@@ -109,7 +109,8 @@ grouped as (
         max(ops) as ops_single,
         max(woba) as woba_single,
         max(wrc_plus) as wrc_plus_single,
-        sum(woba * (ab + bb - ibb + sf + hbp)) / nullif(sum(case when woba is not null then ab + bb - ibb + sf + hbp end), 0) as woba_combined,
+        -- IBB, SF, and HBP were not recorded in some seasons. Count them as zero in formulas.
+        sum(woba * (ab + bb - coalesce(ibb, 0) + coalesce(sf, 0) + coalesce(hbp, 0))) / nullif(sum(case when woba is not null then ab + bb - coalesce(ibb, 0) + coalesce(sf, 0) + coalesce(hbp, 0) end), 0) as woba_combined,
         sum(wrc_plus * pa) / nullif(sum(case when wrc_plus is not null then pa end), 0) as wrc_plus_combined,
         sum(fwar) as fwar
     from mapped
@@ -147,11 +148,11 @@ select
     sf,
     ibb,
     case when row_count = 1 then avg_single else h / nullif(ab, 0) end as avg,
-    case when row_count = 1 then obp_single else (h + bb + hbp) / nullif(ab + bb + hbp + sf, 0) end as obp,
+    case when row_count = 1 then obp_single else (h + bb + coalesce(hbp, 0)) / nullif(ab + bb + coalesce(hbp, 0) + coalesce(sf, 0), 0) end as obp,
     case when row_count = 1 then slg_single
         else (h + doubles + 2 * triples + 3 * hr) / nullif(ab, 0) end as slg,
     case when row_count = 1 then ops_single
-        else (h + bb + hbp) / nullif(ab + bb + hbp + sf, 0)
+        else (h + bb + coalesce(hbp, 0)) / nullif(ab + bb + coalesce(hbp, 0) + coalesce(sf, 0), 0)
             + (h + doubles + 2 * triples + 3 * hr) / nullif(ab, 0) end as ops,
     case when row_count = 1 then woba_single else woba_combined end as woba,
     case when row_count = 1 then wrc_plus_single else wrc_plus_combined end as wrc_plus,
