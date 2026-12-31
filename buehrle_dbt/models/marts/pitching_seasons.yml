@@ -671,3 +671,67 @@ models:
     description: Called strike rate (CStr%). Share of all pitches that are called strikes. https://library.fangraphs.com/offense/plate-discipline/
   - name: csw_pct
     description: Called plus swinging strike rate (CSW%). Called strikes plus whiffs, divided by total pitches. https://library.fangraphs.com/offense/plate-discipline/
+  - name: bbe
+    description: Batted ball events (BBE). Tracked batted balls (attempts) with exit velocity and launch angle. https://baseballsavant.mlb.com/csv-docs
+  - name: ev
+    description: Average exit velocity (EV). Average speed of the ball off the bat on batted balls, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: max_ev
+    description: Maximum exit velocity (maxEV). Hardest-hit ball of the season, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: ev90
+    description: 90th percentile exit velocity (EV90). Exit velocity that only the hardest 10 percent of batted balls exceed. Blank on total rows. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: la
+    description: Average launch angle (LA). Average vertical angle of the ball off the bat, in degrees. https://baseballsavant.mlb.com/csv-docs
+  - name: barrels
+    description: Barrels (Barrels). Batted balls with the exit velocity and launch angle combination that historically produces at least a .500 average and 1.500 slugging. https://www.mlb.com/glossary/statcast/barrel
+  - name: barrel_pct
+    description: Barrel rate (Barrel%). Barrels divided by batted ball events. https://www.mlb.com/glossary/statcast/barrel
+  - name: hard_hit
+    description: Hard-hit balls (HardHit). Count of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: hard_hit_pct
+    description: Hard-hit rate (HardHit%). Share of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: competitive_swings
+    description: Competitive swings (Comp Swings). Swings tracked for bat tracking, leaving out check swings and other non-competitive swings. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: swords
+    description: Swords (Swords). Swings where the batter misses by a wide margin, a measure of awkward swings. https://www.mlb.com/glossary/statcast/swords
+  - name: avg_bat_speed
+    description: Average bat speed (Bat Speed). Average speed of the sweet spot of the bat on competitive swings, in mph. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: swing_length
+    description: Average swing length (Swing Length). Average distance the head of the bat travels during a swing, in feet. https://www.mlb.com/glossary/statcast/swing-length
+  - name: hard_swing_rate
+    description: Fast swing rate (Fast Swing%). Share of competitive swings at 75 mph or faster. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: squared_up_per_contact
+    description: Squared-up rate per bat contact (Squared-Up/Contact). Share of contacts that square up the ball. https://www.mlb.com/glossary/statcast/squared-up
+  - name: squared_up_per_swing
+    description: Squared-up rate per swing (Squared-Up/Swing). Share of swings that square up the ball (contact at or near the best possible exit velocity for the swing). https://www.mlb.com/glossary/statcast/squared-up
+  - name: blast_per_contact
+    description: Blast rate per bat contact (Blast/Contact). Share of contacts that are blasts. https://www.mlb.com/glossary/statcast/blast
+  - name: blast_per_swing
+    description: Blast rate per swing (Blast/Swing). Share of swings that are blasts (squared-up and fast). https://www.mlb.com/glossary/statcast/blast
+  - name: tilt
+    description: Swing path tilt (Tilt). Angle of the swing path relative to the ground, in degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: attack_angle
+    description: Attack angle (Attack Angle). Vertical angle the bat is moving at contact, in degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: attack_direction
+    description: Attack direction (Attack Dir). Horizontal angle the bat is moving at contact, in degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: ideal_attack_angle_pct
+    description: Ideal attack angle rate (Ideal AA%). Share of competitive swings with an attack angle between 5 and 20 degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: depth_in_box
+    description: Depth in the box (Depth). How deep in the batter's box the batter stands, in inches. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: distance_off_plate
+    description: Distance off the plate (Off Plate). How far from home plate the batter stands, in inches. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: stuff_plus
+    description: Stuff plus (Stuff+). A model score for the physical quality of a pitcher's pitches (velocity, movement, release), where 100 is average. https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+  - name: location_plus
+    description: Location+ (Location+). Model grade of pitch location, scaled so 100 is average. Blank on total rows. https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+  - name: pitching_plus
+    description: Pitching+ (Pitching+). Model grade of pitch quality and location together, scaled so 100 is average. Blank on total rows. https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+  - name: pitchingbot_overall
+    description: PitchingBot overall grade (PB Overall). Overall grade for a pitcher from the PitchingBot model, on a 20-80 scouting scale. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+  - name: pitchingbot_stuff
+    description: PitchingBot stuff grade (botStf). PitchingBot grade of pitch quality on the 20-80 scouting scale. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+  - name: pitchingbot_command
+    description: PitchingBot command grade (botCmd). PitchingBot grade of pitch location on the 20-80 scouting scale. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+  - name: pitchingbot_era
+    description: PitchingBot expected ERA (botERA). ERA expected from PitchingBot pitch grades. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+  - name: pitchingbot_xrv100
+    description: PitchingBot expected run value per 100 (botxRV100). Expected run value per 100 pitches from PitchingBot. Negative is better for the pitcher. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/

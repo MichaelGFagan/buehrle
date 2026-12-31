@@ -116,6 +116,34 @@
         ['pitching_careers', "fangraphs_id = '3137'", 'swstr_pct', 0.132775047],
 ]) %}
 
+{#- Statcast and pitch models #}
+{% do checks.extend([
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'bbe', 481.0],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'ev', 87.446724696],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'barrels', 32.0],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'avg_bat_speed', 71.091530911],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'stuff_plus', 112.193241525],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'location_plus', 100.097556497],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'pitchingbot_stuff', 58.884171433],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'ev90', 104.3],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'bbe', 413.0],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'ev', 88.350223982],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'barrels', 32.0],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'avg_bat_speed', 71.433915396],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'stuff_plus', none],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'location_plus', none],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'pitchingbot_stuff', 43.24550605],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'ev90', none],
+        ['pitching_careers', "fangraphs_id = '3137'", 'bbe', 4480.0],
+        ['pitching_careers', "fangraphs_id = '3137'", 'ev', 87.451860001],
+        ['pitching_careers', "fangraphs_id = '3137'", 'barrels', 327.0],
+        ['pitching_careers', "fangraphs_id = '3137'", 'avg_bat_speed', 72.208717429],
+        ['pitching_careers', "fangraphs_id = '3137'", 'stuff_plus', none],
+        ['pitching_careers', "fangraphs_id = '3137'", 'location_plus', none],
+        ['pitching_careers', "fangraphs_id = '3137'", 'pitchingbot_stuff', 52.053628284],
+        ['pitching_careers', "fangraphs_id = '3137'", 'ev90', none],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

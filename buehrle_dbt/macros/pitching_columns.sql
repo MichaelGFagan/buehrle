@@ -107,6 +107,42 @@
         ["csw_pct", "wavg", "pitches"],
     ]) %}
 
+    {#- Statcast and pitch models #}
+    {% do columns.extend([
+        ["bbe", "count"],
+        ["ev", "wavg", "bbe"],
+        ["max_ev", "max"],
+        ["ev90", "blank"],
+        ["la", "wavg", "bbe"],
+        ["barrels", "count"],
+        ["barrel_pct", "ratio", "barrels", "bbe"],
+        ["hard_hit", "count"],
+        ["hard_hit_pct", "ratio", "hard_hit", "bbe"],
+        ["competitive_swings", "count"],
+        ["swords", "count"],
+        ["avg_bat_speed", "wavg", "competitive_swings"],
+        ["swing_length", "wavg", "competitive_swings"],
+        ["hard_swing_rate", "wavg", "competitive_swings"],
+        ["squared_up_per_contact", "wavg", "competitive_swings"],
+        ["squared_up_per_swing", "wavg", "competitive_swings"],
+        ["blast_per_contact", "wavg", "competitive_swings"],
+        ["blast_per_swing", "wavg", "competitive_swings"],
+        ["tilt", "wavg", "competitive_swings"],
+        ["attack_angle", "wavg", "competitive_swings"],
+        ["attack_direction", "wavg", "competitive_swings"],
+        ["ideal_attack_angle_pct", "wavg", "competitive_swings"],
+        ["depth_in_box", "wavg", "competitive_swings"],
+        ["distance_off_plate", "wavg", "competitive_swings"],
+        ["stuff_plus", "blank"],
+        ["location_plus", "blank"],
+        ["pitching_plus", "blank"],
+        ["pitchingbot_overall", "wavg", "pitches"],
+        ["pitchingbot_stuff", "wavg", "pitches"],
+        ["pitchingbot_command", "wavg", "pitches"],
+        ["pitchingbot_era", "wavg", "pitches"],
+        ["pitchingbot_xrv100", "wavg", "pitches"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
@@ -123,6 +159,26 @@
     {% do sources.update({
         "start_ip": "round(pitching.start_ip, 1)",
         "relief_ip": "round(pitching.relief_ip, 1)",
+    }) %}
+
+    {#- Statcast and pitch models #}
+    {% do sources.update({
+        "bbe": "case when pitching.season >= 2015 then pitching.events end",
+        "hard_swing_rate": "pitching.fast_swing_pct",
+        "squared_up_per_contact": "pitching.squared_up_contact_pct",
+        "squared_up_per_swing": "pitching.squared_up_swing_pct",
+        "blast_per_contact": "pitching.blast_contact_pct",
+        "blast_per_swing": "pitching.blast_swing_pct",
+        "barrels": "case when pitching.season >= 2015 then pitching.barrels end",
+        "barrel_pct": "case when pitching.season >= 2015 then pitching.barrel_pct end",
+        "hard_hit": "case when pitching.season >= 2015 then pitching.hard_hit end",
+        "hard_hit_pct": "case when pitching.season >= 2015 then pitching.hard_hit_pct end",
+        "location_plus": "pitching.sp_location",
+        "pitching_plus": "pitching.sp_pitching",
+        "pitchingbot_stuff": "pitching.pb_stuff",
+        "pitchingbot_command": "pitching.pb_command",
+        "pitchingbot_era": "pitching.pb_era",
+        "pitchingbot_xrv100": "pitching.pb_x_rv100",
     }) %}
 
     {{ return(sources) }}

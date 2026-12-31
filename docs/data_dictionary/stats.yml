@@ -1545,7 +1545,7 @@ stats:
     format: int
     category: statcast
     roles: [batting, pitching]
-    sources: [statcast_batting_leaderboards.exit_velo_barrels.attempts, statcast_pitching_leaderboards.exit_velo_barrels.attempts, fangraphs.batting.events]
+    sources: [statcast_batting_leaderboards.exit_velo_barrels.attempts, statcast_pitching_leaderboards.exit_velo_barrels.attempts, fangraphs.batting.events, fangraphs.pitching.events]
     needs_review: true
   max_distance:
     abbr: Max Dist
@@ -1656,7 +1656,7 @@ stats:
     format: mph1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.avg_bat_speed, fangraphs.batting.avg_bat_speed]
+    sources: [statcast_batting_leaderboards.bat_tracking.avg_bat_speed, fangraphs.batting.avg_bat_speed, fangraphs.pitching.avg_bat_speed]
   swing_length:
     abbr: Swing Length
     name: Average swing length
@@ -1665,7 +1665,7 @@ stats:
     format: decimal1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.swing_length, fangraphs.batting.swing_length]
+    sources: [statcast_batting_leaderboards.bat_tracking.swing_length, fangraphs.batting.swing_length, fangraphs.pitching.swing_length]
   hard_swing_rate:
     abbr: Fast Swing%
     name: Fast swing rate
@@ -1674,7 +1674,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.hard_swing_rate, fangraphs.batting.fast_swing_pct]
+    sources: [statcast_batting_leaderboards.bat_tracking.hard_swing_rate, fangraphs.batting.fast_swing_pct, fangraphs.pitching.fast_swing_pct]
     needs_review: true
   squared_up_per_swing:
     abbr: Squared-Up/Swing
@@ -1684,7 +1684,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_swing, fangraphs.batting.squared_up_swing_pct]
+    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_swing, fangraphs.batting.squared_up_swing_pct, fangraphs.pitching.squared_up_swing_pct]
   squared_up_per_contact:
     abbr: Squared-Up/Contact
     name: Squared-up rate per bat contact
@@ -1693,7 +1693,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact, fangraphs.batting.squared_up_contact_pct]
+    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact, fangraphs.batting.squared_up_contact_pct, fangraphs.pitching.squared_up_contact_pct]
   blast_per_swing:
     abbr: Blast/Swing
     name: Blast rate per swing
@@ -1702,7 +1702,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_swing, fangraphs.batting.blast_swing_pct]
+    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_swing, fangraphs.batting.blast_swing_pct, fangraphs.pitching.blast_swing_pct]
   blast_per_contact:
     abbr: Blast/Contact
     name: Blast rate per bat contact
@@ -1711,7 +1711,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact, fangraphs.batting.blast_contact_pct]
+    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact, fangraphs.batting.blast_contact_pct, fangraphs.pitching.blast_contact_pct]
   swords:
     abbr: Swords
     name: Swords
@@ -1720,7 +1720,7 @@ stats:
     format: int
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.swords, fangraphs.batting.swords]
+    sources: [statcast_batting_leaderboards.bat_tracking.swords, fangraphs.batting.swords, fangraphs.pitching.swords]
     needs_review: true
   whiff_pct:
     abbr: Whiff%
@@ -2165,7 +2165,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: mph1
     category: statcast
-    sources: [fangraphs.batting.ev90]
+    sources: [fangraphs.batting.ev90, fangraphs.pitching.ev90]
   competitive_swings:
     abbr: "Comp Swings"
     name: "Competitive swings"
@@ -2173,7 +2173,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: int
     category: statcast
-    sources: [fangraphs.batting.competitive_swings]
+    sources: [fangraphs.batting.competitive_swings, fangraphs.pitching.competitive_swings]
   tilt:
     abbr: "Tilt"
     name: "Swing path tilt"
@@ -2181,7 +2181,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: degrees1
     category: statcast
-    sources: [fangraphs.batting.tilt]
+    sources: [fangraphs.batting.tilt, fangraphs.pitching.tilt]
   attack_angle:
     abbr: "Attack Angle"
     name: "Attack angle"
@@ -2189,7 +2189,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: degrees1
     category: statcast
-    sources: [fangraphs.batting.attack_angle]
+    sources: [fangraphs.batting.attack_angle, fangraphs.pitching.attack_angle]
   attack_direction:
     abbr: "Attack Dir"
     name: "Attack direction"
@@ -2197,7 +2197,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: degrees1
     category: statcast
-    sources: [fangraphs.batting.attack_direction]
+    sources: [fangraphs.batting.attack_direction, fangraphs.pitching.attack_direction]
   ideal_attack_angle_pct:
     abbr: "Ideal AA%"
     name: "Ideal attack angle rate"
@@ -2205,7 +2205,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: pct1
     category: statcast
-    sources: [fangraphs.batting.ideal_attack_angle_pct]
+    sources: [fangraphs.batting.ideal_attack_angle_pct, fangraphs.pitching.ideal_attack_angle_pct]
   depth_in_box:
     abbr: "Depth"
     name: "Depth in the box"
@@ -2213,7 +2213,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: inches1
     category: statcast
-    sources: [fangraphs.batting.depth_in_box]
+    sources: [fangraphs.batting.depth_in_box, fangraphs.pitching.depth_in_box]
   distance_off_plate:
     abbr: "Off Plate"
     name: "Distance off the plate"
@@ -2221,7 +2221,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
     format: inches1
     category: statcast
-    sources: [fangraphs.batting.distance_off_plate]
+    sources: [fangraphs.batting.distance_off_plate, fangraphs.pitching.distance_off_plate]
   bb_pct_plus:
     abbr: "BB%+"
     name: "League-adjusted walk rate"
@@ -2526,6 +2526,54 @@ stats:
     format: int
     category: win_probability
     sources: [fangraphs.pitching.md]
+  location_plus:
+    abbr: "Location+"
+    name: "Location+"
+    definition: "Model grade of pitch location, scaled so 100 is average. Blank on total rows."
+    url: https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+    format: index
+    category: pitch_model
+    sources: [fangraphs.pitching.sp_location]
+  pitching_plus:
+    abbr: "Pitching+"
+    name: "Pitching+"
+    definition: "Model grade of pitch quality and location together, scaled so 100 is average. Blank on total rows."
+    url: https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+    format: index
+    category: pitch_model
+    sources: [fangraphs.pitching.sp_pitching]
+  pitchingbot_stuff:
+    abbr: "botStf"
+    name: "PitchingBot stuff grade"
+    definition: "PitchingBot grade of pitch quality on the 20-80 scouting scale."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: int
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_stuff]
+  pitchingbot_command:
+    abbr: "botCmd"
+    name: "PitchingBot command grade"
+    definition: "PitchingBot grade of pitch location on the 20-80 scouting scale."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: int
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_command]
+  pitchingbot_era:
+    abbr: "botERA"
+    name: "PitchingBot expected ERA"
+    definition: "ERA expected from PitchingBot pitch grades."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: decimal2
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_era]
+  pitchingbot_xrv100:
+    abbr: "botxRV100"
+    name: "PitchingBot expected run value per 100"
+    definition: "Expected run value per 100 pitches from PitchingBot. Negative is better for the pitcher."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: decimal2
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_x_rv100]
 
 families:
   fangraphs_pitch_type_pfx:
