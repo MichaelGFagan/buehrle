@@ -1,0 +1,39 @@
+-- Known values of the expansion columns: one single-team season, one
+-- multi-team season, and one career per step. Returns one row per failed check.
+{% set checks = [] %}
+
+{#- Simple rates #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'singles', 85.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'iso', 0.379248659],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'babip', 0.367469879],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bb_pct', 0.188920454],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'tto_pct', 0.51420455],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'singles', 73.0],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'iso', 0.209923664],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'babip', 0.249376559],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'bb_pct', 0.203313253],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'tto_pct', 0.388554217],
+        ['batting_careers', "fangraphs_id = '10155'", 'singles', 1046.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'iso', 0.268364198],
+        ['batting_careers', "fangraphs_id = '10155'", 'babip', 0.338540452],
+        ['batting_careers', "fangraphs_id = '10155'", 'bb_pct', 0.14980222],
+        ['batting_careers', "fangraphs_id = '10155'", 'tto_pct', 0.437412275],
+]) %}
+
+{% for model, filter, column, expected in checks %}
+{% if not loop.first %}union all{% endif %}
+select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
+where not exists (
+    select 1
+    from {{ ref(model) }}
+    where {{ filter }}
+        {%- if expected is none %}
+        and {{ column }} is null
+        {%- elif expected is string %}
+        and {{ column }} = '{{ expected }}'
+        {%- else %}
+        and abs({{ column }} - {{ expected }}) < 0.000001
+        {%- endif %}
+)
+{% endfor %}

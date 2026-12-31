@@ -3,12 +3,31 @@
 {% macro batting_fangraphs_columns() %}
     {% set columns = [] %}
 
+    {#- Simple rates #}
+    {% do columns.extend([
+        ["singles", "count"],
+        ["iso", "ratio", "doubles + 2 * triples + 3 * hr", "ab"],
+        ["babip", "ratio", "h - hr", "ab - so - hr + coalesce(sf, 0)"],
+        ["bb_pct", "ratio", "bb", "pa"],
+        ["k_pct", "ratio", "so", "pa"],
+        ["bb_k", "ratio", "bb", "so"],
+        ["hr_pct", "ratio", "hr", "pa"],
+        ["sb_pct", "ratio", "sb", "sb + cs"],
+        ["tto_pct", "ratio", "hr + bb + so", "pa"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
 {#- FanGraphs columns that are renamed or computed from the staging model. -#}
 {% macro batting_fangraphs_sources() %}
     {% set sources = {} %}
+
+    {#- Simple rates #}
+    {% do sources.update({
+        "hr_pct": "batting.hr / nullif(batting.pa, 0)",
+        "sb_pct": "batting.sb / nullif(batting.sb + batting.cs, 0)",
+    }) %}
 
     {{ return(sources) }}
 {% endmacro %}

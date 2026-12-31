@@ -482,3 +482,21 @@ models:
     description: pa_minimum less the AL/NL minimum.
   - name: negro_league_ab
     description: At bats in the Negro Leagues.
+  - name: singles
+    description: Singles (1B). Hits on which the batter reaches first base safely. Named in full because a column cannot start with a digit. https://www.mlb.com/glossary/standard-stats/single
+  - name: iso
+    description: Isolated power (ISO). Slugging percentage minus batting average. Measures extra-base power. https://library.fangraphs.com/offense/iso/
+  - name: babip
+    description: Batting average on balls in play (BABIP). Batting average counting only balls put in play, calculated as (H - HR) / (AB - SO - HR + SF). For pitchers, the same figure for batters they faced. https://library.fangraphs.com/offense/babip/
+  - name: bb_pct
+    description: Walk rate (BB%). Walks divided by plate appearances. For pitchers, walks divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: k_pct
+    description: Strikeout rate (K%). Strikeouts divided by plate appearances. For pitchers, strikeouts divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_k
+    description: Walk-to-strikeout ratio (BB/K). Walks divided by strikeouts. https://library.fangraphs.com/offense/rate-stats/
+  - name: hr_pct
+    description: Home run rate (HR%). Home runs divided by plate appearances. https://www.baseball-reference.com/about/bat_glossary.shtml
+  - name: sb_pct
+    description: Stolen base percentage (SB%). Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing. https://www.baseball-reference.com/about/bat_glossary.shtml
+  - name: tto_pct
+    description: Three true outcomes rate (TTO%). Home runs, walks, and strikeouts divided by plate appearances or batters faced. https://library.fangraphs.com/

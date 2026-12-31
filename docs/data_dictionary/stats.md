@@ -370,6 +370,14 @@ Notes:
 
 - `inn`: Baseball Reference reports innings at all positions combined, and the unit may differ. Verify before merging.
 
+### Batting
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `hr_pct` | HR% | [Home run rate](https://www.baseball-reference.com/about/bat_glossary.shtml) | Home runs divided by plate appearances. | `pct1` | none |
+| `sb_pct` | SB% | [Stolen base percentage](https://www.baseball-reference.com/about/bat_glossary.shtml) | Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing. | `pct1` | none |
+| `tto_pct` | TTO% | [Three true outcomes rate](https://library.fangraphs.com/) | Home runs, walks, and strikeouts divided by plate appearances or batters faced. | `pct1` | `fangraphs.batting.tto_pct` |
+
 ## Column families not yet defined
 
 A mart that uses one of these columns needs a dictionary entry first.

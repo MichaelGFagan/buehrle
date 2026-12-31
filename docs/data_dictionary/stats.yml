@@ -1942,6 +1942,31 @@ stats:
 
 # Groups of related columns that are too numerous to list one by one. A mart
 # that uses any column from a family needs its own entry in `stats` first.
+  hr_pct:
+    abbr: "HR%"
+    name: "Home run rate"
+    definition: "Home runs divided by plate appearances."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: pct1
+    category: batting
+    sources: []
+  sb_pct:
+    abbr: "SB%"
+    name: "Stolen base percentage"
+    definition: "Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: pct1
+    category: batting
+    sources: []
+  tto_pct:
+    abbr: "TTO%"
+    name: "Three true outcomes rate"
+    definition: "Home runs, walks, and strikeouts divided by plate appearances or batters faced."
+    url: https://library.fangraphs.com/
+    format: pct1
+    category: batting
+    sources: [fangraphs.batting.tto_pct]
+
 families:
   fangraphs_pitch_type_pfx:
     description: PITCHf/x pitch-type columns on FanGraphs batting and pitching tables (usage, velocity, movement, run values, plate discipline by pitch type).
