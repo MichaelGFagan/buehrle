@@ -100,3 +100,23 @@ models:
     description: League earned runs (ER(lg)). Earned runs the average league pitcher would allow over the same innings, with a park adjustment. 100 * er_lg / er gives ERA+. Empty when any row in the total lacks it.
   - name: outs
     description: Outs recorded. Innings pitched converted to outs (221.1 IP is 664 outs). Used to add innings exactly.
+  - name: k_pct
+    description: Strikeout rate (K%). Strikeouts divided by plate appearances. For pitchers, strikeouts divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_pct
+    description: Walk rate (BB%). Walks divided by plate appearances. For pitchers, walks divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: k_bb_pct
+    description: Strikeout minus walk rate (K-BB%). Strikeout rate minus walk rate. https://library.fangraphs.com/pitching/rate-stats/
+  - name: avg
+    description: Batting average (AVG). A player's hits divided by their at-bats. For pitchers, the batting average of opposing hitters. https://www.mlb.com/glossary/standard-stats/batting-average
+  - name: babip
+    description: Batting average on balls in play (BABIP). Batting average counting only balls put in play, calculated as (H - HR) / (AB - SO - HR + SF). For pitchers, the same figure for batters they faced. https://library.fangraphs.com/offense/babip/
+  - name: lob_pct
+    description: Left on base percentage (LOB%). Share of baserunners a pitcher strands. https://library.fangraphs.com/pitching/lob/
+  - name: tto_pct
+    description: Three true outcomes rate (TTO%). Home runs, walks, and strikeouts divided by plate appearances or batters faced. https://library.fangraphs.com/
+  - name: qs
+    description: Quality starts (QS). Starts in which the pitcher goes at least six innings and allows three or fewer earned runs. https://www.mlb.com/glossary/standard-stats/quality-start
+  - name: hld
+    description: Holds (HLD). Relief appearances in which a pitcher enters in a save situation, records at least one out, and leaves with the lead without finishing the game. https://www.mlb.com/glossary/standard-stats/hold
+  - name: bs
+    description: Blown saves (BS). Save opportunities in which the pitcher allows the tying or go-ahead run. https://www.mlb.com/glossary/standard-stats/blown-save

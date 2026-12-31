@@ -401,7 +401,7 @@ Notes:
 |---|---|---|---|---|---|
 | `hr_pct` | HR% | [Home run rate](https://www.baseball-reference.com/about/bat_glossary.shtml) | Home runs divided by plate appearances. | `pct1` | none |
 | `sb_pct` | SB% | [Stolen base percentage](https://www.baseball-reference.com/about/bat_glossary.shtml) | Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing. | `pct1` | none |
-| `tto_pct` | TTO% | [Three true outcomes rate](https://library.fangraphs.com/) | Home runs, walks, and strikeouts divided by plate appearances or batters faced. | `pct1` | `fangraphs.batting.tto_pct` |
+| `tto_pct` | TTO% | [Three true outcomes rate](https://library.fangraphs.com/) | Home runs, walks, and strikeouts divided by plate appearances or batters faced. | `pct1` | `fangraphs.batting.tto_pct`, `fangraphs.pitching.tto_pct` |
 
 ### Baserunning
 
@@ -445,6 +445,12 @@ Notes:
 | `soft_pct_plus` | Soft%+ | [League-adjusted soft contact rate](https://library.fangraphs.com/offense/rate-stats/) | The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.soft_pct_plus` |
 | `med_pct_plus` | Med%+ | [League-adjusted medium contact rate](https://library.fangraphs.com/offense/rate-stats/) | The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.med_pct_plus` |
 | `hard_pct_plus` | Hard%+ | [League-adjusted hard contact rate](https://library.fangraphs.com/offense/rate-stats/) | The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.hard_pct_plus` |
+
+### Pitching
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `k_bb_pct` | K-BB% | [Strikeout minus walk rate](https://library.fangraphs.com/pitching/rate-stats/) | Strikeout rate minus walk rate. | `pct1` | `fangraphs.pitching.k_bb_pct` |
 
 ## Column families not yet defined
 

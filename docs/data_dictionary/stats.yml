@@ -1965,7 +1965,7 @@ stats:
     url: https://library.fangraphs.com/
     format: pct1
     category: batting
-    sources: [fangraphs.batting.tto_pct]
+    sources: [fangraphs.batting.tto_pct, fangraphs.pitching.tto_pct]
   xbr:
     abbr: "XBR"
     name: "Extra base running runs"
@@ -2350,6 +2350,14 @@ stats:
     format: index
     category: league_adjusted
     sources: [fangraphs.batting.hard_pct_plus]
+  k_bb_pct:
+    abbr: "K-BB%"
+    name: "Strikeout minus walk rate"
+    definition: "Strikeout rate minus walk rate."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: pct1
+    category: pitching
+    sources: [fangraphs.pitching.k_bb_pct]
 
 families:
   fangraphs_pitch_type_pfx:
