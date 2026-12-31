@@ -304,6 +304,37 @@ Notes:
 | `csw_pct` | CSW% | [Called plus swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Called strikes plus whiffs, divided by total pitches. | `pct1` | `fangraphs.batting.c_plus_sw_str_pct`, `fangraphs.pitching.c_plus_sw_str_pct` |
 | `balls` | Balls | [Balls](https://library.fangraphs.com/offense/plate-discipline/) | Pitches called balls, including walks and hit batters as the data provider counts them. | `int` | `fangraphs.batting.balls`, `fangraphs.pitching.balls` |
 | `strikes` | Strikes | [Strikes](https://library.fangraphs.com/offense/plate-discipline/) | Pitches that counted as strikes, including balls put in play. | `int` | `fangraphs.batting.strikes`, `fangraphs.pitching.strikes` |
+| `sc_h_zone_pct` | SC H Zone% | [Statcast heart zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the heart region, from Statcast. | `pct1` | `fangraphs.batting.sc_h_zone_pct` |
+| `sc_h_swing_pct` | SC H Swing% | [Statcast heart zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the heart region, from Statcast. | `pct1` | `fangraphs.batting.sc_h_swing_pct` |
+| `sc_h_contact_pct` | SC H Contact% | [Statcast heart zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the heart region, from Statcast. | `pct1` | `fangraphs.batting.sc_h_contact_pct` |
+| `sc_s_zone_pct` | SC S Zone% | [Statcast shadow zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_s_zone_pct` |
+| `sc_s_swing_pct` | SC S Swing% | [Statcast shadow zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_s_swing_pct` |
+| `sc_s_contact_pct` | SC S Contact% | [Statcast shadow zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_s_contact_pct` |
+| `sc_c_zone_pct` | SC C Zone% | [Statcast chase zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the chase region, from Statcast. | `pct1` | `fangraphs.batting.sc_c_zone_pct` |
+| `sc_c_swing_pct` | SC C Swing% | [Statcast chase zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the chase region, from Statcast. | `pct1` | `fangraphs.batting.sc_c_swing_pct` |
+| `sc_c_contact_pct` | SC C Contact% | [Statcast chase zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the chase region, from Statcast. | `pct1` | `fangraphs.batting.sc_c_contact_pct` |
+| `sc_w_zone_pct` | SC W Zone% | [Statcast waste zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the waste region, from Statcast. | `pct1` | `fangraphs.batting.sc_w_zone_pct` |
+| `sc_w_swing_pct` | SC W Swing% | [Statcast waste zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the waste region, from Statcast. | `pct1` | `fangraphs.batting.sc_w_swing_pct` |
+| `sc_w_contact_pct` | SC W Contact% | [Statcast waste zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the waste region, from Statcast. | `pct1` | `fangraphs.batting.sc_w_contact_pct` |
+| `sc_si_zone_pct` | SC Si Zone% | [Statcast inner shadow zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the inner shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_si_zone_pct` |
+| `sc_si_swing_pct` | SC Si Swing% | [Statcast inner shadow zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the inner shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_si_swing_pct` |
+| `sc_si_contact_pct` | SC Si Contact% | [Statcast inner shadow zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the inner shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_si_contact_pct` |
+| `sc_so_zone_pct` | SC So Zone% | [Statcast outer shadow zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the outer shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_so_zone_pct` |
+| `sc_so_swing_pct` | SC So Swing% | [Statcast outer shadow zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the outer shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_so_swing_pct` |
+| `sc_so_contact_pct` | SC So Contact% | [Statcast outer shadow zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the outer shadow region, from Statcast. | `pct1` | `fangraphs.batting.sc_so_contact_pct` |
+| `sc_z_zone_pct` | SC Z Zone% | [Statcast strike zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the strike region, from Statcast. | `pct1` | `fangraphs.batting.sc_z_zone_pct` |
+| `sc_z_swing_pct` | SC Z Swing% | [Statcast strike zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the strike region, from Statcast. | `pct1` | `fangraphs.batting.sc_z_swing_pct` |
+| `sc_z_contact_pct` | SC Z Contact% | [Statcast strike zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the strike region, from Statcast. | `pct1` | `fangraphs.batting.sc_z_contact_pct` |
+| `sc_o_zone_pct` | SC O Zone% | [Statcast outside-the-zone zone rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Share of pitches in the outside-the-zone region, from Statcast. | `pct1` | `fangraphs.batting.sc_o_zone_pct` |
+| `sc_o_swing_pct` | SC O Swing% | [Statcast outside-the-zone zone swing rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Swings divided by pitches in the outside-the-zone region, from Statcast. | `pct1` | `fangraphs.batting.sc_o_swing_pct` |
+| `sc_o_contact_pct` | SC O Contact% | [Statcast outside-the-zone zone contact rate](https://baseballsavant.mlb.com/leaderboard/swing-take) | Contact divided by swings in the outside-the-zone region, from Statcast. | `pct1` | `fangraphs.batting.sc_o_contact_pct` |
+| `pi_o_swing_pct` | PI O-Swing% | [Pitch Info O-Swing%](https://library.fangraphs.com/offense/plate-discipline/) | Swings at pitches outside the zone, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_o_swing_pct` |
+| `pi_z_swing_pct` | PI Z-Swing% | [Pitch Info Z-Swing%](https://library.fangraphs.com/offense/plate-discipline/) | Swings at pitches in the zone, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_z_swing_pct` |
+| `pi_swing_pct` | PI Swing% | [Pitch Info Swing%](https://library.fangraphs.com/offense/plate-discipline/) | Swing rate, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_swing_pct` |
+| `pi_o_contact_pct` | PI O-Contact% | [Pitch Info O-Contact%](https://library.fangraphs.com/offense/plate-discipline/) | Contact on swings outside the zone, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_o_contact_pct` |
+| `pi_z_contact_pct` | PI Z-Contact% | [Pitch Info Z-Contact%](https://library.fangraphs.com/offense/plate-discipline/) | Contact on swings in the zone, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_z_contact_pct` |
+| `pi_contact_pct` | PI Contact% | [Pitch Info Contact%](https://library.fangraphs.com/offense/plate-discipline/) | Contact rate, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_contact_pct` |
+| `pi_zone_pct` | PI Zone% | [Pitch Info Zone%](https://library.fangraphs.com/offense/plate-discipline/) | Share of pitches in the zone, measured with Pitch Info data. | `pct1` | `fangraphs.batting.pi_zone_pct` |
 
 ### Pitch quality
 
@@ -493,6 +524,55 @@ Notes:
 | `pitchingbot_command` | botCmd | [PitchingBot command grade](https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/) | PitchingBot grade of pitch location on the 20-80 scouting scale. | `int` | `fangraphs.pitching.pb_command` |
 | `pitchingbot_era` | botERA | [PitchingBot expected ERA](https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/) | ERA expected from PitchingBot pitch grades. | `decimal2` | `fangraphs.pitching.pb_era` |
 | `pitchingbot_xrv100` | botxRV100 | [PitchingBot expected run value per 100](https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/) | Expected run value per 100 pitches from PitchingBot. Negative is better for the pitcher. | `decimal2` | `fangraphs.pitching.pb_x_rv100` |
+
+### Pace
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `pi_pace` | PI Pace | [Pitch Info pace](https://library.fangraphs.com/) | Average seconds between pitches, measured with Pitch Info data. | `decimal1` | `fangraphs.batting.pi_pace` |
+
+### Rules
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `pptv` | PPTV | [Pitch timer violations by the pitcher (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Number of pitch timer violations by the pitcher in the player's plate appearances or batters faced. | `int` | `fangraphs.batting.pptv` |
+| `r_pptv` | rPPTV | [Run value of pitch timer violations by the pitcher (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Runs gained or lost from pitch timer violations by the pitcher. | `signed1` | `fangraphs.batting.r_pptv` |
+| `cptv` | CPTV | [Pitch timer violations by the catcher (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Number of pitch timer violations by the catcher in the player's plate appearances or batters faced. | `int` | `fangraphs.batting.cptv` |
+| `r_cptv` | rCPTV | [Run value of pitch timer violations by the catcher (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Runs gained or lost from pitch timer violations by the catcher. | `signed1` | `fangraphs.batting.r_cptv` |
+| `bptv` | BPTV | [Pitch timer violations by the batter (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Number of pitch timer violations by the batter in the player's plate appearances or batters faced. | `int` | `fangraphs.batting.bptv` |
+| `r_bptv` | rBPTV | [Run value of pitch timer violations by the batter (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Runs gained or lost from pitch timer violations by the batter. | `signed1` | `fangraphs.batting.r_bptv` |
+| `dsv` | DSV | [Defensive shift violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Number of defensive shift violations in the player's plate appearances or batters faced. | `int` | `fangraphs.batting.dsv` |
+| `r_dsv` | rDSV | [Run value of defensive shift violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Runs gained or lost from defensive shift violations. | `signed1` | `fangraphs.batting.r_dsv` |
+| `dgv` | DGV | [Disengagement violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Number of disengagement violations in the player's plate appearances or batters faced. | `int` | `fangraphs.batting.dgv` |
+| `r_dgv` | rDGV | [Run value of disengagement violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Runs gained or lost from disengagement violations. | `signed1` | `fangraphs.batting.r_dgv` |
+| `btv` | BTV | [Batter timeout violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Number of batter timeout violations in the player's plate appearances or batters faced. | `int` | `fangraphs.batting.btv` |
+| `r_btv` | rBTV | [Run value of batter timeout violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Runs gained or lost from batter timeout violations. | `signed1` | `fangraphs.batting.r_btv` |
+| `ebv` | EBV | [Automatic balls from violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Automatic balls from violations. | `int` | `fangraphs.batting.ebv` |
+| `esv` | ESV | [Automatic strikes from violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Automatic strikes from violations. | `int` | `fangraphs.batting.esv` |
+| `r_f_team_v` | rFTeamV | [Run value of fielding team violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Run value of fielding team violations. | `signed1` | `fangraphs.batting.r_f_team_v` |
+| `r_b_team_v` | rBTeamV | [Run value of batting team violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Run value of batting team violations. | `signed1` | `fangraphs.batting.r_b_team_v` |
+| `r_tv` | rTV | [Run value of all timing and positioning violations (needs review)](https://www.mlb.com/glossary/rules/pitch-timer) | Run value of all timing and positioning violations. | `signed1` | `fangraphs.batting.r_tv` |
+
+### Challenges
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `b_review` | B Challenges | [Ball-strike challenges by the player as batter (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Ball-strike calls challenged by the player as batter. | `int` | `fangraphs.batting.br_eview` |
+| `b_overturned` | B Overturned | [Challenges overturned for the player as batter (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Challenges by the player as batter that changed the call. | `int` | `fangraphs.batting.bo_verturned` |
+| `b_correct_pct` | B Correct% | [Challenge success rate for the player as batter (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Overturned challenges divided by challenges by the player as batter. | `pct1` | `fangraphs.batting.bc_orrect_pct` |
+| `w_b_review` | wB Challenge | [Run value of challenges by the player as batter (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Runs gained or lost from challenges by the player as batter. | `signed1` | `fangraphs.batting.w_br_eview` |
+| `p_review` | P Challenges | [Ball-strike challenges by the player as pitcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Ball-strike calls challenged by the player as pitcher. | `int` | `fangraphs.batting.pr_eview` |
+| `p_overturned` | P Overturned | [Challenges overturned for the player as pitcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Challenges by the player as pitcher that changed the call. | `int` | `fangraphs.batting.po_verturned` |
+| `p_correct_pct` | P Correct% | [Challenge success rate for the player as pitcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Overturned challenges divided by challenges by the player as pitcher. | `pct1` | `fangraphs.batting.pc_orrect_pct` |
+| `w_p_review` | wP Challenge | [Run value of challenges by the player as pitcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Runs gained or lost from challenges by the player as pitcher. | `signed1` | `fangraphs.batting.w_pr_eview` |
+| `c_review` | C Challenges | [Ball-strike challenges by the player as catcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Ball-strike calls challenged by the player as catcher. | `int` | `fangraphs.batting.cr_eview` |
+| `c_overturned` | C Overturned | [Challenges overturned for the player as catcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Challenges by the player as catcher that changed the call. | `int` | `fangraphs.batting.co_verturned` |
+| `c_correct_pct` | C Correct% | [Challenge success rate for the player as catcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Overturned challenges divided by challenges by the player as catcher. | `pct1` | `fangraphs.batting.cc_orrect_pct` |
+| `w_c_review` | wC Challenge | [Run value of challenges by the player as catcher (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Runs gained or lost from challenges by the player as catcher. | `signed1` | `fangraphs.batting.w_cr_eview` |
+| `as_c_review` | AS C Challenges | [Ball-strike challenges by catchers while the player batted (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Ball-strike calls challenged by catchers while the player batted. | `int` | `fangraphs.batting.as_cr_eview` |
+| `as_c_overturned` | AS C Overturned | [Challenges overturned for catchers while the player batted (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Challenges by catchers while the player batted that changed the call. | `int` | `fangraphs.batting.as_co_verturned` |
+| `as_c_correct_pct` | AS C Correct% | [Challenge success rate for catchers while the player batted (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Overturned challenges divided by challenges by catchers while the player batted. | `pct1` | `fangraphs.batting.as_cc_orrect_pct` |
+| `w_as_c_review` | wAS C Challenge | [Run value of challenges by catchers while the player batted (needs review)](https://www.mlb.com/glossary/rules/abs-challenge-system) | Runs gained or lost from challenges by catchers while the player batted. | `signed1` | `fangraphs.batting.w_as_cr_eview` |
 
 ## Column families not yet defined
 

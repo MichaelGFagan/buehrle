@@ -2654,6 +2654,559 @@ stats:
     format: int
     category: pitching
     sources: [lahman.pitching.gf]
+  sc_h_zone_pct:
+    abbr: "SC H Zone%"
+    name: "Statcast heart zone rate"
+    definition: "Share of pitches in the heart region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_h_zone_pct]
+  sc_h_swing_pct:
+    abbr: "SC H Swing%"
+    name: "Statcast heart zone swing rate"
+    definition: "Swings divided by pitches in the heart region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_h_swing_pct]
+  sc_h_contact_pct:
+    abbr: "SC H Contact%"
+    name: "Statcast heart zone contact rate"
+    definition: "Contact divided by swings in the heart region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_h_contact_pct]
+  sc_s_zone_pct:
+    abbr: "SC S Zone%"
+    name: "Statcast shadow zone rate"
+    definition: "Share of pitches in the shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_s_zone_pct]
+  sc_s_swing_pct:
+    abbr: "SC S Swing%"
+    name: "Statcast shadow zone swing rate"
+    definition: "Swings divided by pitches in the shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_s_swing_pct]
+  sc_s_contact_pct:
+    abbr: "SC S Contact%"
+    name: "Statcast shadow zone contact rate"
+    definition: "Contact divided by swings in the shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_s_contact_pct]
+  sc_c_zone_pct:
+    abbr: "SC C Zone%"
+    name: "Statcast chase zone rate"
+    definition: "Share of pitches in the chase region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_c_zone_pct]
+  sc_c_swing_pct:
+    abbr: "SC C Swing%"
+    name: "Statcast chase zone swing rate"
+    definition: "Swings divided by pitches in the chase region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_c_swing_pct]
+  sc_c_contact_pct:
+    abbr: "SC C Contact%"
+    name: "Statcast chase zone contact rate"
+    definition: "Contact divided by swings in the chase region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_c_contact_pct]
+  sc_w_zone_pct:
+    abbr: "SC W Zone%"
+    name: "Statcast waste zone rate"
+    definition: "Share of pitches in the waste region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_w_zone_pct]
+  sc_w_swing_pct:
+    abbr: "SC W Swing%"
+    name: "Statcast waste zone swing rate"
+    definition: "Swings divided by pitches in the waste region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_w_swing_pct]
+  sc_w_contact_pct:
+    abbr: "SC W Contact%"
+    name: "Statcast waste zone contact rate"
+    definition: "Contact divided by swings in the waste region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_w_contact_pct]
+  sc_si_zone_pct:
+    abbr: "SC Si Zone%"
+    name: "Statcast inner shadow zone rate"
+    definition: "Share of pitches in the inner shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_si_zone_pct]
+  sc_si_swing_pct:
+    abbr: "SC Si Swing%"
+    name: "Statcast inner shadow zone swing rate"
+    definition: "Swings divided by pitches in the inner shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_si_swing_pct]
+  sc_si_contact_pct:
+    abbr: "SC Si Contact%"
+    name: "Statcast inner shadow zone contact rate"
+    definition: "Contact divided by swings in the inner shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_si_contact_pct]
+  sc_so_zone_pct:
+    abbr: "SC So Zone%"
+    name: "Statcast outer shadow zone rate"
+    definition: "Share of pitches in the outer shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_so_zone_pct]
+  sc_so_swing_pct:
+    abbr: "SC So Swing%"
+    name: "Statcast outer shadow zone swing rate"
+    definition: "Swings divided by pitches in the outer shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_so_swing_pct]
+  sc_so_contact_pct:
+    abbr: "SC So Contact%"
+    name: "Statcast outer shadow zone contact rate"
+    definition: "Contact divided by swings in the outer shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_so_contact_pct]
+  sc_z_zone_pct:
+    abbr: "SC Z Zone%"
+    name: "Statcast strike zone rate"
+    definition: "Share of pitches in the strike region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_z_zone_pct]
+  sc_z_swing_pct:
+    abbr: "SC Z Swing%"
+    name: "Statcast strike zone swing rate"
+    definition: "Swings divided by pitches in the strike region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_z_swing_pct]
+  sc_z_contact_pct:
+    abbr: "SC Z Contact%"
+    name: "Statcast strike zone contact rate"
+    definition: "Contact divided by swings in the strike region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_z_contact_pct]
+  sc_o_zone_pct:
+    abbr: "SC O Zone%"
+    name: "Statcast outside-the-zone zone rate"
+    definition: "Share of pitches in the outside-the-zone region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_o_zone_pct]
+  sc_o_swing_pct:
+    abbr: "SC O Swing%"
+    name: "Statcast outside-the-zone zone swing rate"
+    definition: "Swings divided by pitches in the outside-the-zone region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_o_swing_pct]
+  sc_o_contact_pct:
+    abbr: "SC O Contact%"
+    name: "Statcast outside-the-zone zone contact rate"
+    definition: "Contact divided by swings in the outside-the-zone region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_o_contact_pct]
+  pi_o_swing_pct:
+    abbr: "PI O-Swing%"
+    name: "Pitch Info O-Swing%"
+    definition: "Swings at pitches outside the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_o_swing_pct]
+  pi_z_swing_pct:
+    abbr: "PI Z-Swing%"
+    name: "Pitch Info Z-Swing%"
+    definition: "Swings at pitches in the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_z_swing_pct]
+  pi_swing_pct:
+    abbr: "PI Swing%"
+    name: "Pitch Info Swing%"
+    definition: "Swing rate, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_swing_pct]
+  pi_o_contact_pct:
+    abbr: "PI O-Contact%"
+    name: "Pitch Info O-Contact%"
+    definition: "Contact on swings outside the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_o_contact_pct]
+  pi_z_contact_pct:
+    abbr: "PI Z-Contact%"
+    name: "Pitch Info Z-Contact%"
+    definition: "Contact on swings in the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_z_contact_pct]
+  pi_contact_pct:
+    abbr: "PI Contact%"
+    name: "Pitch Info Contact%"
+    definition: "Contact rate, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_contact_pct]
+  pi_zone_pct:
+    abbr: "PI Zone%"
+    name: "Pitch Info Zone%"
+    definition: "Share of pitches in the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_zone_pct]
+  pi_pace:
+    abbr: "PI Pace"
+    name: "Pitch Info pace"
+    definition: "Average seconds between pitches, measured with Pitch Info data."
+    url: https://library.fangraphs.com/
+    format: decimal1
+    category: pace
+    sources: [fangraphs.batting.pi_pace]
+  pptv:
+    abbr: "PPTV"
+    name: "Pitch timer violations by the pitcher"
+    definition: "Number of pitch timer violations by the pitcher in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.pptv]
+    needs_review: true
+  r_pptv:
+    abbr: "rPPTV"
+    name: "Run value of pitch timer violations by the pitcher"
+    definition: "Runs gained or lost from pitch timer violations by the pitcher."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_pptv]
+    needs_review: true
+  cptv:
+    abbr: "CPTV"
+    name: "Pitch timer violations by the catcher"
+    definition: "Number of pitch timer violations by the catcher in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.cptv]
+    needs_review: true
+  r_cptv:
+    abbr: "rCPTV"
+    name: "Run value of pitch timer violations by the catcher"
+    definition: "Runs gained or lost from pitch timer violations by the catcher."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_cptv]
+    needs_review: true
+  bptv:
+    abbr: "BPTV"
+    name: "Pitch timer violations by the batter"
+    definition: "Number of pitch timer violations by the batter in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.bptv]
+    needs_review: true
+  r_bptv:
+    abbr: "rBPTV"
+    name: "Run value of pitch timer violations by the batter"
+    definition: "Runs gained or lost from pitch timer violations by the batter."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_bptv]
+    needs_review: true
+  dsv:
+    abbr: "DSV"
+    name: "Defensive shift violations"
+    definition: "Number of defensive shift violations in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.dsv]
+    needs_review: true
+  r_dsv:
+    abbr: "rDSV"
+    name: "Run value of defensive shift violations"
+    definition: "Runs gained or lost from defensive shift violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_dsv]
+    needs_review: true
+  dgv:
+    abbr: "DGV"
+    name: "Disengagement violations"
+    definition: "Number of disengagement violations in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.dgv]
+    needs_review: true
+  r_dgv:
+    abbr: "rDGV"
+    name: "Run value of disengagement violations"
+    definition: "Runs gained or lost from disengagement violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_dgv]
+    needs_review: true
+  btv:
+    abbr: "BTV"
+    name: "Batter timeout violations"
+    definition: "Number of batter timeout violations in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.btv]
+    needs_review: true
+  r_btv:
+    abbr: "rBTV"
+    name: "Run value of batter timeout violations"
+    definition: "Runs gained or lost from batter timeout violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_btv]
+    needs_review: true
+  ebv:
+    abbr: "EBV"
+    name: "Automatic balls from violations"
+    definition: "Automatic balls from violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.ebv]
+    needs_review: true
+  esv:
+    abbr: "ESV"
+    name: "Automatic strikes from violations"
+    definition: "Automatic strikes from violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.esv]
+    needs_review: true
+  r_f_team_v:
+    abbr: "rFTeamV"
+    name: "Run value of fielding team violations"
+    definition: "Run value of fielding team violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_f_team_v]
+    needs_review: true
+  r_b_team_v:
+    abbr: "rBTeamV"
+    name: "Run value of batting team violations"
+    definition: "Run value of batting team violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_b_team_v]
+    needs_review: true
+  r_tv:
+    abbr: "rTV"
+    name: "Run value of all timing and positioning violations"
+    definition: "Run value of all timing and positioning violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_tv]
+    needs_review: true
+  b_review:
+    abbr: "B Challenges"
+    name: "Ball-strike challenges by the player as batter"
+    definition: "Ball-strike calls challenged by the player as batter."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.br_eview]
+    needs_review: true
+  b_overturned:
+    abbr: "B Overturned"
+    name: "Challenges overturned for the player as batter"
+    definition: "Challenges by the player as batter that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.bo_verturned]
+    needs_review: true
+  b_correct_pct:
+    abbr: "B Correct%"
+    name: "Challenge success rate for the player as batter"
+    definition: "Overturned challenges divided by challenges by the player as batter."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.bc_orrect_pct]
+    needs_review: true
+  w_b_review:
+    abbr: "wB Challenge"
+    name: "Run value of challenges by the player as batter"
+    definition: "Runs gained or lost from challenges by the player as batter."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_br_eview]
+    needs_review: true
+  p_review:
+    abbr: "P Challenges"
+    name: "Ball-strike challenges by the player as pitcher"
+    definition: "Ball-strike calls challenged by the player as pitcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.pr_eview]
+    needs_review: true
+  p_overturned:
+    abbr: "P Overturned"
+    name: "Challenges overturned for the player as pitcher"
+    definition: "Challenges by the player as pitcher that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.po_verturned]
+    needs_review: true
+  p_correct_pct:
+    abbr: "P Correct%"
+    name: "Challenge success rate for the player as pitcher"
+    definition: "Overturned challenges divided by challenges by the player as pitcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.pc_orrect_pct]
+    needs_review: true
+  w_p_review:
+    abbr: "wP Challenge"
+    name: "Run value of challenges by the player as pitcher"
+    definition: "Runs gained or lost from challenges by the player as pitcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_pr_eview]
+    needs_review: true
+  c_review:
+    abbr: "C Challenges"
+    name: "Ball-strike challenges by the player as catcher"
+    definition: "Ball-strike calls challenged by the player as catcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.cr_eview]
+    needs_review: true
+  c_overturned:
+    abbr: "C Overturned"
+    name: "Challenges overturned for the player as catcher"
+    definition: "Challenges by the player as catcher that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.co_verturned]
+    needs_review: true
+  c_correct_pct:
+    abbr: "C Correct%"
+    name: "Challenge success rate for the player as catcher"
+    definition: "Overturned challenges divided by challenges by the player as catcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.cc_orrect_pct]
+    needs_review: true
+  w_c_review:
+    abbr: "wC Challenge"
+    name: "Run value of challenges by the player as catcher"
+    definition: "Runs gained or lost from challenges by the player as catcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_cr_eview]
+    needs_review: true
+  as_c_review:
+    abbr: "AS C Challenges"
+    name: "Ball-strike challenges by catchers while the player batted"
+    definition: "Ball-strike calls challenged by catchers while the player batted."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.as_cr_eview]
+    needs_review: true
+  as_c_overturned:
+    abbr: "AS C Overturned"
+    name: "Challenges overturned for catchers while the player batted"
+    definition: "Challenges by catchers while the player batted that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.as_co_verturned]
+    needs_review: true
+  as_c_correct_pct:
+    abbr: "AS C Correct%"
+    name: "Challenge success rate for catchers while the player batted"
+    definition: "Overturned challenges divided by challenges by catchers while the player batted."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.as_cc_orrect_pct]
+    needs_review: true
+  w_as_c_review:
+    abbr: "wAS C Challenge"
+    name: "Run value of challenges by catchers while the player batted"
+    definition: "Runs gained or lost from challenges by catchers while the player batted."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_as_cr_eview]
+    needs_review: true
 
 families:
   fangraphs_pitch_type_pfx:

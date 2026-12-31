@@ -161,6 +161,31 @@
         ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'awards', 'AS,SS'],
 ]) %}
 
+{#- Smaller FanGraphs tables #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'sc_h_swing_pct', 0.78426052],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'sc_z_contact_pct', 0.79569892],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'pi_swing_pct', 0.41984733],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bptv', 0.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'r_tv', 0.163204193],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'b_review', none],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'c_correct_pct', none],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'sc_h_swing_pct', 0.713181837],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'sc_z_contact_pct', 0.795464911],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'pi_swing_pct', 0.466326222],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'bptv', 0.0],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'r_tv', 0.143224433],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'b_review', none],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'c_correct_pct', none],
+        ['batting_careers', "fangraphs_id = '10155'", 'sc_h_swing_pct', 0.644366438],
+        ['batting_careers', "fangraphs_id = '10155'", 'sc_z_contact_pct', 0.860363104],
+        ['batting_careers', "fangraphs_id = '10155'", 'pi_swing_pct', 0.389318071],
+        ['batting_careers', "fangraphs_id = '10155'", 'bptv', 0.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'r_tv', 0.059387855],
+        ['batting_careers', "fangraphs_id = '10155'", 'b_review', 14.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'c_correct_pct', 0.473684211],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
