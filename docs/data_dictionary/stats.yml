@@ -2013,7 +2013,7 @@ stats:
     url: https://library.fangraphs.com/misc/wpa/
     format: signed1
     category: win_probability
-    sources: [fangraphs.batting.pos_wpa]
+    sources: [fangraphs.batting.pos_wpa, fangraphs.pitching.pos_wpa]
   neg_wpa:
     abbr: "-WPA"
     name: "Negative win probability added"
@@ -2021,7 +2021,7 @@ stats:
     url: https://library.fangraphs.com/misc/wpa/
     format: signed1
     category: win_probability
-    sources: [fangraphs.batting.neg_wpa]
+    sources: [fangraphs.batting.neg_wpa, fangraphs.pitching.neg_wpa]
   gb:
     abbr: "GB"
     name: "Ground balls"
@@ -2494,6 +2494,38 @@ stats:
     format: decimal2
     category: war
     sources: [baseball_reference_war.war_pitching.x_ra_final]
+  in_li:
+    abbr: "inLI"
+    name: "Inning leverage index"
+    definition: "Average leverage index at the start of each inning the pitcher worked."
+    url: https://library.fangraphs.com/misc/li/
+    format: decimal2
+    category: win_probability
+    sources: [fangraphs.pitching.in_li]
+  ex_li:
+    abbr: "exLI"
+    name: "Exit leverage index"
+    definition: "Average leverage index when the pitcher left the game."
+    url: https://library.fangraphs.com/misc/li/
+    format: decimal2
+    category: win_probability
+    sources: [fangraphs.pitching.ex_li]
+  sd:
+    abbr: "SD"
+    name: "Shutdowns"
+    definition: "Relief appearances that add at least 6 percent win probability."
+    url: https://library.fangraphs.com/pitching/shutdowns-meltdowns/
+    format: int
+    category: win_probability
+    sources: [fangraphs.pitching.sd]
+  md:
+    abbr: "MD"
+    name: "Meltdowns"
+    definition: "Relief appearances that lose at least 6 percent win probability."
+    url: https://library.fangraphs.com/pitching/shutdowns-meltdowns/
+    format: int
+    category: win_probability
+    sources: [fangraphs.pitching.md]
 
 families:
   fangraphs_pitch_type_pfx:

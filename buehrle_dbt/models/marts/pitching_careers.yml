@@ -176,3 +176,29 @@ models:
     description: Pitcher park factor (PPFp). Park factor for the parks the pitcher worked in. 100 is neutral and higher favors hitters. https://www.baseball-reference.com/about/war_explained_pitch.shtml
   - name: bwar_ra9_avg
     description: Average pitcher RA9 (RA9avg). Runs per nine innings an average pitcher would allow with the same opponents, defense, role, and parks. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: wpa
+    description: Win probability added (WPA). Sum of the change in the team's win probability across a player's plate appearances (or batters faced). https://library.fangraphs.com/misc/wpa/
+  - name: pos_wpa
+    description: Positive win probability added (+WPA). Sum of the win probability added by plays that helped the team. https://library.fangraphs.com/misc/wpa/
+  - name: neg_wpa
+    description: Negative win probability added (-WPA). Sum of the win probability lost on plays that hurt the team. https://library.fangraphs.com/misc/wpa/
+  - name: re24
+    description: Run expectancy based on 24 base-out states (RE24). Runs a player added or cost, based on the change in run expectancy across the 24 base-out states. https://library.fangraphs.com/misc/re24/
+  - name: rew
+    description: Run expectancy wins (REW). RE24 converted to wins. https://library.fangraphs.com/misc/re24/
+  - name: p_li
+    description: Average leverage index (pLI). How high-pressure the situations a player faced were on average. 1.0 is an average situation. https://library.fangraphs.com/misc/li/
+  - name: wpa_per_li
+    description: Context-neutral win probability added (WPA/LI). WPA divided by the leverage of each situation, which removes the effect of when the plays happened. https://library.fangraphs.com/misc/wpa/
+  - name: clutch
+    description: Clutch (Clutch). How much better or worse a player performed in high-leverage situations than in a neutral context. https://library.fangraphs.com/misc/clutch/
+  - name: gm_li
+    description: Leverage index at game entry (gmLI). Average leverage index when a reliever enters the game. https://library.fangraphs.com/misc/li/
+  - name: in_li
+    description: Inning leverage index (inLI). Average leverage index at the start of each inning the pitcher worked. https://library.fangraphs.com/misc/li/
+  - name: ex_li
+    description: Exit leverage index (exLI). Average leverage index when the pitcher left the game. https://library.fangraphs.com/misc/li/
+  - name: sd
+    description: Shutdowns (SD). Relief appearances that add at least 6 percent win probability. https://library.fangraphs.com/pitching/shutdowns-meltdowns/
+  - name: md
+    description: Meltdowns (MD). Relief appearances that lose at least 6 percent win probability. https://library.fangraphs.com/pitching/shutdowns-meltdowns/

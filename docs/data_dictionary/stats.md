@@ -433,8 +433,12 @@ Notes:
 
 | Column | Abbr | Name | Definition | Format | Sources |
 |---|---|---|---|---|---|
-| `pos_wpa` | +WPA | [Positive win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability added by plays that helped the team. | `signed1` | `fangraphs.batting.pos_wpa` |
-| `neg_wpa` | -WPA | [Negative win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability lost on plays that hurt the team. | `signed1` | `fangraphs.batting.neg_wpa` |
+| `pos_wpa` | +WPA | [Positive win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability added by plays that helped the team. | `signed1` | `fangraphs.batting.pos_wpa`, `fangraphs.pitching.pos_wpa` |
+| `neg_wpa` | -WPA | [Negative win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability lost on plays that hurt the team. | `signed1` | `fangraphs.batting.neg_wpa`, `fangraphs.pitching.neg_wpa` |
+| `in_li` | inLI | [Inning leverage index](https://library.fangraphs.com/misc/li/) | Average leverage index at the start of each inning the pitcher worked. | `decimal2` | `fangraphs.pitching.in_li` |
+| `ex_li` | exLI | [Exit leverage index](https://library.fangraphs.com/misc/li/) | Average leverage index when the pitcher left the game. | `decimal2` | `fangraphs.pitching.ex_li` |
+| `sd` | SD | [Shutdowns](https://library.fangraphs.com/pitching/shutdowns-meltdowns/) | Relief appearances that add at least 6 percent win probability. | `int` | `fangraphs.pitching.sd` |
+| `md` | MD | [Meltdowns](https://library.fangraphs.com/pitching/shutdowns-meltdowns/) | Relief appearances that lose at least 6 percent win probability. | `int` | `fangraphs.pitching.md` |
 
 ### League adjusted
 

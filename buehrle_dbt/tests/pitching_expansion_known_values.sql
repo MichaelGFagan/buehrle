@@ -72,6 +72,25 @@
         ['pitching_careers', "fangraphs_id = '3137'", 'bwar_waa_win_pct', 0.596552894],
 ]) %}
 
+{#- Win probability #}
+{% do checks.extend([
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'wpa', 4.286072254],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'p_li', 0.922377944],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'clutch', 0.473674571],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'gm_li', 0.876832247],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'sd', 0.0],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'wpa', 1.69761622],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'p_li', 0.928521123],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'clutch', 0.52321114],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'gm_li', 0.881021444],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'sd', 0.0],
+        ['pitching_careers', "fangraphs_id = '3137'", 'wpa', 36.083183937],
+        ['pitching_careers', "fangraphs_id = '3137'", 'p_li', 0.951887509],
+        ['pitching_careers', "fangraphs_id = '3137'", 'clutch', 4.046073785],
+        ['pitching_careers', "fangraphs_id = '3137'", 'gm_li', 0.862391227],
+        ['pitching_careers', "fangraphs_id = '3137'", 'sd', 1.0],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
