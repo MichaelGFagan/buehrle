@@ -413,10 +413,14 @@ Notes:
 
 | Column | Abbr | Name | Definition | Format | Sources |
 |---|---|---|---|---|---|
-| `dollars` | Dollars | [FanGraphs dollar value](https://library.fangraphs.com/misc/war/converting-runs-to-wins/) | Estimated free agent market value of the season, in millions of dollars, based on WAR. | `decimal1` | `fangraphs.batting.dollars` |
+| `dollars` | Dollars | [FanGraphs dollar value](https://library.fangraphs.com/misc/war/converting-runs-to-wins/) | Estimated free agent market value of the season, in millions of dollars, based on WAR. | `decimal1` | `fangraphs.batting.dollars`, `fangraphs.pitching.dollars` |
 | `bwar_raa` | RAA | [Runs above average (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | Runs better than an average player, from batting, baserunning, double plays, fielding, and position. | `signed1` | `baseball_reference_war.war_batting.runs_above_avg` |
 | `bwar_rar` | RAR | [Runs above replacement (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | Runs better than a replacement-level player, using Baseball Reference WAR components. | `signed1` | `baseball_reference_war.war_batting.runs_above_rep` |
 | `bwar_waa_win_pct` | waaWL% | [WAA win percentage](https://www.baseball-reference.com/about/war_explained_position.shtml) | Expected winning percentage of an average team with this player added. Total rows are averaged by games. | `rate3` | `baseball_reference_war.war_batting.waa_win_perc` |
+| `lob_wins` | LOB-Wins | [Left on base wins](https://library.fangraphs.com/misc/war/) | Wins from stranding more or fewer runners than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR. | `signed1` | `fangraphs.pitching.lob_wins` |
+| `bip_wins` | BIP-Wins | [Balls in play wins](https://library.fangraphs.com/misc/war/) | Wins from allowing fewer or more hits on balls in play than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR. | `signed1` | `fangraphs.pitching.bip_wins` |
+| `starting` | Starting | [Runs as a starter](https://library.fangraphs.com/misc/war/) | FanGraphs pitching runs above replacement earned as a starter. | `signed1` | `fangraphs.pitching.starting` |
+| `relieving` | Relieving | [Runs as a reliever](https://library.fangraphs.com/misc/war/) | FanGraphs pitching runs above replacement earned as a reliever. | `signed1` | `fangraphs.pitching.relieving` |
 
 ### Win probability
 
@@ -453,6 +457,10 @@ Notes:
 | `k_bb_pct` | K-BB% | [Strikeout minus walk rate](https://library.fangraphs.com/pitching/rate-stats/) | Strikeout rate minus walk rate. | `pct1` | `fangraphs.pitching.k_bb_pct` |
 | `kw_era` | kwERA | [Strikeout-walk ERA estimator](https://library.fangraphs.com/pitching/) | ERA estimated from strikeouts, walks, and batters faced only. Total rows are averaged by innings, so they are approximate. | `decimal2` | `fangraphs.pitching.kw_era` |
 | `xfip_minus` | xFIP- | [xFIP minus](https://library.fangraphs.com/pitching/era-fip-xfip/) | xFIP compared with the league average, scaled so 100 is average. Lower is better. | `index` | `fangraphs.pitching.x_fip_minus` |
+| `start_ip` | Start-IP | [Innings as a starter](https://library.fangraphs.com/misc/war/) | Innings pitched in games started. | `ip` | `fangraphs.pitching.start_ip` |
+| `relief_ip` | Relief-IP | [Innings as a reliever](https://library.fangraphs.com/misc/war/) | Innings pitched in relief. | `ip` | `fangraphs.pitching.relief_ip` |
+| `rs` | RS | [Run support](https://library.fangraphs.com/) | Runs the pitcher's team scored while he was in the game. | `int` | `fangraphs.pitching.rs` |
+| `rs_per_9` | RS/9 | [Run support per nine innings](https://library.fangraphs.com/) | Run support per nine innings pitched. | `decimal2` | `fangraphs.pitching.rs_per_9` |
 
 ## Column families not yet defined
 

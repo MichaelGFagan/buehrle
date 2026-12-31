@@ -37,6 +37,22 @@
         ['pitching_careers', "fangraphs_id = '3137'", 'era_minus_fip', 0.001981954],
 ]) %}
 
+{#- FanGraphs value #}
+{% do checks.extend([
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'rar', 53.991779327],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'ra9_war', 6.682785034],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'start_ip', 192.0],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'rs_per_9', 6.28125],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'rar', 31.276553631],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'ra9_war', 4.166618943],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'start_ip', 162.0],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'rs_per_9', 5.555555556],
+        ['pitching_careers', "fangraphs_id = '3137'", 'rar', 669.728875101],
+        ['pitching_careers', "fangraphs_id = '3137'", 'ra9_war', 75.741747186],
+        ['pitching_careers', "fangraphs_id = '3137'", 'start_ip', 3028.2],
+        ['pitching_careers', "fangraphs_id = '3137'", 'rs_per_9', 5.238761894],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

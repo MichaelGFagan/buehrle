@@ -517,3 +517,25 @@ models:
     description: xFIP minus (xFIP-). xFIP compared with the league average, scaled so 100 is average. Lower is better. https://library.fangraphs.com/pitching/era-fip-xfip/
   - name: era_minus_fip
     description: ERA minus FIP (E-F). The gap between a pitcher's ERA and FIP. A positive number means ERA is worse than FIP suggests. https://library.fangraphs.com/pitching/fip/
+  - name: rar
+    description: Runs above replacement (RAR). Runs a player added beyond a replacement-level player. WAR is RAR divided by the runs-per-win figure for the season. https://library.fangraphs.com/misc/war/
+  - name: ra9_war
+    description: Runs allowed per nine WAR (RA9-WAR). Pitcher WAR computed from runs allowed per nine innings instead of FIP. https://library.fangraphs.com/misc/war/
+  - name: lob_wins
+    description: Left on base wins (LOB-Wins). Wins from stranding more or fewer runners than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR. https://library.fangraphs.com/misc/war/
+  - name: bip_wins
+    description: Balls in play wins (BIP-Wins). Wins from allowing fewer or more hits on balls in play than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR. https://library.fangraphs.com/misc/war/
+  - name: dollars
+    description: FanGraphs dollar value (Dollars). Estimated free agent market value of the season, in millions of dollars, based on WAR. https://library.fangraphs.com/misc/war/converting-runs-to-wins/
+  - name: starting
+    description: Runs as a starter (Starting). FanGraphs pitching runs above replacement earned as a starter. https://library.fangraphs.com/misc/war/
+  - name: relieving
+    description: Runs as a reliever (Relieving). FanGraphs pitching runs above replacement earned as a reliever. https://library.fangraphs.com/misc/war/
+  - name: start_ip
+    description: Innings as a starter (Start-IP). Innings pitched in games started. https://library.fangraphs.com/misc/war/
+  - name: relief_ip
+    description: Innings as a reliever (Relief-IP). Innings pitched in relief. https://library.fangraphs.com/misc/war/
+  - name: rs
+    description: Run support (RS). Runs the pitcher's team scored while he was in the game. https://library.fangraphs.com/
+  - name: rs_per_9
+    description: Run support per nine innings (RS/9). Run support per nine innings pitched. https://library.fangraphs.com/

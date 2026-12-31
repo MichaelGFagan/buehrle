@@ -30,6 +30,21 @@
         ["era_minus_fip", "expr", "9 * sum(er) / nullif(sum(outs) / 3.0, 0) - sum(fip * outs) / nullif(sum(case when fip is not null then outs end), 0)"],
     ]) %}
 
+    {#- FanGraphs value #}
+    {% do columns.extend([
+        ["rar", "sum"],
+        ["ra9_war", "sum"],
+        ["lob_wins", "sum"],
+        ["bip_wins", "sum"],
+        ["dollars", "sum"],
+        ["starting", "sum"],
+        ["relieving", "sum"],
+        ["start_ip", "expr", "floor(sum(floor(start_ip) * 3 + round((start_ip - floor(start_ip)) * 10)) / 3) + (sum(floor(start_ip) * 3 + round((start_ip - floor(start_ip)) * 10)) % 3) / 10.0"],
+        ["relief_ip", "expr", "floor(sum(floor(relief_ip) * 3 + round((relief_ip - floor(relief_ip)) * 10)) / 3) + (sum(floor(relief_ip) * 3 + round((relief_ip - floor(relief_ip)) * 10)) % 3) / 10.0"],
+        ["rs", "count"],
+        ["rs_per_9", "ratio", "9 * rs", "outs / 3.0"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
@@ -40,6 +55,12 @@
     {#- Run estimators #}
     {% do sources.update({
         "xfip_minus": "pitching.x_fip_minus",
+    }) %}
+
+    {#- FanGraphs value #}
+    {% do sources.update({
+        "start_ip": "round(pitching.start_ip, 1)",
+        "relief_ip": "round(pitching.relief_ip, 1)",
     }) %}
 
     {{ return(sources) }}

@@ -1981,7 +1981,7 @@ stats:
     url: https://library.fangraphs.com/misc/war/converting-runs-to-wins/
     format: decimal1
     category: war
-    sources: [fangraphs.batting.dollars]
+    sources: [fangraphs.batting.dollars, fangraphs.pitching.dollars]
   bwar_raa:
     abbr: "RAA"
     name: "Runs above average (Baseball Reference)"
@@ -2374,6 +2374,70 @@ stats:
     format: index
     category: pitching
     sources: [fangraphs.pitching.x_fip_minus]
+  lob_wins:
+    abbr: "LOB-Wins"
+    name: "Left on base wins"
+    definition: "Wins from stranding more or fewer runners than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.lob_wins]
+  bip_wins:
+    abbr: "BIP-Wins"
+    name: "Balls in play wins"
+    definition: "Wins from allowing fewer or more hits on balls in play than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.bip_wins]
+  starting:
+    abbr: "Starting"
+    name: "Runs as a starter"
+    definition: "FanGraphs pitching runs above replacement earned as a starter."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.starting]
+  relieving:
+    abbr: "Relieving"
+    name: "Runs as a reliever"
+    definition: "FanGraphs pitching runs above replacement earned as a reliever."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.relieving]
+  start_ip:
+    abbr: "Start-IP"
+    name: "Innings as a starter"
+    definition: "Innings pitched in games started."
+    url: https://library.fangraphs.com/misc/war/
+    format: ip
+    category: pitching
+    sources: [fangraphs.pitching.start_ip]
+  relief_ip:
+    abbr: "Relief-IP"
+    name: "Innings as a reliever"
+    definition: "Innings pitched in relief."
+    url: https://library.fangraphs.com/misc/war/
+    format: ip
+    category: pitching
+    sources: [fangraphs.pitching.relief_ip]
+  rs:
+    abbr: "RS"
+    name: "Run support"
+    definition: "Runs the pitcher's team scored while he was in the game."
+    url: https://library.fangraphs.com/
+    format: int
+    category: pitching
+    sources: [fangraphs.pitching.rs]
+  rs_per_9:
+    abbr: "RS/9"
+    name: "Run support per nine innings"
+    definition: "Run support per nine innings pitched."
+    url: https://library.fangraphs.com/
+    format: decimal2
+    category: pitching
+    sources: [fangraphs.pitching.rs_per_9]
 
 families:
   fangraphs_pitch_type_pfx:
