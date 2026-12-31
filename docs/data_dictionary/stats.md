@@ -300,6 +300,8 @@ Notes:
 | `swstr_pct` | SwStr% | [Swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches that are swinging strikes. | `pct1` | `fangraphs.batting.sw_str_pct`, `fangraphs.pitching.sw_str_pct` |
 | `cstr_pct` | CStr% | [Called strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches that are called strikes. | `pct1` | `fangraphs.batting.c_str_pct`, `fangraphs.pitching.c_str_pct` |
 | `csw_pct` | CSW% | [Called plus swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Called strikes plus whiffs, divided by total pitches. | `pct1` | `fangraphs.batting.c_plus_sw_str_pct`, `fangraphs.pitching.c_plus_sw_str_pct` |
+| `balls` | Balls | [Balls](https://library.fangraphs.com/offense/plate-discipline/) | Pitches called balls, including walks and hit batters as the data provider counts them. | `int` | `fangraphs.batting.balls` |
+| `strikes` | Strikes | [Strikes](https://library.fangraphs.com/offense/plate-discipline/) | Pitches that counted as strikes, including balls put in play. | `int` | `fangraphs.batting.strikes` |
 
 ### Pitch quality
 

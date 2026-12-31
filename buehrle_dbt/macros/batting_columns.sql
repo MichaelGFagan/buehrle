@@ -80,6 +80,24 @@
         ["hard_pct", "ratio", "hard", "soft + med + hard"],
     ]) %}
 
+    {#- Plate discipline #}
+    {% do columns.extend([
+        ["pitches", "count"],
+        ["balls", "count"],
+        ["strikes", "count"],
+        ["o_swing_pct", "wavg", "pitches * (1 - zone_pct)"],
+        ["z_swing_pct", "wavg", "pitches * zone_pct"],
+        ["swing_pct", "wavg", "pitches"],
+        ["o_contact_pct", "wavg", "pitches * (1 - zone_pct) * o_swing_pct"],
+        ["z_contact_pct", "wavg", "pitches * zone_pct * z_swing_pct"],
+        ["contact_pct", "wavg", "pitches * swing_pct"],
+        ["zone_pct", "wavg", "pitches"],
+        ["f_strike_pct", "wavg", "pa"],
+        ["swstr_pct", "wavg", "pitches"],
+        ["cstr_pct", "wavg", "pitches"],
+        ["csw_pct", "wavg", "pitches"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 

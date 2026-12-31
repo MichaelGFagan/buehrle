@@ -85,6 +85,25 @@
         ['batting_careers', "fangraphs_id = '10155'", 'hard_pct', 0.391516437],
 ]) %}
 
+{#- Plate discipline #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'pitches', 2887.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'swing_pct', 0.42010399],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'o_swing_pct', 0.21256606],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'contact_pct', 0.7120462],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'zone_pct', 0.40970537],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'pitches', 2765.0],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'swing_pct', 0.352622059],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'o_swing_pct', 0.198691258],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'contact_pct', 0.829743594],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'zone_pct', 0.392043401],
+        ['batting_careers', "fangraphs_id = '10155'", 'pitches', 33530.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'swing_pct', 0.389606422],
+        ['batting_careers', "fangraphs_id = '10155'", 'o_swing_pct', 0.231686849],
+        ['batting_careers', "fangraphs_id = '10155'", 'contact_pct', 0.79687039],
+        ['batting_careers', "fangraphs_id = '10155'", 'zone_pct', 0.42960492],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
