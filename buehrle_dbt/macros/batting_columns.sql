@@ -37,6 +37,18 @@
         ["spd", "blank"],
     ]) %}
 
+    {#- Win probability #}
+    {% do columns.extend([
+        ["wpa", "sum"],
+        ["pos_wpa", "sum"],
+        ["neg_wpa", "sum"],
+        ["re24", "sum"],
+        ["rew", "sum"],
+        ["p_li", "wavg", "pa"],
+        ["wpa_per_li", "sum"],
+        ["clutch", "expr", "sum(case when p_li is not null and wpa_per_li is not null then wpa end) / nullif(sum(p_li * pa) / nullif(sum(case when p_li is not null then pa end), 0), 0) - sum(case when p_li is not null and wpa is not null then wpa_per_li end)"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 

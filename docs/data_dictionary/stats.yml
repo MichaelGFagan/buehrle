@@ -2006,6 +2006,22 @@ stats:
     format: rate3
     category: war
     sources: [baseball_reference_war.war_batting.waa_win_perc]
+  pos_wpa:
+    abbr: "+WPA"
+    name: "Positive win probability added"
+    definition: "Sum of the win probability added by plays that helped the team."
+    url: https://library.fangraphs.com/misc/wpa/
+    format: signed1
+    category: win_probability
+    sources: [fangraphs.batting.pos_wpa]
+  neg_wpa:
+    abbr: "-WPA"
+    name: "Negative win probability added"
+    definition: "Sum of the win probability lost on plays that hurt the team."
+    url: https://library.fangraphs.com/misc/wpa/
+    format: signed1
+    category: win_probability
+    sources: [fangraphs.batting.neg_wpa]
 
 families:
   fangraphs_pitch_type_pfx:

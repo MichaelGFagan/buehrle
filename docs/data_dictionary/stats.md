@@ -393,6 +393,13 @@ Notes:
 | `bwar_rar` | RAR | [Runs above replacement (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | Runs better than a replacement-level player, using Baseball Reference WAR components. | `signed1` | `baseball_reference_war.war_batting.runs_above_rep` |
 | `bwar_waa_win_pct` | waaWL% | [WAA win percentage](https://www.baseball-reference.com/about/war_explained_position.shtml) | Expected winning percentage of an average team with this player added. Total rows are averaged by games. | `rate3` | `baseball_reference_war.war_batting.waa_win_perc` |
 
+### Win probability
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `pos_wpa` | +WPA | [Positive win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability added by plays that helped the team. | `signed1` | `fangraphs.batting.pos_wpa` |
+| `neg_wpa` | -WPA | [Negative win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability lost on plays that hurt the team. | `signed1` | `fangraphs.batting.neg_wpa` |
+
 ## Column families not yet defined
 
 A mart that uses one of these columns needs a dictionary entry first.

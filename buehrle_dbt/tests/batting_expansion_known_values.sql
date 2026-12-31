@@ -53,6 +53,19 @@
         ['batting_careers', "fangraphs_id = '10155'", 'bwar_waa_win_pct', 0.536101453],
 ]) %}
 
+{#- Win probability #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'wpa', 6.172044754],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'p_li', 0.921447337],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'clutch', -2.774946382],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'wpa', 1.3171435],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'p_li', 0.907215956],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'clutch', -1.628435474],
+        ['batting_careers', "fangraphs_id = '10155'", 'wpa', 54.157176375],
+        ['batting_careers', "fangraphs_id = '10155'", 'p_li', 0.970668117],
+        ['batting_careers', "fangraphs_id = '10155'", 'clutch', -9.811873791],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
