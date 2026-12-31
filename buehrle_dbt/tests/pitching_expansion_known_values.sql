@@ -91,6 +91,31 @@
         ['pitching_careers', "fangraphs_id = '3137'", 'sd', 1.0],
 ]) %}
 
+{#- Batted balls and plate discipline #}
+{% do checks.extend([
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'gb_pct', 0.45702306],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'hr_fb', 0.087719298],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'pull_pct', 0.38669439],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'swing_pct', 0.51605024],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'o_swing_pct', 0.35192563],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'f_strike_pct', 0.68658699],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'swstr_pct', 0.14609484],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'gb_pct', 0.395121951],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'hr_fb', 0.15483871],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'pull_pct', 0.435835351],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'swing_pct', 0.463126685],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'o_swing_pct', 0.329514203],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'f_strike_pct', 0.611710323],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'swstr_pct', 0.133030991],
+        ['pitching_careers', "fangraphs_id = '3137'", 'gb_pct', 0.360150279],
+        ['pitching_careers', "fangraphs_id = '3137'", 'hr_fb', 0.107926294],
+        ['pitching_careers', "fangraphs_id = '3137'", 'pull_pct', 0.395242336],
+        ['pitching_careers', "fangraphs_id = '3137'", 'swing_pct', 0.496410805],
+        ['pitching_careers', "fangraphs_id = '3137'", 'o_swing_pct', 0.326054805],
+        ['pitching_careers', "fangraphs_id = '3137'", 'f_strike_pct', 0.647316006],
+        ['pitching_careers', "fangraphs_id = '3137'", 'swstr_pct', 0.132775047],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

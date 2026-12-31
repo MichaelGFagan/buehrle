@@ -2029,7 +2029,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.gb]
+    sources: [fangraphs.batting.gb, fangraphs.pitching.gb]
   fb:
     abbr: "FB"
     name: "Fly balls"
@@ -2037,7 +2037,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.fb]
+    sources: [fangraphs.batting.fb, fangraphs.pitching.fb]
   ld:
     abbr: "LD"
     name: "Line drives"
@@ -2045,7 +2045,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.ld]
+    sources: [fangraphs.batting.ld, fangraphs.pitching.ld]
   iffb:
     abbr: "IFFB"
     name: "Infield fly balls"
@@ -2053,7 +2053,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.iffb]
+    sources: [fangraphs.batting.iffb, fangraphs.pitching.iffb]
   ifh:
     abbr: "IFH"
     name: "Infield hits"
@@ -2061,7 +2061,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.ifh]
+    sources: [fangraphs.batting.ifh, fangraphs.pitching.ifh]
   bu:
     abbr: "BU"
     name: "Bunts"
@@ -2069,7 +2069,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.bu]
+    sources: [fangraphs.batting.bu, fangraphs.pitching.bu]
   buh:
     abbr: "BUH"
     name: "Bunt hits"
@@ -2077,7 +2077,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.buh]
+    sources: [fangraphs.batting.buh, fangraphs.pitching.buh]
   pull:
     abbr: "Pull"
     name: "Pulled balls"
@@ -2085,7 +2085,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.pull]
+    sources: [fangraphs.batting.pull, fangraphs.pitching.pull]
   cent:
     abbr: "Cent"
     name: "Balls to center"
@@ -2093,7 +2093,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.cent]
+    sources: [fangraphs.batting.cent, fangraphs.pitching.cent]
   oppo:
     abbr: "Oppo"
     name: "Opposite field balls"
@@ -2101,7 +2101,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.oppo]
+    sources: [fangraphs.batting.oppo, fangraphs.pitching.oppo]
   soft:
     abbr: "Soft"
     name: "Soft-hit balls"
@@ -2109,7 +2109,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.soft]
+    sources: [fangraphs.batting.soft, fangraphs.pitching.soft]
   med:
     abbr: "Med"
     name: "Medium-hit balls"
@@ -2117,7 +2117,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.med]
+    sources: [fangraphs.batting.med, fangraphs.pitching.med]
   hard:
     abbr: "Hard"
     name: "Hard-hit balls (batted ball data)"
@@ -2125,7 +2125,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: int
     category: batted_ball
-    sources: [fangraphs.batting.hard]
+    sources: [fangraphs.batting.hard, fangraphs.pitching.hard]
   ifh_pct:
     abbr: "IFH%"
     name: "Infield hit rate"
@@ -2133,7 +2133,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: pct1
     category: batted_ball
-    sources: [fangraphs.batting.ifh_pct]
+    sources: [fangraphs.batting.ifh_pct, fangraphs.pitching.ifh_pct]
   buh_pct:
     abbr: "BUH%"
     name: "Bunt hit rate"
@@ -2141,7 +2141,7 @@ stats:
     url: https://library.fangraphs.com/offense/batted-ball/
     format: pct1
     category: batted_ball
-    sources: [fangraphs.batting.buh_pct]
+    sources: [fangraphs.batting.buh_pct, fangraphs.pitching.buh_pct]
   balls:
     abbr: "Balls"
     name: "Balls"
@@ -2149,7 +2149,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: int
     category: plate_discipline
-    sources: [fangraphs.batting.balls]
+    sources: [fangraphs.batting.balls, fangraphs.pitching.balls]
   strikes:
     abbr: "Strikes"
     name: "Strikes"
@@ -2157,7 +2157,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: int
     category: plate_discipline
-    sources: [fangraphs.batting.strikes]
+    sources: [fangraphs.batting.strikes, fangraphs.pitching.strikes]
   ev90:
     abbr: "EV90"
     name: "90th percentile exit velocity"

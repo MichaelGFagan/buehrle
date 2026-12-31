@@ -62,6 +62,51 @@
         ["md", "count"],
     ]) %}
 
+    {#- Batted balls and plate discipline #}
+    {% do columns.extend([
+        ["gb", "count"],
+        ["fb", "count"],
+        ["ld", "count"],
+        ["iffb", "count"],
+        ["ifh", "count"],
+        ["bu", "count"],
+        ["buh", "count"],
+        ["pull", "count"],
+        ["cent", "count"],
+        ["oppo", "count"],
+        ["soft", "count"],
+        ["med", "count"],
+        ["hard", "count"],
+        ["gb_pct", "ratio", "gb", "gb + fb + ld"],
+        ["fb_pct", "ratio", "fb", "gb + fb + ld"],
+        ["ld_pct", "ratio", "ld", "gb + fb + ld"],
+        ["iffb_pct", "ratio", "iffb", "fb"],
+        ["ifh_pct", "ratio", "ifh", "gb"],
+        ["buh_pct", "ratio", "buh", "bu"],
+        ["gb_fb", "ratio", "gb", "fb"],
+        ["hr_fb", "ratio", "hr", "fb"],
+        ["pull_pct", "ratio", "pull", "pull + cent + oppo"],
+        ["cent_pct", "ratio", "cent", "pull + cent + oppo"],
+        ["oppo_pct", "ratio", "oppo", "pull + cent + oppo"],
+        ["soft_pct", "ratio", "soft", "soft + med + hard"],
+        ["med_pct", "ratio", "med", "soft + med + hard"],
+        ["hard_pct", "ratio", "hard", "soft + med + hard"],
+        ["pitches", "count"],
+        ["balls", "count"],
+        ["strikes", "count"],
+        ["o_swing_pct", "wavg", "pitches * (1 - zone_pct)"],
+        ["z_swing_pct", "wavg", "pitches * zone_pct"],
+        ["swing_pct", "wavg", "pitches"],
+        ["o_contact_pct", "wavg", "pitches * (1 - zone_pct) * o_swing_pct"],
+        ["z_contact_pct", "wavg", "pitches * zone_pct * z_swing_pct"],
+        ["contact_pct", "wavg", "pitches * swing_pct"],
+        ["zone_pct", "wavg", "pitches"],
+        ["f_strike_pct", "wavg", "tbf"],
+        ["swstr_pct", "wavg", "pitches"],
+        ["cstr_pct", "wavg", "pitches"],
+        ["csw_pct", "wavg", "pitches"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 

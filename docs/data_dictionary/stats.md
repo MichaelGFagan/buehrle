@@ -269,21 +269,21 @@ Notes:
 | `soft_pct` | Soft% | [Soft contact rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit softly, per FanGraphs' (Inside Edge) contact classification. | `pct1` | `fangraphs.batting.soft_pct`, `fangraphs.pitching.soft_pct` |
 | `med_pct` | Med% | [Medium contact rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit with medium contact. | `pct1` | `fangraphs.batting.med_pct`, `fangraphs.pitching.med_pct` |
 | `hard_pct` | Hard% | [Hard contact rate](https://library.fangraphs.com/offense/batted-ball/) | Share of balls in play hit hard. | `pct1` | `fangraphs.batting.hard_pct`, `fangraphs.pitching.hard_pct` |
-| `gb` | GB | [Ground balls](https://library.fangraphs.com/offense/batted-ball/) | Batted balls hit on the ground. | `int` | `fangraphs.batting.gb` |
-| `fb` | FB | [Fly balls](https://library.fangraphs.com/offense/batted-ball/) | Batted balls hit in the air as fly balls. | `int` | `fangraphs.batting.fb` |
-| `ld` | LD | [Line drives](https://library.fangraphs.com/offense/batted-ball/) | Batted balls hit on a line. | `int` | `fangraphs.batting.ld` |
-| `iffb` | IFFB | [Infield fly balls](https://library.fangraphs.com/offense/batted-ball/) | Fly balls that stay in the infield. | `int` | `fangraphs.batting.iffb` |
-| `ifh` | IFH | [Infield hits](https://library.fangraphs.com/offense/batted-ball/) | Hits that stay in the infield. | `int` | `fangraphs.batting.ifh` |
-| `bu` | BU | [Bunts](https://library.fangraphs.com/offense/batted-ball/) | Bunted balls. | `int` | `fangraphs.batting.bu` |
-| `buh` | BUH | [Bunt hits](https://library.fangraphs.com/offense/batted-ball/) | Hits on bunts. | `int` | `fangraphs.batting.buh` |
-| `pull` | Pull | [Pulled balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play hit to the batter's pull side. | `int` | `fangraphs.batting.pull` |
-| `cent` | Cent | [Balls to center](https://library.fangraphs.com/offense/batted-ball/) | Balls in play hit to the middle of the field. | `int` | `fangraphs.batting.cent` |
-| `oppo` | Oppo | [Opposite field balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play hit to the opposite field. | `int` | `fangraphs.batting.oppo` |
-| `soft` | Soft | [Soft-hit balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play classed as soft contact. | `int` | `fangraphs.batting.soft` |
-| `med` | Med | [Medium-hit balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play classed as medium contact. | `int` | `fangraphs.batting.med` |
-| `hard` | Hard | [Hard-hit balls (batted ball data)](https://library.fangraphs.com/offense/batted-ball/) | Balls in play classed as hard contact by the batted ball data provider. Not the same as Statcast hard-hit balls. | `int` | `fangraphs.batting.hard` |
-| `ifh_pct` | IFH% | [Infield hit rate](https://library.fangraphs.com/offense/batted-ball/) | Infield hits divided by ground balls. | `pct1` | `fangraphs.batting.ifh_pct` |
-| `buh_pct` | BUH% | [Bunt hit rate](https://library.fangraphs.com/offense/batted-ball/) | Bunt hits divided by bunts. | `pct1` | `fangraphs.batting.buh_pct` |
+| `gb` | GB | [Ground balls](https://library.fangraphs.com/offense/batted-ball/) | Batted balls hit on the ground. | `int` | `fangraphs.batting.gb`, `fangraphs.pitching.gb` |
+| `fb` | FB | [Fly balls](https://library.fangraphs.com/offense/batted-ball/) | Batted balls hit in the air as fly balls. | `int` | `fangraphs.batting.fb`, `fangraphs.pitching.fb` |
+| `ld` | LD | [Line drives](https://library.fangraphs.com/offense/batted-ball/) | Batted balls hit on a line. | `int` | `fangraphs.batting.ld`, `fangraphs.pitching.ld` |
+| `iffb` | IFFB | [Infield fly balls](https://library.fangraphs.com/offense/batted-ball/) | Fly balls that stay in the infield. | `int` | `fangraphs.batting.iffb`, `fangraphs.pitching.iffb` |
+| `ifh` | IFH | [Infield hits](https://library.fangraphs.com/offense/batted-ball/) | Hits that stay in the infield. | `int` | `fangraphs.batting.ifh`, `fangraphs.pitching.ifh` |
+| `bu` | BU | [Bunts](https://library.fangraphs.com/offense/batted-ball/) | Bunted balls. | `int` | `fangraphs.batting.bu`, `fangraphs.pitching.bu` |
+| `buh` | BUH | [Bunt hits](https://library.fangraphs.com/offense/batted-ball/) | Hits on bunts. | `int` | `fangraphs.batting.buh`, `fangraphs.pitching.buh` |
+| `pull` | Pull | [Pulled balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play hit to the batter's pull side. | `int` | `fangraphs.batting.pull`, `fangraphs.pitching.pull` |
+| `cent` | Cent | [Balls to center](https://library.fangraphs.com/offense/batted-ball/) | Balls in play hit to the middle of the field. | `int` | `fangraphs.batting.cent`, `fangraphs.pitching.cent` |
+| `oppo` | Oppo | [Opposite field balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play hit to the opposite field. | `int` | `fangraphs.batting.oppo`, `fangraphs.pitching.oppo` |
+| `soft` | Soft | [Soft-hit balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play classed as soft contact. | `int` | `fangraphs.batting.soft`, `fangraphs.pitching.soft` |
+| `med` | Med | [Medium-hit balls](https://library.fangraphs.com/offense/batted-ball/) | Balls in play classed as medium contact. | `int` | `fangraphs.batting.med`, `fangraphs.pitching.med` |
+| `hard` | Hard | [Hard-hit balls (batted ball data)](https://library.fangraphs.com/offense/batted-ball/) | Balls in play classed as hard contact by the batted ball data provider. Not the same as Statcast hard-hit balls. | `int` | `fangraphs.batting.hard`, `fangraphs.pitching.hard` |
+| `ifh_pct` | IFH% | [Infield hit rate](https://library.fangraphs.com/offense/batted-ball/) | Infield hits divided by ground balls. | `pct1` | `fangraphs.batting.ifh_pct`, `fangraphs.pitching.ifh_pct` |
+| `buh_pct` | BUH% | [Bunt hit rate](https://library.fangraphs.com/offense/batted-ball/) | Bunt hits divided by bunts. | `pct1` | `fangraphs.batting.buh_pct`, `fangraphs.pitching.buh_pct` |
 
 ### Plate discipline
 
@@ -300,8 +300,8 @@ Notes:
 | `swstr_pct` | SwStr% | [Swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches that are swinging strikes. | `pct1` | `fangraphs.batting.sw_str_pct`, `fangraphs.pitching.sw_str_pct` |
 | `cstr_pct` | CStr% | [Called strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Share of all pitches that are called strikes. | `pct1` | `fangraphs.batting.c_str_pct`, `fangraphs.pitching.c_str_pct` |
 | `csw_pct` | CSW% | [Called plus swinging strike rate](https://library.fangraphs.com/offense/plate-discipline/) | Called strikes plus whiffs, divided by total pitches. | `pct1` | `fangraphs.batting.c_plus_sw_str_pct`, `fangraphs.pitching.c_plus_sw_str_pct` |
-| `balls` | Balls | [Balls](https://library.fangraphs.com/offense/plate-discipline/) | Pitches called balls, including walks and hit batters as the data provider counts them. | `int` | `fangraphs.batting.balls` |
-| `strikes` | Strikes | [Strikes](https://library.fangraphs.com/offense/plate-discipline/) | Pitches that counted as strikes, including balls put in play. | `int` | `fangraphs.batting.strikes` |
+| `balls` | Balls | [Balls](https://library.fangraphs.com/offense/plate-discipline/) | Pitches called balls, including walks and hit batters as the data provider counts them. | `int` | `fangraphs.batting.balls`, `fangraphs.pitching.balls` |
+| `strikes` | Strikes | [Strikes](https://library.fangraphs.com/offense/plate-discipline/) | Pitches that counted as strikes, including balls put in play. | `int` | `fangraphs.batting.strikes`, `fangraphs.pitching.strikes` |
 
 ### Pitch quality
 
