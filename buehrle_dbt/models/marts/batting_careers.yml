@@ -99,3 +99,37 @@ models:
     description: Stolen base percentage (SB%). Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing. https://www.baseball-reference.com/about/bat_glossary.shtml
   - name: tto_pct
     description: Three true outcomes rate (TTO%). Home runs, walks, and strikeouts divided by plate appearances or batters faced. https://library.fangraphs.com/
+  - name: wrc
+    description: Weighted runs created (wRC). Runs a batter created, based on wOBA and plate appearances. https://library.fangraphs.com/offense/wrc/
+  - name: wraa
+    description: Weighted runs above average (wRAA). Runs a batter contributed above a league-average hitter, based on wOBA. https://library.fangraphs.com/offense/wraa/
+  - name: bat_runs
+    description: Batting runs (FanGraphs) (Batting). Runs above average from hitting and base running, the offense input to fWAR before the positional adjustment. https://library.fangraphs.com/war/war-position-players/
+  - name: bsr
+    description: 'Base running runs (BsR). Runs above average from all base running: stolen bases (wSB), ultimate base running (UBR), and grounding into double plays (wGDP). https://library.fangraphs.com/offense/bsr/'
+  - name: wsb
+    description: Weighted stolen base runs (wSB). Runs above average from stolen bases and caught stealing. https://library.fangraphs.com/offense/wsb/
+  - name: ubr
+    description: Ultimate base running (UBR). Runs above average from non-stolen-base running, such as taking extra bases on hits. https://library.fangraphs.com/offense/ubr/
+  - name: xbr
+    description: Extra base running runs (XBR). Runs above average from taking extra bases, measured with Statcast tracking. FanGraphs publishes it from 2016. https://library.fangraphs.com/offense/baserunning/
+  - name: wgdp
+    description: Grounded into double play runs (wGDP). Runs above average from avoiding (or hitting into) double plays. https://library.fangraphs.com/offense/wgdp/
+  - name: fld_runs
+    description: Fielding runs (FanGraphs) (Fielding). Runs above average from fielding, the defense input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: pos_runs
+    description: Positional adjustment runs (FanGraphs) (Positional). Runs credited or debited for the difficulty of the position played, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: rep_runs
+    description: Replacement runs (FanGraphs) (Replacement). Runs added by playing time against a replacement-level baseline, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: lg_runs
+    description: League adjustment runs (FanGraphs) (wLeague). Run adjustment that sets the league average to the right replacement baseline, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: off_runs
+    description: Offensive runs (FanGraphs) (False). Batting runs plus base running runs. https://library.fangraphs.com/war/war-position-players/
+  - name: def_runs
+    description: Defensive runs (FanGraphs) (Def). Fielding runs plus the positional adjustment. https://library.fangraphs.com/war/war-position-players/
+  - name: rar
+    description: Runs above replacement (RAR). Runs a player added beyond a replacement-level player. WAR is RAR divided by the runs-per-win figure for the season. https://library.fangraphs.com/misc/war/
+  - name: dollars
+    description: FanGraphs dollar value (Dollars). Estimated free agent market value of the season, in millions of dollars, based on WAR. https://library.fangraphs.com/misc/war/converting-runs-to-wins/
+  - name: spd
+    description: Speed score (Spd). Bill James' speed score, from stolen base frequency and success, triples, runs scored, and double plays avoided. https://library.fangraphs.com/offense/spd/

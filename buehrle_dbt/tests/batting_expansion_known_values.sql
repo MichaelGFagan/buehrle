@@ -21,6 +21,22 @@
         ['batting_careers', "fangraphs_id = '10155'", 'tto_pct', 0.437412275],
 ]) %}
 
+{#- FanGraphs value #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'wrc', 176.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'off_runs', 95.110772579],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'def_runs', -9.658284664],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'spd', 3.920110021],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'wrc', 111.0],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'off_runs', 33.142839474],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'def_runs', -20.973437071],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'spd', none],
+        ['batting_careers', "fangraphs_id = '10155'", 'wrc', 1485.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'off_runs', 629.173030424],
+        ['batting_careers', "fangraphs_id = '10155'", 'def_runs', -17.816339463],
+        ['batting_careers', "fangraphs_id = '10155'", 'spd', none],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

@@ -16,6 +16,27 @@
         ["tto_pct", "ratio", "hr + bb + so", "pa"],
     ]) %}
 
+    {#- FanGraphs value #}
+    {% do columns.extend([
+        ["wrc", "count"],
+        ["wraa", "sum"],
+        ["bat_runs", "sum"],
+        ["bsr", "sum"],
+        ["wsb", "sum"],
+        ["ubr", "sum"],
+        ["xbr", "sum"],
+        ["wgdp", "sum"],
+        ["fld_runs", "sum"],
+        ["pos_runs", "sum"],
+        ["rep_runs", "sum"],
+        ["lg_runs", "sum"],
+        ["off_runs", "sum"],
+        ["def_runs", "sum"],
+        ["rar", "sum"],
+        ["dollars", "sum"],
+        ["spd", "blank"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 

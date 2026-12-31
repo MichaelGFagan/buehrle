@@ -378,6 +378,18 @@ Notes:
 | `sb_pct` | SB% | [Stolen base percentage](https://www.baseball-reference.com/about/bat_glossary.shtml) | Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing. | `pct1` | none |
 | `tto_pct` | TTO% | [Three true outcomes rate](https://library.fangraphs.com/) | Home runs, walks, and strikeouts divided by plate appearances or batters faced. | `pct1` | `fangraphs.batting.tto_pct` |
 
+### Baserunning
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `xbr` | XBR | [Extra base running runs](https://library.fangraphs.com/offense/baserunning/) | Runs above average from taking extra bases, measured with Statcast tracking. FanGraphs publishes it from 2016. | `signed1` | `fangraphs.batting.xbr` |
+
+### War
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `dollars` | Dollars | [FanGraphs dollar value](https://library.fangraphs.com/misc/war/converting-runs-to-wins/) | Estimated free agent market value of the season, in millions of dollars, based on WAR. | `decimal1` | `fangraphs.batting.dollars` |
+
 ## Column families not yet defined
 
 A mart that uses one of these columns needs a dictionary entry first.
