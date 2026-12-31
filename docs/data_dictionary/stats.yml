@@ -1545,7 +1545,7 @@ stats:
     format: int
     category: statcast
     roles: [batting, pitching]
-    sources: [statcast_batting_leaderboards.exit_velo_barrels.attempts, statcast_pitching_leaderboards.exit_velo_barrels.attempts]
+    sources: [statcast_batting_leaderboards.exit_velo_barrels.attempts, statcast_pitching_leaderboards.exit_velo_barrels.attempts, fangraphs.batting.events]
     needs_review: true
   max_distance:
     abbr: Max Dist
@@ -1674,7 +1674,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.hard_swing_rate]
+    sources: [statcast_batting_leaderboards.bat_tracking.hard_swing_rate, fangraphs.batting.fast_swing_pct]
     needs_review: true
   squared_up_per_swing:
     abbr: Squared-Up/Swing
@@ -1684,7 +1684,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_swing]
+    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_swing, fangraphs.batting.squared_up_swing_pct]
   squared_up_per_contact:
     abbr: Squared-Up/Contact
     name: Squared-up rate per bat contact
@@ -1693,7 +1693,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact]
+    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact, fangraphs.batting.squared_up_contact_pct]
   blast_per_swing:
     abbr: Blast/Swing
     name: Blast rate per swing
@@ -1702,7 +1702,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_swing]
+    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_swing, fangraphs.batting.blast_swing_pct]
   blast_per_contact:
     abbr: Blast/Contact
     name: Blast rate per bat contact
@@ -1711,7 +1711,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact]
+    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact, fangraphs.batting.blast_contact_pct]
   swords:
     abbr: Swords
     name: Swords
@@ -2158,6 +2158,70 @@ stats:
     format: int
     category: plate_discipline
     sources: [fangraphs.batting.strikes]
+  ev90:
+    abbr: "EV90"
+    name: "90th percentile exit velocity"
+    definition: "Exit velocity that only the hardest 10 percent of batted balls exceed. Blank on total rows."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: mph1
+    category: statcast
+    sources: [fangraphs.batting.ev90]
+  competitive_swings:
+    abbr: "Comp Swings"
+    name: "Competitive swings"
+    definition: "Swings tracked for bat tracking, leaving out check swings and other non-competitive swings."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: int
+    category: statcast
+    sources: [fangraphs.batting.competitive_swings]
+  tilt:
+    abbr: "Tilt"
+    name: "Swing path tilt"
+    definition: "Angle of the swing path relative to the ground, in degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: degrees1
+    category: statcast
+    sources: [fangraphs.batting.tilt]
+  attack_angle:
+    abbr: "Attack Angle"
+    name: "Attack angle"
+    definition: "Vertical angle the bat is moving at contact, in degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: degrees1
+    category: statcast
+    sources: [fangraphs.batting.attack_angle]
+  attack_direction:
+    abbr: "Attack Dir"
+    name: "Attack direction"
+    definition: "Horizontal angle the bat is moving at contact, in degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: degrees1
+    category: statcast
+    sources: [fangraphs.batting.attack_direction]
+  ideal_attack_angle_pct:
+    abbr: "Ideal AA%"
+    name: "Ideal attack angle rate"
+    definition: "Share of competitive swings with an attack angle between 5 and 20 degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: pct1
+    category: statcast
+    sources: [fangraphs.batting.ideal_attack_angle_pct]
+  depth_in_box:
+    abbr: "Depth"
+    name: "Depth in the box"
+    definition: "How deep in the batter's box the batter stands, in inches."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: inches1
+    category: statcast
+    sources: [fangraphs.batting.depth_in_box]
+  distance_off_plate:
+    abbr: "Off Plate"
+    name: "Distance off the plate"
+    definition: "How far from home plate the batter stands, in inches."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: inches1
+    category: statcast
+    sources: [fangraphs.batting.distance_off_plate]
 
 families:
   fangraphs_pitch_type_pfx:

@@ -98,6 +98,37 @@
         ["csw_pct", "wavg", "pitches"],
     ]) %}
 
+    {#- Statcast stats #}
+    {% do columns.extend([
+        ["bbe", "count"],
+        ["ev", "wavg", "bbe"],
+        ["max_ev", "max"],
+        ["ev90", "blank"],
+        ["la", "wavg", "bbe"],
+        ["barrels", "count"],
+        ["barrel_pct", "ratio", "barrels", "bbe"],
+        ["hard_hit", "count"],
+        ["hard_hit_pct", "ratio", "hard_hit", "bbe"],
+        ["xba", "wavg", "ab"],
+        ["xslg", "wavg", "ab"],
+        ["xwoba", "wavg", "ab + bb - coalesce(ibb, 0) + coalesce(sf, 0) + coalesce(hbp, 0)"],
+        ["competitive_swings", "count"],
+        ["swords", "count"],
+        ["avg_bat_speed", "wavg", "competitive_swings"],
+        ["swing_length", "wavg", "competitive_swings"],
+        ["hard_swing_rate", "wavg", "competitive_swings"],
+        ["squared_up_per_contact", "wavg", "competitive_swings"],
+        ["squared_up_per_swing", "wavg", "competitive_swings"],
+        ["blast_per_contact", "wavg", "competitive_swings"],
+        ["blast_per_swing", "wavg", "competitive_swings"],
+        ["tilt", "wavg", "competitive_swings"],
+        ["attack_angle", "wavg", "competitive_swings"],
+        ["attack_direction", "wavg", "competitive_swings"],
+        ["ideal_attack_angle_pct", "wavg", "competitive_swings"],
+        ["depth_in_box", "wavg", "competitive_swings"],
+        ["distance_off_plate", "wavg", "competitive_swings"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
@@ -109,6 +140,20 @@
     {% do sources.update({
         "hr_pct": "batting.hr / nullif(batting.pa, 0)",
         "sb_pct": "batting.sb / nullif(batting.sb + batting.cs, 0)",
+    }) %}
+
+    {#- Statcast stats #}
+    {% do sources.update({
+        "bbe": "case when batting.season >= 2015 then batting.events end",
+        "hard_swing_rate": "batting.fast_swing_pct",
+        "squared_up_per_contact": "batting.squared_up_contact_pct",
+        "squared_up_per_swing": "batting.squared_up_swing_pct",
+        "blast_per_contact": "batting.blast_contact_pct",
+        "blast_per_swing": "batting.blast_swing_pct",
+        "barrels": "case when batting.season >= 2015 then batting.barrels end",
+        "barrel_pct": "case when batting.season >= 2015 then batting.barrel_pct end",
+        "hard_hit": "case when batting.season >= 2015 then batting.hard_hit end",
+        "hard_hit_pct": "case when batting.season >= 2015 then batting.hard_hit_pct end",
     }) %}
 
     {{ return(sources) }}

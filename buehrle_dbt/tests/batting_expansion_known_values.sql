@@ -104,6 +104,31 @@
         ['batting_careers', "fangraphs_id = '10155'", 'zone_pct', 0.42960492],
 ]) %}
 
+{#- Statcast stats #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bbe', 391.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'ev', 96.230589251],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'max_ev', 117.5],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'barrels', 105.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'xwoba', 0.480939529],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'avg_bat_speed', 77.146851795],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'ev90', 111.4],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'bbe', 412.0],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'ev', 89.730040916],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'max_ev', 110.1],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'barrels', 40.0],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'xwoba', 0.316786104],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'avg_bat_speed', 71.947802523],
+        ['batting_seasons', "fangraphs_id = '20454' and season = 2024", 'ev90', none],
+        ['batting_careers', "fangraphs_id = '10155'", 'bbe', 3308.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'ev', 91.125565986],
+        ['batting_careers', "fangraphs_id = '10155'", 'max_ev', 118.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'barrels', 538.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'xwoba', 0.412924083],
+        ['batting_careers', "fangraphs_id = '10155'", 'avg_bat_speed', 74.493101755],
+        ['batting_careers', "fangraphs_id = '10155'", 'ev90', none],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
