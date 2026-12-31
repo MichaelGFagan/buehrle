@@ -112,3 +112,21 @@ models:
     description: Holds (HLD). Relief appearances in which a pitcher enters in a save situation, records at least one out, and leaves with the lead without finishing the game. https://www.mlb.com/glossary/standard-stats/hold
   - name: bs
     description: Blown saves (BS). Save opportunities in which the pitcher allows the tying or go-ahead run. https://www.mlb.com/glossary/standard-stats/blown-save
+  - name: xfip
+    description: Expected fielding independent pitching (xFIP). FIP with the pitcher's home runs replaced by the league-average rate per fly ball. https://library.fangraphs.com/pitching/xfip/
+  - name: siera
+    description: Skill-interactive ERA (SIERA). An ERA estimator that uses strikeouts, walks, and batted-ball mix, and accounts for how those interact. https://library.fangraphs.com/pitching/siera/
+  - name: xera
+    description: Expected ERA (xERA). ERA estimated from the quality of contact allowed (exit velocity and launch angle) plus walks and strikeouts, from Statcast. https://www.mlb.com/glossary/statcast/expected-era
+  - name: tera
+    description: True average runs ERA (tERA). ERA estimate based on the type and direction of each batted ball a pitcher allowed. https://library.fangraphs.com/pitching/tera/
+  - name: kw_era
+    description: Strikeout-walk ERA estimator (kwERA). ERA estimated from strikeouts, walks, and batters faced only. Total rows are averaged by innings, so they are approximate. https://library.fangraphs.com/pitching/
+  - name: era_minus
+    description: ERA minus (ERA-). ERA adjusted for park and league, where 100 is average and lower is better. https://library.fangraphs.com/pitching/era-fip-xfip-/
+  - name: fip_minus
+    description: FIP minus (FIP-). FIP adjusted for park and league, where 100 is average and lower is better. https://library.fangraphs.com/pitching/era-fip-xfip-/
+  - name: xfip_minus
+    description: xFIP minus (xFIP-). xFIP compared with the league average, scaled so 100 is average. Lower is better. https://library.fangraphs.com/pitching/era-fip-xfip/
+  - name: era_minus_fip
+    description: ERA minus FIP (E-F). The gap between a pitcher's ERA and FIP. A positive number means ERA is worse than FIP suggests. https://library.fangraphs.com/pitching/fip/

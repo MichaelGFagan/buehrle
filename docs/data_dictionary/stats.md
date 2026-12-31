@@ -451,6 +451,8 @@ Notes:
 | Column | Abbr | Name | Definition | Format | Sources |
 |---|---|---|---|---|---|
 | `k_bb_pct` | K-BB% | [Strikeout minus walk rate](https://library.fangraphs.com/pitching/rate-stats/) | Strikeout rate minus walk rate. | `pct1` | `fangraphs.pitching.k_bb_pct` |
+| `kw_era` | kwERA | [Strikeout-walk ERA estimator](https://library.fangraphs.com/pitching/) | ERA estimated from strikeouts, walks, and batters faced only. Total rows are averaged by innings, so they are approximate. | `decimal2` | `fangraphs.pitching.kw_era` |
+| `xfip_minus` | xFIP- | [xFIP minus](https://library.fangraphs.com/pitching/era-fip-xfip/) | xFIP compared with the league average, scaled so 100 is average. Lower is better. | `index` | `fangraphs.pitching.x_fip_minus` |
 
 ## Column families not yet defined
 

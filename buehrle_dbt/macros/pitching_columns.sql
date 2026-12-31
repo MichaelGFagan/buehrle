@@ -17,12 +17,30 @@
         ["bs", "count"],
     ]) %}
 
+    {#- Run estimators #}
+    {% do columns.extend([
+        ["xfip", "wavg", "outs"],
+        ["siera", "wavg", "outs"],
+        ["xera", "wavg", "outs"],
+        ["tera", "wavg", "outs"],
+        ["kw_era", "wavg", "outs"],
+        ["era_minus", "wavg", "outs"],
+        ["fip_minus", "wavg", "outs"],
+        ["xfip_minus", "wavg", "outs"],
+        ["era_minus_fip", "expr", "9 * sum(er) / nullif(sum(outs) / 3.0, 0) - sum(fip * outs) / nullif(sum(case when fip is not null then outs end), 0)"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
 {#- FanGraphs columns that are renamed or computed from the staging model. -#}
 {% macro pitching_fangraphs_sources() %}
     {% set sources = {} %}
+
+    {#- Run estimators #}
+    {% do sources.update({
+        "xfip_minus": "pitching.x_fip_minus",
+    }) %}
 
     {{ return(sources) }}
 {% endmacro %}

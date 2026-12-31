@@ -2358,6 +2358,22 @@ stats:
     format: pct1
     category: pitching
     sources: [fangraphs.pitching.k_bb_pct]
+  kw_era:
+    abbr: "kwERA"
+    name: "Strikeout-walk ERA estimator"
+    definition: "ERA estimated from strikeouts, walks, and batters faced only. Total rows are averaged by innings, so they are approximate."
+    url: https://library.fangraphs.com/pitching/
+    format: decimal2
+    category: pitching
+    sources: [fangraphs.pitching.kw_era]
+  xfip_minus:
+    abbr: "xFIP-"
+    name: "xFIP minus"
+    definition: "xFIP compared with the league average, scaled so 100 is average. Lower is better."
+    url: https://library.fangraphs.com/pitching/era-fip-xfip/
+    format: index
+    category: pitching
+    sources: [fangraphs.pitching.x_fip_minus]
 
 families:
   fangraphs_pitch_type_pfx:
