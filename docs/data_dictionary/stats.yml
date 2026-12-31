@@ -2661,7 +2661,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_h_zone_pct]
+    sources: [fangraphs.batting.sc_h_zone_pct, fangraphs.pitching.sc_h_zone_pct]
   sc_h_swing_pct:
     abbr: "SC H Swing%"
     name: "Statcast heart zone swing rate"
@@ -2669,7 +2669,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_h_swing_pct]
+    sources: [fangraphs.batting.sc_h_swing_pct, fangraphs.pitching.sc_h_swing_pct]
   sc_h_contact_pct:
     abbr: "SC H Contact%"
     name: "Statcast heart zone contact rate"
@@ -2677,7 +2677,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_h_contact_pct]
+    sources: [fangraphs.batting.sc_h_contact_pct, fangraphs.pitching.sc_h_contact_pct]
   sc_s_zone_pct:
     abbr: "SC S Zone%"
     name: "Statcast shadow zone rate"
@@ -2685,7 +2685,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_s_zone_pct]
+    sources: [fangraphs.batting.sc_s_zone_pct, fangraphs.pitching.sc_s_zone_pct]
   sc_s_swing_pct:
     abbr: "SC S Swing%"
     name: "Statcast shadow zone swing rate"
@@ -2693,7 +2693,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_s_swing_pct]
+    sources: [fangraphs.batting.sc_s_swing_pct, fangraphs.pitching.sc_s_swing_pct]
   sc_s_contact_pct:
     abbr: "SC S Contact%"
     name: "Statcast shadow zone contact rate"
@@ -2701,7 +2701,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_s_contact_pct]
+    sources: [fangraphs.batting.sc_s_contact_pct, fangraphs.pitching.sc_s_contact_pct]
   sc_c_zone_pct:
     abbr: "SC C Zone%"
     name: "Statcast chase zone rate"
@@ -2709,7 +2709,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_c_zone_pct]
+    sources: [fangraphs.batting.sc_c_zone_pct, fangraphs.pitching.sc_c_zone_pct]
   sc_c_swing_pct:
     abbr: "SC C Swing%"
     name: "Statcast chase zone swing rate"
@@ -2717,7 +2717,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_c_swing_pct]
+    sources: [fangraphs.batting.sc_c_swing_pct, fangraphs.pitching.sc_c_swing_pct]
   sc_c_contact_pct:
     abbr: "SC C Contact%"
     name: "Statcast chase zone contact rate"
@@ -2725,7 +2725,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_c_contact_pct]
+    sources: [fangraphs.batting.sc_c_contact_pct, fangraphs.pitching.sc_c_contact_pct]
   sc_w_zone_pct:
     abbr: "SC W Zone%"
     name: "Statcast waste zone rate"
@@ -2733,7 +2733,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_w_zone_pct]
+    sources: [fangraphs.batting.sc_w_zone_pct, fangraphs.pitching.sc_w_zone_pct]
   sc_w_swing_pct:
     abbr: "SC W Swing%"
     name: "Statcast waste zone swing rate"
@@ -2741,7 +2741,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_w_swing_pct]
+    sources: [fangraphs.batting.sc_w_swing_pct, fangraphs.pitching.sc_w_swing_pct]
   sc_w_contact_pct:
     abbr: "SC W Contact%"
     name: "Statcast waste zone contact rate"
@@ -2749,7 +2749,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_w_contact_pct]
+    sources: [fangraphs.batting.sc_w_contact_pct, fangraphs.pitching.sc_w_contact_pct]
   sc_si_zone_pct:
     abbr: "SC Si Zone%"
     name: "Statcast inner shadow zone rate"
@@ -2757,7 +2757,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_si_zone_pct]
+    sources: [fangraphs.batting.sc_si_zone_pct, fangraphs.pitching.sc_si_zone_pct]
   sc_si_swing_pct:
     abbr: "SC Si Swing%"
     name: "Statcast inner shadow zone swing rate"
@@ -2765,7 +2765,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_si_swing_pct]
+    sources: [fangraphs.batting.sc_si_swing_pct, fangraphs.pitching.sc_si_swing_pct]
   sc_si_contact_pct:
     abbr: "SC Si Contact%"
     name: "Statcast inner shadow zone contact rate"
@@ -2773,7 +2773,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_si_contact_pct]
+    sources: [fangraphs.batting.sc_si_contact_pct, fangraphs.pitching.sc_si_contact_pct]
   sc_so_zone_pct:
     abbr: "SC So Zone%"
     name: "Statcast outer shadow zone rate"
@@ -2781,7 +2781,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_so_zone_pct]
+    sources: [fangraphs.batting.sc_so_zone_pct, fangraphs.pitching.sc_so_zone_pct]
   sc_so_swing_pct:
     abbr: "SC So Swing%"
     name: "Statcast outer shadow zone swing rate"
@@ -2789,7 +2789,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_so_swing_pct]
+    sources: [fangraphs.batting.sc_so_swing_pct, fangraphs.pitching.sc_so_swing_pct]
   sc_so_contact_pct:
     abbr: "SC So Contact%"
     name: "Statcast outer shadow zone contact rate"
@@ -2797,7 +2797,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_so_contact_pct]
+    sources: [fangraphs.batting.sc_so_contact_pct, fangraphs.pitching.sc_so_contact_pct]
   sc_z_zone_pct:
     abbr: "SC Z Zone%"
     name: "Statcast strike zone rate"
@@ -2805,7 +2805,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_z_zone_pct]
+    sources: [fangraphs.batting.sc_z_zone_pct, fangraphs.pitching.sc_z_zone_pct]
   sc_z_swing_pct:
     abbr: "SC Z Swing%"
     name: "Statcast strike zone swing rate"
@@ -2813,7 +2813,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_z_swing_pct]
+    sources: [fangraphs.batting.sc_z_swing_pct, fangraphs.pitching.sc_z_swing_pct]
   sc_z_contact_pct:
     abbr: "SC Z Contact%"
     name: "Statcast strike zone contact rate"
@@ -2821,7 +2821,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_z_contact_pct]
+    sources: [fangraphs.batting.sc_z_contact_pct, fangraphs.pitching.sc_z_contact_pct]
   sc_o_zone_pct:
     abbr: "SC O Zone%"
     name: "Statcast outside-the-zone zone rate"
@@ -2829,7 +2829,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_o_zone_pct]
+    sources: [fangraphs.batting.sc_o_zone_pct, fangraphs.pitching.sc_o_zone_pct]
   sc_o_swing_pct:
     abbr: "SC O Swing%"
     name: "Statcast outside-the-zone zone swing rate"
@@ -2837,7 +2837,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_o_swing_pct]
+    sources: [fangraphs.batting.sc_o_swing_pct, fangraphs.pitching.sc_o_swing_pct]
   sc_o_contact_pct:
     abbr: "SC O Contact%"
     name: "Statcast outside-the-zone zone contact rate"
@@ -2845,7 +2845,7 @@ stats:
     url: https://baseballsavant.mlb.com/leaderboard/swing-take
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.sc_o_contact_pct]
+    sources: [fangraphs.batting.sc_o_contact_pct, fangraphs.pitching.sc_o_contact_pct]
   pi_o_swing_pct:
     abbr: "PI O-Swing%"
     name: "Pitch Info O-Swing%"
@@ -2853,7 +2853,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_o_swing_pct]
+    sources: [fangraphs.batting.pi_o_swing_pct, fangraphs.pitching.pi_o_swing_pct]
   pi_z_swing_pct:
     abbr: "PI Z-Swing%"
     name: "Pitch Info Z-Swing%"
@@ -2861,7 +2861,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_z_swing_pct]
+    sources: [fangraphs.batting.pi_z_swing_pct, fangraphs.pitching.pi_z_swing_pct]
   pi_swing_pct:
     abbr: "PI Swing%"
     name: "Pitch Info Swing%"
@@ -2869,7 +2869,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_swing_pct]
+    sources: [fangraphs.batting.pi_swing_pct, fangraphs.pitching.pi_swing_pct]
   pi_o_contact_pct:
     abbr: "PI O-Contact%"
     name: "Pitch Info O-Contact%"
@@ -2877,7 +2877,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_o_contact_pct]
+    sources: [fangraphs.batting.pi_o_contact_pct, fangraphs.pitching.pi_o_contact_pct]
   pi_z_contact_pct:
     abbr: "PI Z-Contact%"
     name: "Pitch Info Z-Contact%"
@@ -2885,7 +2885,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_z_contact_pct]
+    sources: [fangraphs.batting.pi_z_contact_pct, fangraphs.pitching.pi_z_contact_pct]
   pi_contact_pct:
     abbr: "PI Contact%"
     name: "Pitch Info Contact%"
@@ -2893,7 +2893,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_contact_pct]
+    sources: [fangraphs.batting.pi_contact_pct, fangraphs.pitching.pi_contact_pct]
   pi_zone_pct:
     abbr: "PI Zone%"
     name: "Pitch Info Zone%"
@@ -2901,7 +2901,7 @@ stats:
     url: https://library.fangraphs.com/offense/plate-discipline/
     format: pct1
     category: plate_discipline
-    sources: [fangraphs.batting.pi_zone_pct]
+    sources: [fangraphs.batting.pi_zone_pct, fangraphs.pitching.pi_zone_pct]
   pi_pace:
     abbr: "PI Pace"
     name: "Pitch Info pace"
@@ -2909,7 +2909,7 @@ stats:
     url: https://library.fangraphs.com/
     format: decimal1
     category: pace
-    sources: [fangraphs.batting.pi_pace]
+    sources: [fangraphs.batting.pi_pace, fangraphs.pitching.pi_pace]
   pptv:
     abbr: "PPTV"
     name: "Pitch timer violations by the pitcher"
@@ -2917,7 +2917,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.pptv]
+    sources: [fangraphs.batting.pptv, fangraphs.pitching.pptv]
     needs_review: true
   r_pptv:
     abbr: "rPPTV"
@@ -2926,7 +2926,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_pptv]
+    sources: [fangraphs.batting.r_pptv, fangraphs.pitching.r_pptv]
     needs_review: true
   cptv:
     abbr: "CPTV"
@@ -2935,7 +2935,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.cptv]
+    sources: [fangraphs.batting.cptv, fangraphs.pitching.cptv]
     needs_review: true
   r_cptv:
     abbr: "rCPTV"
@@ -2944,7 +2944,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_cptv]
+    sources: [fangraphs.batting.r_cptv, fangraphs.pitching.r_cptv]
     needs_review: true
   bptv:
     abbr: "BPTV"
@@ -2953,7 +2953,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.bptv]
+    sources: [fangraphs.batting.bptv, fangraphs.pitching.bptv]
     needs_review: true
   r_bptv:
     abbr: "rBPTV"
@@ -2962,7 +2962,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_bptv]
+    sources: [fangraphs.batting.r_bptv, fangraphs.pitching.r_bptv]
     needs_review: true
   dsv:
     abbr: "DSV"
@@ -2971,7 +2971,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.dsv]
+    sources: [fangraphs.batting.dsv, fangraphs.pitching.dsv]
     needs_review: true
   r_dsv:
     abbr: "rDSV"
@@ -2980,7 +2980,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_dsv]
+    sources: [fangraphs.batting.r_dsv, fangraphs.pitching.r_dsv]
     needs_review: true
   dgv:
     abbr: "DGV"
@@ -2989,7 +2989,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.dgv]
+    sources: [fangraphs.batting.dgv, fangraphs.pitching.dgv]
     needs_review: true
   r_dgv:
     abbr: "rDGV"
@@ -2998,7 +2998,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_dgv]
+    sources: [fangraphs.batting.r_dgv, fangraphs.pitching.r_dgv]
     needs_review: true
   btv:
     abbr: "BTV"
@@ -3007,7 +3007,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.btv]
+    sources: [fangraphs.batting.btv, fangraphs.pitching.btv]
     needs_review: true
   r_btv:
     abbr: "rBTV"
@@ -3016,7 +3016,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_btv]
+    sources: [fangraphs.batting.r_btv, fangraphs.pitching.r_btv]
     needs_review: true
   ebv:
     abbr: "EBV"
@@ -3025,7 +3025,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.ebv]
+    sources: [fangraphs.batting.ebv, fangraphs.pitching.ebv]
     needs_review: true
   esv:
     abbr: "ESV"
@@ -3034,7 +3034,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: int
     category: rules
-    sources: [fangraphs.batting.esv]
+    sources: [fangraphs.batting.esv, fangraphs.pitching.esv]
     needs_review: true
   r_f_team_v:
     abbr: "rFTeamV"
@@ -3043,7 +3043,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_f_team_v]
+    sources: [fangraphs.batting.r_f_team_v, fangraphs.pitching.r_f_team_v]
     needs_review: true
   r_b_team_v:
     abbr: "rBTeamV"
@@ -3052,7 +3052,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_b_team_v]
+    sources: [fangraphs.batting.r_b_team_v, fangraphs.pitching.r_b_team_v]
     needs_review: true
   r_tv:
     abbr: "rTV"
@@ -3061,7 +3061,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/pitch-timer
     format: signed1
     category: rules
-    sources: [fangraphs.batting.r_tv]
+    sources: [fangraphs.batting.r_tv, fangraphs.pitching.r_tv]
     needs_review: true
   b_review:
     abbr: "B Challenges"
@@ -3070,7 +3070,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: int
     category: challenges
-    sources: [fangraphs.batting.br_eview]
+    sources: [fangraphs.batting.br_eview, fangraphs.pitching.br_eview]
     needs_review: true
   b_overturned:
     abbr: "B Overturned"
@@ -3079,7 +3079,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: int
     category: challenges
-    sources: [fangraphs.batting.bo_verturned]
+    sources: [fangraphs.batting.bo_verturned, fangraphs.pitching.bo_verturned]
     needs_review: true
   b_correct_pct:
     abbr: "B Correct%"
@@ -3088,7 +3088,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: pct1
     category: challenges
-    sources: [fangraphs.batting.bc_orrect_pct]
+    sources: [fangraphs.batting.bc_orrect_pct, fangraphs.pitching.bc_orrect_pct]
     needs_review: true
   w_b_review:
     abbr: "wB Challenge"
@@ -3097,7 +3097,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: signed1
     category: challenges
-    sources: [fangraphs.batting.w_br_eview]
+    sources: [fangraphs.batting.w_br_eview, fangraphs.pitching.w_br_eview]
     needs_review: true
   p_review:
     abbr: "P Challenges"
@@ -3106,7 +3106,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: int
     category: challenges
-    sources: [fangraphs.batting.pr_eview]
+    sources: [fangraphs.batting.pr_eview, fangraphs.pitching.pr_eview]
     needs_review: true
   p_overturned:
     abbr: "P Overturned"
@@ -3115,7 +3115,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: int
     category: challenges
-    sources: [fangraphs.batting.po_verturned]
+    sources: [fangraphs.batting.po_verturned, fangraphs.pitching.po_verturned]
     needs_review: true
   p_correct_pct:
     abbr: "P Correct%"
@@ -3124,7 +3124,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: pct1
     category: challenges
-    sources: [fangraphs.batting.pc_orrect_pct]
+    sources: [fangraphs.batting.pc_orrect_pct, fangraphs.pitching.pc_orrect_pct]
     needs_review: true
   w_p_review:
     abbr: "wP Challenge"
@@ -3133,7 +3133,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: signed1
     category: challenges
-    sources: [fangraphs.batting.w_pr_eview]
+    sources: [fangraphs.batting.w_pr_eview, fangraphs.pitching.w_pr_eview]
     needs_review: true
   c_review:
     abbr: "C Challenges"
@@ -3142,7 +3142,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: int
     category: challenges
-    sources: [fangraphs.batting.cr_eview]
+    sources: [fangraphs.batting.cr_eview, fangraphs.pitching.cr_eview]
     needs_review: true
   c_overturned:
     abbr: "C Overturned"
@@ -3151,7 +3151,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: int
     category: challenges
-    sources: [fangraphs.batting.co_verturned]
+    sources: [fangraphs.batting.co_verturned, fangraphs.pitching.co_verturned]
     needs_review: true
   c_correct_pct:
     abbr: "C Correct%"
@@ -3160,7 +3160,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: pct1
     category: challenges
-    sources: [fangraphs.batting.cc_orrect_pct]
+    sources: [fangraphs.batting.cc_orrect_pct, fangraphs.pitching.cc_orrect_pct]
     needs_review: true
   w_c_review:
     abbr: "wC Challenge"
@@ -3169,7 +3169,7 @@ stats:
     url: https://www.mlb.com/glossary/rules/abs-challenge-system
     format: signed1
     category: challenges
-    sources: [fangraphs.batting.w_cr_eview]
+    sources: [fangraphs.batting.w_cr_eview, fangraphs.pitching.w_cr_eview]
     needs_review: true
   as_c_review:
     abbr: "AS C Challenges"

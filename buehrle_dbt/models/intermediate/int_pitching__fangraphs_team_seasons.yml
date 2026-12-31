@@ -364,3 +364,125 @@ models:
     description: League-adjusted medium contact rate (Med%+). The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
   - name: hard_pct_plus
     description: League-adjusted hard contact rate (Hard%+). The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: sc_h_zone_pct
+    description: Statcast heart zone rate (SC H Zone%). Share of pitches in the heart region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_h_swing_pct
+    description: Statcast heart zone swing rate (SC H Swing%). Swings divided by pitches in the heart region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_h_contact_pct
+    description: Statcast heart zone contact rate (SC H Contact%). Contact divided by swings in the heart region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_s_zone_pct
+    description: Statcast shadow zone rate (SC S Zone%). Share of pitches in the shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_s_swing_pct
+    description: Statcast shadow zone swing rate (SC S Swing%). Swings divided by pitches in the shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_s_contact_pct
+    description: Statcast shadow zone contact rate (SC S Contact%). Contact divided by swings in the shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_c_zone_pct
+    description: Statcast chase zone rate (SC C Zone%). Share of pitches in the chase region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_c_swing_pct
+    description: Statcast chase zone swing rate (SC C Swing%). Swings divided by pitches in the chase region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_c_contact_pct
+    description: Statcast chase zone contact rate (SC C Contact%). Contact divided by swings in the chase region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_w_zone_pct
+    description: Statcast waste zone rate (SC W Zone%). Share of pitches in the waste region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_w_swing_pct
+    description: Statcast waste zone swing rate (SC W Swing%). Swings divided by pitches in the waste region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_w_contact_pct
+    description: Statcast waste zone contact rate (SC W Contact%). Contact divided by swings in the waste region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_si_zone_pct
+    description: Statcast inner shadow zone rate (SC Si Zone%). Share of pitches in the inner shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_si_swing_pct
+    description: Statcast inner shadow zone swing rate (SC Si Swing%). Swings divided by pitches in the inner shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_si_contact_pct
+    description: Statcast inner shadow zone contact rate (SC Si Contact%). Contact divided by swings in the inner shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_so_zone_pct
+    description: Statcast outer shadow zone rate (SC So Zone%). Share of pitches in the outer shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_so_swing_pct
+    description: Statcast outer shadow zone swing rate (SC So Swing%). Swings divided by pitches in the outer shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_so_contact_pct
+    description: Statcast outer shadow zone contact rate (SC So Contact%). Contact divided by swings in the outer shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_z_zone_pct
+    description: Statcast strike zone rate (SC Z Zone%). Share of pitches in the strike region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_z_swing_pct
+    description: Statcast strike zone swing rate (SC Z Swing%). Swings divided by pitches in the strike region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_z_contact_pct
+    description: Statcast strike zone contact rate (SC Z Contact%). Contact divided by swings in the strike region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_o_zone_pct
+    description: Statcast outside-the-zone zone rate (SC O Zone%). Share of pitches in the outside-the-zone region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_o_swing_pct
+    description: Statcast outside-the-zone zone swing rate (SC O Swing%). Swings divided by pitches in the outside-the-zone region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_o_contact_pct
+    description: Statcast outside-the-zone zone contact rate (SC O Contact%). Contact divided by swings in the outside-the-zone region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: pi_o_swing_pct
+    description: Pitch Info O-Swing% (PI O-Swing%). Swings at pitches outside the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_z_swing_pct
+    description: Pitch Info Z-Swing% (PI Z-Swing%). Swings at pitches in the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_swing_pct
+    description: Pitch Info Swing% (PI Swing%). Swing rate, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_o_contact_pct
+    description: Pitch Info O-Contact% (PI O-Contact%). Contact on swings outside the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_z_contact_pct
+    description: Pitch Info Z-Contact% (PI Z-Contact%). Contact on swings in the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_contact_pct
+    description: Pitch Info Contact% (PI Contact%). Contact rate, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_zone_pct
+    description: Pitch Info Zone% (PI Zone%). Share of pitches in the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_pace
+    description: Pitch Info pace (PI Pace). Average seconds between pitches, measured with Pitch Info data. https://library.fangraphs.com/
+  - name: pptv
+    description: Pitch timer violations by the pitcher (PPTV). Number of pitch timer violations by the pitcher in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_pptv
+    description: Run value of pitch timer violations by the pitcher (rPPTV). Runs gained or lost from pitch timer violations by the pitcher. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: cptv
+    description: Pitch timer violations by the catcher (CPTV). Number of pitch timer violations by the catcher in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_cptv
+    description: Run value of pitch timer violations by the catcher (rCPTV). Runs gained or lost from pitch timer violations by the catcher. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: bptv
+    description: Pitch timer violations by the batter (BPTV). Number of pitch timer violations by the batter in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_bptv
+    description: Run value of pitch timer violations by the batter (rBPTV). Runs gained or lost from pitch timer violations by the batter. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: dsv
+    description: Defensive shift violations (DSV). Number of defensive shift violations in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_dsv
+    description: Run value of defensive shift violations (rDSV). Runs gained or lost from defensive shift violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: dgv
+    description: Disengagement violations (DGV). Number of disengagement violations in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_dgv
+    description: Run value of disengagement violations (rDGV). Runs gained or lost from disengagement violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: btv
+    description: Batter timeout violations (BTV). Number of batter timeout violations in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_btv
+    description: Run value of batter timeout violations (rBTV). Runs gained or lost from batter timeout violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: ebv
+    description: Automatic balls from violations (EBV). Automatic balls from violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: esv
+    description: Automatic strikes from violations (ESV). Automatic strikes from violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_f_team_v
+    description: Run value of fielding team violations (rFTeamV). Run value of fielding team violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_b_team_v
+    description: Run value of batting team violations (rBTeamV). Run value of batting team violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_tv
+    description: Run value of all timing and positioning violations (rTV). Run value of all timing and positioning violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: b_review
+    description: Ball-strike challenges by the player as batter (B Challenges). Ball-strike calls challenged by the player as batter. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: b_overturned
+    description: Challenges overturned for the player as batter (B Overturned). Challenges by the player as batter that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: b_correct_pct
+    description: Challenge success rate for the player as batter (B Correct%). Overturned challenges divided by challenges by the player as batter. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_b_review
+    description: Run value of challenges by the player as batter (wB Challenge). Runs gained or lost from challenges by the player as batter. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: p_review
+    description: Ball-strike challenges by the player as pitcher (P Challenges). Ball-strike calls challenged by the player as pitcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: p_overturned
+    description: Challenges overturned for the player as pitcher (P Overturned). Challenges by the player as pitcher that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: p_correct_pct
+    description: Challenge success rate for the player as pitcher (P Correct%). Overturned challenges divided by challenges by the player as pitcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_p_review
+    description: Run value of challenges by the player as pitcher (wP Challenge). Runs gained or lost from challenges by the player as pitcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: c_review
+    description: Ball-strike challenges by the player as catcher (C Challenges). Ball-strike calls challenged by the player as catcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: c_overturned
+    description: Challenges overturned for the player as catcher (C Overturned). Challenges by the player as catcher that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: c_correct_pct
+    description: Challenge success rate for the player as catcher (C Correct%). Overturned challenges divided by challenges by the player as catcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_c_review
+    description: Run value of challenges by the player as catcher (wC Challenge). Runs gained or lost from challenges by the player as catcher. https://www.mlb.com/glossary/rules/abs-challenge-system
