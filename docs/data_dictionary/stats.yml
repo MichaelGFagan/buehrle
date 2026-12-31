@@ -1989,7 +1989,7 @@ stats:
     url: https://www.baseball-reference.com/about/war_explained_position.shtml
     format: signed1
     category: war
-    sources: [baseball_reference_war.war_batting.runs_above_avg]
+    sources: [baseball_reference_war.war_batting.runs_above_avg, baseball_reference_war.war_pitching.runs_above_avg]
   bwar_rar:
     abbr: "RAR"
     name: "Runs above replacement (Baseball Reference)"
@@ -1997,7 +1997,7 @@ stats:
     url: https://www.baseball-reference.com/about/war_explained_position.shtml
     format: signed1
     category: war
-    sources: [baseball_reference_war.war_batting.runs_above_rep]
+    sources: [baseball_reference_war.war_batting.runs_above_rep, baseball_reference_war.war_pitching.runs_above_rep]
   bwar_waa_win_pct:
     abbr: "waaWL%"
     name: "WAA win percentage"
@@ -2005,7 +2005,7 @@ stats:
     url: https://www.baseball-reference.com/about/war_explained_position.shtml
     format: rate3
     category: war
-    sources: [baseball_reference_war.war_batting.waa_win_perc]
+    sources: [baseball_reference_war.war_batting.waa_win_perc, baseball_reference_war.war_pitching.waa_win_perc]
   pos_wpa:
     abbr: "+WPA"
     name: "Positive win probability added"
@@ -2438,6 +2438,62 @@ stats:
     format: decimal2
     category: pitching
     sources: [fangraphs.pitching.rs_per_9]
+  bwar_waa_adj:
+    abbr: "WAAadj"
+    name: "WAA adjustment"
+    definition: "Adjustment to wins above average for the importance of relief innings."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: signed1
+    category: war
+    sources: [baseball_reference_war.war_pitching.waa_adj]
+  bwar_ra9:
+    abbr: "RA9"
+    name: "Runs allowed per nine innings"
+    definition: "All runs allowed, earned or not, per nine innings."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.ra]
+  bwar_ra9_opp:
+    abbr: "RA9opp"
+    name: "Opponent RA9"
+    definition: "Runs per nine innings an average pitcher would allow against the same opponents."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra]
+  bwar_ra9_def:
+    abbr: "RA9def"
+    name: "Defense RA9 adjustment"
+    definition: "Runs per nine innings of support from the team defense behind the pitcher."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra_def_pitcher]
+  bwar_ra9_role:
+    abbr: "RA9role"
+    name: "Role RA9 adjustment"
+    definition: "Runs per nine innings adjustment for pitching as a starter or reliever."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra_sprp_adj]
+  bwar_ppf:
+    abbr: "PPFp"
+    name: "Pitcher park factor"
+    definition: "Park factor for the parks the pitcher worked in. 100 is neutral and higher favors hitters."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: index
+    category: war
+    sources: [baseball_reference_war.war_pitching.ppf_custom]
+  bwar_ra9_avg:
+    abbr: "RA9avg"
+    name: "Average pitcher RA9"
+    definition: "Runs per nine innings an average pitcher would allow with the same opponents, defense, role, and parks."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra_final]
 
 families:
   fangraphs_pitch_type_pfx:

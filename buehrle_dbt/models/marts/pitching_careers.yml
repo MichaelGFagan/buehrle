@@ -152,3 +152,27 @@ models:
     description: Run support (RS). Runs the pitcher's team scored while he was in the game. https://library.fangraphs.com/
   - name: rs_per_9
     description: Run support per nine innings (RS/9). Run support per nine innings pitched. https://library.fangraphs.com/
+  - name: bwar_rep
+    description: Replacement-level wins (Baseball Reference) (WAR_rep). Wins credited for playing time against a replacement-level baseline, included in bWAR. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_waa
+    description: Wins above average (Baseball Reference) (WAA). Wins above a league-average player, instead of a replacement-level one. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_waa_adj
+    description: WAA adjustment (WAAadj). Adjustment to wins above average for the importance of relief innings. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: bwar_raa
+    description: Runs above average (Baseball Reference) (RAA). Runs better than an average player, from batting, baserunning, double plays, fielding, and position. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_rar
+    description: Runs above replacement (Baseball Reference) (RAR). Runs better than a replacement-level player, using Baseball Reference WAR components. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_waa_win_pct
+    description: WAA win percentage (waaWL%). Expected winning percentage of an average team with this player added. Total rows are averaged by games. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_ra9
+    description: Runs allowed per nine innings (RA9). All runs allowed, earned or not, per nine innings. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: bwar_ra9_opp
+    description: Opponent RA9 (RA9opp). Runs per nine innings an average pitcher would allow against the same opponents. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: bwar_ra9_def
+    description: Defense RA9 adjustment (RA9def). Runs per nine innings of support from the team defense behind the pitcher. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: bwar_ra9_role
+    description: Role RA9 adjustment (RA9role). Runs per nine innings adjustment for pitching as a starter or reliever. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: bwar_ppf
+    description: Pitcher park factor (PPFp). Park factor for the parks the pitcher worked in. 100 is neutral and higher favors hitters. https://www.baseball-reference.com/about/war_explained_pitch.shtml
+  - name: bwar_ra9_avg
+    description: Average pitcher RA9 (RA9avg). Runs per nine innings an average pitcher would allow with the same opponents, defense, role, and parks. https://www.baseball-reference.com/about/war_explained_pitch.shtml

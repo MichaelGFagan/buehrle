@@ -53,6 +53,25 @@
         ['pitching_careers', "fangraphs_id = '3137'", 'rs_per_9', 5.238761894],
 ]) %}
 
+{#- Baseball Reference value #}
+{% do checks.extend([
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'bwar_raa', 42.498],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'bwar_rar', 60.054],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'bwar_ra9', 2.53125],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'bwar_ra9_avg', 4.52334375],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'bwar_waa_win_pct', 0.6611],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'bwar_raa', 17.153],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'bwar_rar', 32.074],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'bwar_ra9', 3.388888889],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'bwar_ra9_avg', 4.341833333],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'bwar_waa_win_pct', 0.568171429],
+        ['pitching_careers', "fangraphs_id = '3137'", 'bwar_raa', 420.279],
+        ['pitching_careers', "fangraphs_id = '3137'", 'bwar_rar', 703.602],
+        ['pitching_careers', "fangraphs_id = '3137'", 'bwar_ra9', 3.502351526],
+        ['pitching_careers', "fangraphs_id = '3137'", 'bwar_ra9_avg', 4.743468555],
+        ['pitching_careers', "fangraphs_id = '3137'", 'bwar_waa_win_pct', 0.596552894],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

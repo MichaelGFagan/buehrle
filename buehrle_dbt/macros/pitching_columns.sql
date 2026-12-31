@@ -69,11 +69,42 @@
 {% macro pitching_bref_columns() %}
     {% set columns = [] %}
 
+    {#- Baseball Reference value #}
+    {% do columns.extend([
+        ["bwar_rep", "sum"],
+        ["bwar_waa", "sum"],
+        ["bwar_waa_adj", "sum"],
+        ["bwar_raa", "sum"],
+        ["bwar_rar", "sum"],
+        ["bwar_waa_win_pct", "wavg", "g"],
+        ["bwar_ra9", "wavg", "outs"],
+        ["bwar_ra9_opp", "wavg", "outs"],
+        ["bwar_ra9_def", "wavg", "outs"],
+        ["bwar_ra9_role", "wavg", "outs"],
+        ["bwar_ppf", "wavg", "outs"],
+        ["bwar_ra9_avg", "wavg", "outs"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
 {% macro pitching_bref_sources() %}
     {% set sources = {} %}
+
+    {#- Baseball Reference value #}
+    {% do sources.update({
+        "outs": "i_pouts",
+        "bwar_waa_adj": "waa_adj",
+        "bwar_raa": "runs_above_avg",
+        "bwar_rar": "runs_above_rep",
+        "bwar_waa_win_pct": "waa_win_perc",
+        "bwar_ra9": "27.0 * ra / nullif(i_pouts, 0)",
+        "bwar_ra9_opp": "27.0 * x_ra / nullif(i_pouts, 0)",
+        "bwar_ra9_def": "27.0 * x_ra_def_pitcher / nullif(i_pouts, 0)",
+        "bwar_ra9_role": "27.0 * x_ra_sprp_adj / nullif(i_pouts, 0)",
+        "bwar_ppf": "ppf_custom",
+        "bwar_ra9_avg": "27.0 * x_ra_final / nullif(i_pouts, 0)",
+    }) %}
 
     {{ return(sources) }}
 {% endmacro %}
