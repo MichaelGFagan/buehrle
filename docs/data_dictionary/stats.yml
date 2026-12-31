@@ -2222,6 +2222,134 @@ stats:
     format: inches1
     category: statcast
     sources: [fangraphs.batting.distance_off_plate]
+  bb_pct_plus:
+    abbr: "BB%+"
+    name: "League-adjusted walk rate"
+    definition: "The walk rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.bb_pct_plus]
+  k_pct_plus:
+    abbr: "K%+"
+    name: "League-adjusted strikeout rate"
+    definition: "The strikeout rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.k_pct_plus]
+  obp_plus:
+    abbr: "OBP+"
+    name: "League-adjusted on-base percentage"
+    definition: "The on-base percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.obp_plus]
+  slg_plus:
+    abbr: "SLG+"
+    name: "League-adjusted slugging percentage"
+    definition: "The slugging percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.slg_plus]
+  iso_plus:
+    abbr: "ISO+"
+    name: "League-adjusted isolated power"
+    definition: "The isolated power compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.iso_plus]
+  babip_plus:
+    abbr: "BABIP+"
+    name: "League-adjusted batting average on balls in play"
+    definition: "The batting average on balls in play compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.babip_plus]
+  ld_pct_plus:
+    abbr: "LD%+"
+    name: "League-adjusted line drive rate"
+    definition: "The line drive rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.ld_pct_plus]
+  gb_pct_plus:
+    abbr: "GB%+"
+    name: "League-adjusted ground ball rate"
+    definition: "The ground ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.gb_pct_plus]
+  fb_pct_plus:
+    abbr: "FB%+"
+    name: "League-adjusted fly ball rate"
+    definition: "The fly ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.fb_pct_plus]
+  hrfb_pct_plus:
+    abbr: "HR/FB%+"
+    name: "League-adjusted home runs per fly ball"
+    definition: "The home runs per fly ball compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.hrfb_pct_plus]
+  pull_pct_plus:
+    abbr: "Pull%+"
+    name: "League-adjusted pull rate"
+    definition: "The pull rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.pull_pct_plus]
+  cent_pct_plus:
+    abbr: "Cent%+"
+    name: "League-adjusted center rate"
+    definition: "The center rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.cent_pct_plus]
+  oppo_pct_plus:
+    abbr: "Oppo%+"
+    name: "League-adjusted opposite field rate"
+    definition: "The opposite field rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.oppo_pct_plus]
+  soft_pct_plus:
+    abbr: "Soft%+"
+    name: "League-adjusted soft contact rate"
+    definition: "The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.soft_pct_plus]
+  med_pct_plus:
+    abbr: "Med%+"
+    name: "League-adjusted medium contact rate"
+    definition: "The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.med_pct_plus]
+  hard_pct_plus:
+    abbr: "Hard%+"
+    name: "League-adjusted hard contact rate"
+    definition: "The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.hard_pct_plus]
 
 families:
   fangraphs_pitch_type_pfx:

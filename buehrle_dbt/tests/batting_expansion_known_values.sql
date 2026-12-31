@@ -129,6 +129,25 @@
         ['batting_careers', "fangraphs_id = '10155'", 'ev90', none],
 ]) %}
 
+{#- League adjusted rates #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'avg_plus', 134.327089477],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bb_pct_plus', 232.530881191],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'babip_plus', 128.67229885],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'pull_pct_plus', 98.008240513],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'hard_pct_plus', 153.886688285],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'avg_plus', 99.756820447],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'bb_pct_plus', 243.32487948],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'babip_plus', 85.629733712],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'pull_pct_plus', 93.533237673],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'hard_pct_plus', 97.074633096],
+        ['batting_careers', "fangraphs_id = '10155'", 'avg_plus', 115.257873801],
+        ['batting_careers', "fangraphs_id = '10155'", 'bb_pct_plus', 182.2101143],
+        ['batting_careers', "fangraphs_id = '10155'", 'babip_plus', 114.84305173],
+        ['batting_careers', "fangraphs_id = '10155'", 'pull_pct_plus', 93.578894251],
+        ['batting_careers', "fangraphs_id = '10155'", 'hard_pct_plus', 124.411657722],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

@@ -425,6 +425,27 @@ Notes:
 | `pos_wpa` | +WPA | [Positive win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability added by plays that helped the team. | `signed1` | `fangraphs.batting.pos_wpa` |
 | `neg_wpa` | -WPA | [Negative win probability added](https://library.fangraphs.com/misc/wpa/) | Sum of the win probability lost on plays that hurt the team. | `signed1` | `fangraphs.batting.neg_wpa` |
 
+### League adjusted
+
+| Column | Abbr | Name | Definition | Format | Sources |
+|---|---|---|---|---|---|
+| `bb_pct_plus` | BB%+ | [League-adjusted walk rate](https://library.fangraphs.com/offense/rate-stats/) | The walk rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.bb_pct_plus` |
+| `k_pct_plus` | K%+ | [League-adjusted strikeout rate](https://library.fangraphs.com/offense/rate-stats/) | The strikeout rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.k_pct_plus` |
+| `obp_plus` | OBP+ | [League-adjusted on-base percentage](https://library.fangraphs.com/offense/rate-stats/) | The on-base percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.obp_plus` |
+| `slg_plus` | SLG+ | [League-adjusted slugging percentage](https://library.fangraphs.com/offense/rate-stats/) | The slugging percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.slg_plus` |
+| `iso_plus` | ISO+ | [League-adjusted isolated power](https://library.fangraphs.com/offense/rate-stats/) | The isolated power compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.iso_plus` |
+| `babip_plus` | BABIP+ | [League-adjusted batting average on balls in play](https://library.fangraphs.com/offense/rate-stats/) | The batting average on balls in play compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.babip_plus` |
+| `ld_pct_plus` | LD%+ | [League-adjusted line drive rate](https://library.fangraphs.com/offense/rate-stats/) | The line drive rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.ld_pct_plus` |
+| `gb_pct_plus` | GB%+ | [League-adjusted ground ball rate](https://library.fangraphs.com/offense/rate-stats/) | The ground ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.gb_pct_plus` |
+| `fb_pct_plus` | FB%+ | [League-adjusted fly ball rate](https://library.fangraphs.com/offense/rate-stats/) | The fly ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.fb_pct_plus` |
+| `hrfb_pct_plus` | HR/FB%+ | [League-adjusted home runs per fly ball](https://library.fangraphs.com/offense/rate-stats/) | The home runs per fly ball compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.hrfb_pct_plus` |
+| `pull_pct_plus` | Pull%+ | [League-adjusted pull rate](https://library.fangraphs.com/offense/rate-stats/) | The pull rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.pull_pct_plus` |
+| `cent_pct_plus` | Cent%+ | [League-adjusted center rate](https://library.fangraphs.com/offense/rate-stats/) | The center rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.cent_pct_plus` |
+| `oppo_pct_plus` | Oppo%+ | [League-adjusted opposite field rate](https://library.fangraphs.com/offense/rate-stats/) | The opposite field rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.oppo_pct_plus` |
+| `soft_pct_plus` | Soft%+ | [League-adjusted soft contact rate](https://library.fangraphs.com/offense/rate-stats/) | The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.soft_pct_plus` |
+| `med_pct_plus` | Med%+ | [League-adjusted medium contact rate](https://library.fangraphs.com/offense/rate-stats/) | The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.med_pct_plus` |
+| `hard_pct_plus` | Hard%+ | [League-adjusted hard contact rate](https://library.fangraphs.com/offense/rate-stats/) | The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. | `index` | `fangraphs.batting.hard_pct_plus` |
+
 ## Column families not yet defined
 
 A mart that uses one of these columns needs a dictionary entry first.

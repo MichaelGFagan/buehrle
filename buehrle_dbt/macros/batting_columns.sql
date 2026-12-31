@@ -129,6 +129,27 @@
         ["distance_off_plate", "wavg", "competitive_swings"],
     ]) %}
 
+    {#- League adjusted rates #}
+    {% do columns.extend([
+        ["avg_plus", "wavg", "ab"],
+        ["bb_pct_plus", "wavg", "pa"],
+        ["k_pct_plus", "wavg", "pa"],
+        ["obp_plus", "wavg", "pa"],
+        ["slg_plus", "wavg", "ab"],
+        ["iso_plus", "wavg", "ab"],
+        ["babip_plus", "wavg", "ab - so - hr + coalesce(sf, 0)"],
+        ["ld_pct_plus", "wavg", "gb + fb + ld"],
+        ["gb_pct_plus", "wavg", "gb + fb + ld"],
+        ["fb_pct_plus", "wavg", "gb + fb + ld"],
+        ["hrfb_pct_plus", "wavg", "fb"],
+        ["pull_pct_plus", "wavg", "pull + cent + oppo"],
+        ["cent_pct_plus", "wavg", "pull + cent + oppo"],
+        ["oppo_pct_plus", "wavg", "pull + cent + oppo"],
+        ["soft_pct_plus", "wavg", "soft + med + hard"],
+        ["med_pct_plus", "wavg", "soft + med + hard"],
+        ["hard_pct_plus", "wavg", "soft + med + hard"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 

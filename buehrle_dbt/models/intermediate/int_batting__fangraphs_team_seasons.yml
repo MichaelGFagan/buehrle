@@ -226,3 +226,37 @@ models:
     description: Depth in the box (Depth). How deep in the batter's box the batter stands, in inches. https://baseballsavant.mlb.com/leaderboard/bat-tracking
   - name: distance_off_plate
     description: Distance off the plate (Off Plate). How far from home plate the batter stands, in inches. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: avg_plus
+    description: Batting average plus (AVG+). Batting average relative to the league, scaled so 100 is average. All FanGraphs "plus" rates (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+) follow the same idea. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_pct_plus
+    description: League-adjusted walk rate (BB%+). The walk rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: k_pct_plus
+    description: League-adjusted strikeout rate (K%+). The strikeout rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: obp_plus
+    description: League-adjusted on-base percentage (OBP+). The on-base percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: slg_plus
+    description: League-adjusted slugging percentage (SLG+). The slugging percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: iso_plus
+    description: League-adjusted isolated power (ISO+). The isolated power compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: babip_plus
+    description: League-adjusted batting average on balls in play (BABIP+). The batting average on balls in play compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: ld_pct_plus
+    description: League-adjusted line drive rate (LD%+). The line drive rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: gb_pct_plus
+    description: League-adjusted ground ball rate (GB%+). The ground ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: fb_pct_plus
+    description: League-adjusted fly ball rate (FB%+). The fly ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: hrfb_pct_plus
+    description: League-adjusted home runs per fly ball (HR/FB%+). The home runs per fly ball compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: pull_pct_plus
+    description: League-adjusted pull rate (Pull%+). The pull rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: cent_pct_plus
+    description: League-adjusted center rate (Cent%+). The center rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: oppo_pct_plus
+    description: League-adjusted opposite field rate (Oppo%+). The opposite field rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: soft_pct_plus
+    description: League-adjusted soft contact rate (Soft%+). The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: med_pct_plus
+    description: League-adjusted medium contact rate (Med%+). The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: hard_pct_plus
+    description: League-adjusted hard contact rate (Hard%+). The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
