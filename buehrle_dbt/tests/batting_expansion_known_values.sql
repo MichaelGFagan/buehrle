@@ -66,6 +66,25 @@
         ['batting_careers', "fangraphs_id = '10155'", 'clutch', -9.811873791],
 ]) %}
 
+{#- Batted balls #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'gb', 119.0],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'gb_pct', 0.305128205],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'hr_fb', 0.322222222],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'pull_pct', 0.4],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'hard_pct', 0.47692308],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'gb', 201.0],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'gb_pct', 0.470725995],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'hr_fb', 0.171974522],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'pull_pct', 0.380841121],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'hard_pct', 0.294392523],
+        ['batting_careers', "fangraphs_id = '10155'", 'gb', 1652.0],
+        ['batting_careers', "fangraphs_id = '10155'", 'gb_pct', 0.350966645],
+        ['batting_careers', "fangraphs_id = '10155'", 'hr_fb', 0.211309524],
+        ['batting_careers', "fangraphs_id = '10155'", 'pull_pct', 0.382608696],
+        ['batting_careers', "fangraphs_id = '10155'", 'hard_pct', 0.391516437],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

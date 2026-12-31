@@ -173,3 +173,57 @@ models:
     description: Context-neutral win probability added (WPA/LI). WPA divided by the leverage of each situation, which removes the effect of when the plays happened. https://library.fangraphs.com/misc/wpa/
   - name: clutch
     description: Clutch (Clutch). How much better or worse a player performed in high-leverage situations than in a neutral context. https://library.fangraphs.com/misc/clutch/
+  - name: gb
+    description: Ground balls (GB). Batted balls hit on the ground. https://library.fangraphs.com/offense/batted-ball/
+  - name: fb
+    description: Fly balls (FB). Batted balls hit in the air as fly balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: ld
+    description: Line drives (LD). Batted balls hit on a line. https://library.fangraphs.com/offense/batted-ball/
+  - name: iffb
+    description: Infield fly balls (IFFB). Fly balls that stay in the infield. https://library.fangraphs.com/offense/batted-ball/
+  - name: ifh
+    description: Infield hits (IFH). Hits that stay in the infield. https://library.fangraphs.com/offense/batted-ball/
+  - name: bu
+    description: Bunts (BU). Bunted balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: buh
+    description: Bunt hits (BUH). Hits on bunts. https://library.fangraphs.com/offense/batted-ball/
+  - name: pull
+    description: Pulled balls (Pull). Balls in play hit to the batter's pull side. https://library.fangraphs.com/offense/batted-ball/
+  - name: cent
+    description: Balls to center (Cent). Balls in play hit to the middle of the field. https://library.fangraphs.com/offense/batted-ball/
+  - name: oppo
+    description: Opposite field balls (Oppo). Balls in play hit to the opposite field. https://library.fangraphs.com/offense/batted-ball/
+  - name: soft
+    description: Soft-hit balls (Soft). Balls in play classed as soft contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: med
+    description: Medium-hit balls (Med). Balls in play classed as medium contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: hard
+    description: Hard-hit balls (batted ball data) (Hard). Balls in play classed as hard contact by the batted ball data provider. Not the same as Statcast hard-hit balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: gb_pct
+    description: Ground ball rate (GB%). Share of balls in play that are ground balls. For pitchers, ground balls induced. https://library.fangraphs.com/offense/batted-ball/
+  - name: fb_pct
+    description: Fly ball rate (FB%). Share of balls in play that are fly balls. FanGraphs also returns fastball usage under the similar name FB%1, which the loader names fastball_pct. https://library.fangraphs.com/offense/batted-ball/
+  - name: ld_pct
+    description: Line drive rate (LD%). Share of balls in play that are line drives. https://library.fangraphs.com/offense/batted-ball/
+  - name: iffb_pct
+    description: Infield fly ball rate (IFFB%). Share of fly balls that are infield pop-ups. https://library.fangraphs.com/offense/batted-ball/
+  - name: ifh_pct
+    description: Infield hit rate (IFH%). Infield hits divided by ground balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: buh_pct
+    description: Bunt hit rate (BUH%). Bunt hits divided by bunts. https://library.fangraphs.com/offense/batted-ball/
+  - name: gb_fb
+    description: Ground ball to fly ball ratio (GB/FB). Ground balls divided by fly balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: hr_fb
+    description: Home run per fly ball rate (HR/FB). Share of fly balls that become home runs. https://library.fangraphs.com/offense/batted-ball/
+  - name: pull_pct
+    description: Pull rate (Pull%). Share of balls in play hit to the pull side. https://library.fangraphs.com/offense/batted-ball/
+  - name: cent_pct
+    description: Center rate (Cent%). Share of balls in play hit to center field. https://library.fangraphs.com/offense/batted-ball/
+  - name: oppo_pct
+    description: Opposite field rate (Oppo%). Share of balls in play hit to the opposite field. https://library.fangraphs.com/offense/batted-ball/
+  - name: soft_pct
+    description: Soft contact rate (Soft%). Share of balls in play hit softly, per FanGraphs' (Inside Edge) contact classification. https://library.fangraphs.com/offense/batted-ball/
+  - name: med_pct
+    description: Medium contact rate (Med%). Share of balls in play hit with medium contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: hard_pct
+    description: Hard contact rate (Hard%). Share of balls in play hit hard. https://library.fangraphs.com/offense/batted-ball/

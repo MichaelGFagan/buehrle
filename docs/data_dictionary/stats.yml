@@ -2022,6 +2022,126 @@ stats:
     format: signed1
     category: win_probability
     sources: [fangraphs.batting.neg_wpa]
+  gb:
+    abbr: "GB"
+    name: "Ground balls"
+    definition: "Batted balls hit on the ground."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.gb]
+  fb:
+    abbr: "FB"
+    name: "Fly balls"
+    definition: "Batted balls hit in the air as fly balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.fb]
+  ld:
+    abbr: "LD"
+    name: "Line drives"
+    definition: "Batted balls hit on a line."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.ld]
+  iffb:
+    abbr: "IFFB"
+    name: "Infield fly balls"
+    definition: "Fly balls that stay in the infield."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.iffb]
+  ifh:
+    abbr: "IFH"
+    name: "Infield hits"
+    definition: "Hits that stay in the infield."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.ifh]
+  bu:
+    abbr: "BU"
+    name: "Bunts"
+    definition: "Bunted balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.bu]
+  buh:
+    abbr: "BUH"
+    name: "Bunt hits"
+    definition: "Hits on bunts."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.buh]
+  pull:
+    abbr: "Pull"
+    name: "Pulled balls"
+    definition: "Balls in play hit to the batter's pull side."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.pull]
+  cent:
+    abbr: "Cent"
+    name: "Balls to center"
+    definition: "Balls in play hit to the middle of the field."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.cent]
+  oppo:
+    abbr: "Oppo"
+    name: "Opposite field balls"
+    definition: "Balls in play hit to the opposite field."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.oppo]
+  soft:
+    abbr: "Soft"
+    name: "Soft-hit balls"
+    definition: "Balls in play classed as soft contact."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.soft]
+  med:
+    abbr: "Med"
+    name: "Medium-hit balls"
+    definition: "Balls in play classed as medium contact."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.med]
+  hard:
+    abbr: "Hard"
+    name: "Hard-hit balls (batted ball data)"
+    definition: "Balls in play classed as hard contact by the batted ball data provider. Not the same as Statcast hard-hit balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.hard]
+  ifh_pct:
+    abbr: "IFH%"
+    name: "Infield hit rate"
+    definition: "Infield hits divided by ground balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: pct1
+    category: batted_ball
+    sources: [fangraphs.batting.ifh_pct]
+  buh_pct:
+    abbr: "BUH%"
+    name: "Bunt hit rate"
+    definition: "Bunt hits divided by bunts."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: pct1
+    category: batted_ball
+    sources: [fangraphs.batting.buh_pct]
 
 families:
   fangraphs_pitch_type_pfx:

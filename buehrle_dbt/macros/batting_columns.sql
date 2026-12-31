@@ -49,6 +49,37 @@
         ["clutch", "expr", "sum(case when p_li is not null and wpa_per_li is not null then wpa end) / nullif(sum(p_li * pa) / nullif(sum(case when p_li is not null then pa end), 0), 0) - sum(case when p_li is not null and wpa is not null then wpa_per_li end)"],
     ]) %}
 
+    {#- Batted balls #}
+    {% do columns.extend([
+        ["gb", "count"],
+        ["fb", "count"],
+        ["ld", "count"],
+        ["iffb", "count"],
+        ["ifh", "count"],
+        ["bu", "count"],
+        ["buh", "count"],
+        ["pull", "count"],
+        ["cent", "count"],
+        ["oppo", "count"],
+        ["soft", "count"],
+        ["med", "count"],
+        ["hard", "count"],
+        ["gb_pct", "ratio", "gb", "gb + fb + ld"],
+        ["fb_pct", "ratio", "fb", "gb + fb + ld"],
+        ["ld_pct", "ratio", "ld", "gb + fb + ld"],
+        ["iffb_pct", "ratio", "iffb", "fb"],
+        ["ifh_pct", "ratio", "ifh", "gb"],
+        ["buh_pct", "ratio", "buh", "bu"],
+        ["gb_fb", "ratio", "gb", "fb"],
+        ["hr_fb", "ratio", "hr", "fb"],
+        ["pull_pct", "ratio", "pull", "pull + cent + oppo"],
+        ["cent_pct", "ratio", "cent", "pull + cent + oppo"],
+        ["oppo_pct", "ratio", "oppo", "pull + cent + oppo"],
+        ["soft_pct", "ratio", "soft", "soft + med + hard"],
+        ["med_pct", "ratio", "med", "soft + med + hard"],
+        ["hard_pct", "ratio", "hard", "soft + med + hard"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
