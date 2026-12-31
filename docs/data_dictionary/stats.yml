@@ -1982,6 +1982,30 @@ stats:
     format: decimal1
     category: war
     sources: [fangraphs.batting.dollars]
+  bwar_raa:
+    abbr: "RAA"
+    name: "Runs above average (Baseball Reference)"
+    definition: "Runs better than an average player, from batting, baserunning, double plays, fielding, and position."
+    url: https://www.baseball-reference.com/about/war_explained_position.shtml
+    format: signed1
+    category: war
+    sources: [baseball_reference_war.war_batting.runs_above_avg]
+  bwar_rar:
+    abbr: "RAR"
+    name: "Runs above replacement (Baseball Reference)"
+    definition: "Runs better than a replacement-level player, using Baseball Reference WAR components."
+    url: https://www.baseball-reference.com/about/war_explained_position.shtml
+    format: signed1
+    category: war
+    sources: [baseball_reference_war.war_batting.runs_above_rep]
+  bwar_waa_win_pct:
+    abbr: "waaWL%"
+    name: "WAA win percentage"
+    definition: "Expected winning percentage of an average team with this player added. Total rows are averaged by games."
+    url: https://www.baseball-reference.com/about/war_explained_position.shtml
+    format: rate3
+    category: war
+    sources: [baseball_reference_war.war_batting.waa_win_perc]
 
 families:
   fangraphs_pitch_type_pfx:

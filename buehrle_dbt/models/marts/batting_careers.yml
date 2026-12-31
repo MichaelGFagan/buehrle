@@ -133,3 +133,27 @@ models:
     description: FanGraphs dollar value (Dollars). Estimated free agent market value of the season, in millions of dollars, based on WAR. https://library.fangraphs.com/misc/war/converting-runs-to-wins/
   - name: spd
     description: Speed score (Spd). Bill James' speed score, from stolen base frequency and success, triples, runs scored, and double plays avoided. https://library.fangraphs.com/offense/spd/
+  - name: bwar_off
+    description: Offensive WAR (Baseball Reference) (oWAR). The part of bWAR from batting and base running, before the positional adjustment. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_def
+    description: Defensive WAR (Baseball Reference) (dWAR). The part of bWAR from fielding. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_waa
+    description: Wins above average (Baseball Reference) (WAA). Wins above a league-average player, instead of a replacement-level one. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_raa
+    description: Runs above average (Baseball Reference) (RAA). Runs better than an average player, from batting, baserunning, double plays, fielding, and position. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_rar
+    description: Runs above replacement (Baseball Reference) (RAR). Runs better than a replacement-level player, using Baseball Reference WAR components. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_runs_bat
+    description: Batting runs (Baseball Reference) (Rbat). Runs above average from hitting, used in bWAR. https://www.baseball-reference.com/about/war_explained_wraa.shtml
+  - name: bwar_runs_br
+    description: Base running runs (Baseball Reference) (Rbaser). Runs above average from base running, used in bWAR. https://www.baseball-reference.com/about/war_explained_wraa.shtml
+  - name: bwar_runs_dp
+    description: Double play runs (Baseball Reference) (Rdp). Runs above average from avoiding grounding into double plays, used in bWAR. https://www.baseball-reference.com/about/war_explained_wraa.shtml
+  - name: bwar_runs_field
+    description: Fielding runs (Baseball Reference) (Rfield). Runs above average from fielding, used in bWAR. https://www.baseball-reference.com/about/war_explained_glossary.shtml
+  - name: bwar_runs_position
+    description: Positional adjustment runs (Baseball Reference) (Rpos). Runs credited or debited for the difficulty of the position played, used in bWAR. https://www.baseball-reference.com/about/war_explained_position.shtml
+  - name: bwar_runs_replacement
+    description: Replacement runs (Baseball Reference) (Rrep). Runs a replacement-level player would add over the same playing time, used in bWAR. https://www.baseball-reference.com/about/war_explained.shtml
+  - name: bwar_waa_win_pct
+    description: WAA win percentage (waaWL%). Expected winning percentage of an average team with this player added. Total rows are averaged by games. https://www.baseball-reference.com/about/war_explained_position.shtml

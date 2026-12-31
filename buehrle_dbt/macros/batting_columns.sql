@@ -56,11 +56,34 @@
 {% macro batting_bref_columns() %}
     {% set columns = [] %}
 
+    {#- Baseball Reference value #}
+    {% do columns.extend([
+        ["bwar_off", "sum"],
+        ["bwar_def", "sum"],
+        ["bwar_waa", "sum"],
+        ["bwar_raa", "sum"],
+        ["bwar_rar", "sum"],
+        ["bwar_runs_bat", "sum"],
+        ["bwar_runs_br", "sum"],
+        ["bwar_runs_dp", "sum"],
+        ["bwar_runs_field", "sum"],
+        ["bwar_runs_position", "sum"],
+        ["bwar_runs_replacement", "sum"],
+        ["bwar_waa_win_pct", "wavg", "g"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
 {% macro batting_bref_sources() %}
     {% set sources = {} %}
+
+    {#- Baseball Reference value #}
+    {% do sources.update({
+        "bwar_raa": "runs_above_avg",
+        "bwar_rar": "runs_above_rep",
+        "bwar_waa_win_pct": "waa_win_perc",
+    }) %}
 
     {{ return(sources) }}
 {% endmacro %}

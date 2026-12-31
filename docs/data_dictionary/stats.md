@@ -389,6 +389,9 @@ Notes:
 | Column | Abbr | Name | Definition | Format | Sources |
 |---|---|---|---|---|---|
 | `dollars` | Dollars | [FanGraphs dollar value](https://library.fangraphs.com/misc/war/converting-runs-to-wins/) | Estimated free agent market value of the season, in millions of dollars, based on WAR. | `decimal1` | `fangraphs.batting.dollars` |
+| `bwar_raa` | RAA | [Runs above average (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | Runs better than an average player, from batting, baserunning, double plays, fielding, and position. | `signed1` | `baseball_reference_war.war_batting.runs_above_avg` |
+| `bwar_rar` | RAR | [Runs above replacement (Baseball Reference)](https://www.baseball-reference.com/about/war_explained_position.shtml) | Runs better than a replacement-level player, using Baseball Reference WAR components. | `signed1` | `baseball_reference_war.war_batting.runs_above_rep` |
+| `bwar_waa_win_pct` | waaWL% | [WAA win percentage](https://www.baseball-reference.com/about/war_explained_position.shtml) | Expected winning percentage of an average team with this player added. Total rows are averaged by games. | `rate3` | `baseball_reference_war.war_batting.waa_win_perc` |
 
 ## Column families not yet defined
 

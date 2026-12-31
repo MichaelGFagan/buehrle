@@ -37,6 +37,22 @@
         ['batting_careers', "fangraphs_id = '10155'", 'spd', none],
 ]) %}
 
+{#- Baseball Reference value #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bwar_off', 11.74],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bwar_raa', 86.4],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bwar_runs_bat', 95.91],
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'bwar_waa_win_pct', 0.5549],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'bwar_off', 5.65],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'bwar_raa', 31.9],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'bwar_runs_bat', 38.7],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'bwar_waa_win_pct', 0.521612418],
+        ['batting_careers', "fangraphs_id = '10155'", 'bwar_off', 93.21],
+        ['batting_careers', "fangraphs_id = '10155'", 'bwar_raa', 641.4],
+        ['batting_careers', "fangraphs_id = '10155'", 'bwar_runs_bat', 600.2],
+        ['batting_careers', "fangraphs_id = '10155'", 'bwar_waa_win_pct', 0.536101453],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check
