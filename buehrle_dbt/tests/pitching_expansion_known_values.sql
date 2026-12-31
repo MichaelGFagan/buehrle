@@ -144,6 +144,22 @@
         ['pitching_careers', "fangraphs_id = '3137'", 'ev90', none],
 ]) %}
 
+{#- League adjusted rates #}
+{% do checks.extend([
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'k_9_plus', 123.802327339],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'whip_plus', 73.642637729],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'k_pct_plus', 133.18752064],
+        ['pitching_seasons', "fangraphs_id = '22267' and season = 2024", 'gb_pct_plus', 110.176266583],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'k_9_plus', 125.153489383],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'whip_plus', 84.327531495],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'k_pct_plus', 132.052050805],
+        ['pitching_seasons', "fangraphs_id = '17479' and season = 2024", 'gb_pct_plus', 94.197766242],
+        ['pitching_careers', "fangraphs_id = '3137'", 'k_9_plus', 131.044978172],
+        ['pitching_careers', "fangraphs_id = '3137'", 'whip_plus', 82.8192497],
+        ['pitching_careers', "fangraphs_id = '3137'", 'k_pct_plus', 137.852718421],
+        ['pitching_careers', "fangraphs_id = '3137'", 'gb_pct_plus', 82.082246179],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

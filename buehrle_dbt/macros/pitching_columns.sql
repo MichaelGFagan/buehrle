@@ -143,6 +143,31 @@
         ["pitchingbot_xrv100", "wavg", "pitches"],
     ]) %}
 
+    {#- League adjusted rates #}
+    {% do columns.extend([
+        ["k_9_plus", "wavg", "outs"],
+        ["bb_9_plus", "wavg", "outs"],
+        ["k_bb_plus", "wavg", "outs"],
+        ["h_9_plus", "wavg", "outs"],
+        ["hr_9_plus", "wavg", "outs"],
+        ["avg_plus", "wavg", "tbf - bb - coalesce(hbp, 0)"],
+        ["whip_plus", "wavg", "outs"],
+        ["babip_plus", "wavg", "tbf - bb - coalesce(hbp, 0) - so - hr"],
+        ["lob_pct_plus", "wavg", "outs"],
+        ["k_pct_plus", "wavg", "tbf"],
+        ["bb_pct_plus", "wavg", "tbf"],
+        ["ld_pct_plus", "wavg", "gb + fb + ld"],
+        ["gb_pct_plus", "wavg", "gb + fb + ld"],
+        ["fb_pct_plus", "wavg", "gb + fb + ld"],
+        ["hrfb_pct_plus", "wavg", "fb"],
+        ["pull_pct_plus", "wavg", "pull + cent + oppo"],
+        ["cent_pct_plus", "wavg", "pull + cent + oppo"],
+        ["oppo_pct_plus", "wavg", "pull + cent + oppo"],
+        ["soft_pct_plus", "wavg", "soft + med + hard"],
+        ["med_pct_plus", "wavg", "soft + med + hard"],
+        ["hard_pct_plus", "wavg", "soft + med + hard"],
+    ]) %}
+
     {{ return(columns) }}
 {% endmacro %}
 
@@ -179,6 +204,15 @@
         "pitchingbot_command": "pitching.pb_command",
         "pitchingbot_era": "pitching.pb_era",
         "pitchingbot_xrv100": "pitching.pb_x_rv100",
+    }) %}
+
+    {#- League adjusted rates #}
+    {% do sources.update({
+        "k_9_plus": "pitching.k_per_9_plus",
+        "bb_9_plus": "pitching.bb_per_9_plus",
+        "k_bb_plus": "pitching.k_per_bb_plus",
+        "h_9_plus": "pitching.h_per_9_plus",
+        "hr_9_plus": "pitching.hr_per_9_plus",
     }) %}
 
     {{ return(sources) }}

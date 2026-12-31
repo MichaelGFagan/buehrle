@@ -356,3 +356,45 @@ models:
     description: PitchingBot expected ERA (botERA). ERA expected from PitchingBot pitch grades. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
   - name: pitchingbot_xrv100
     description: PitchingBot expected run value per 100 (botxRV100). Expected run value per 100 pitches from PitchingBot. Negative is better for the pitcher. https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+  - name: k_9_plus
+    description: League-adjusted strikeouts per nine innings (K/9+). The strikeouts per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: bb_9_plus
+    description: League-adjusted walks per nine innings (BB/9+). The walks per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: k_bb_plus
+    description: League-adjusted strikeout-to-walk ratio (K/BB+). The strikeout-to-walk ratio compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: h_9_plus
+    description: League-adjusted hits per nine innings (H/9+). The hits per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: hr_9_plus
+    description: League-adjusted home runs per nine innings (HR/9+). The home runs per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: avg_plus
+    description: Batting average plus (AVG+). Batting average relative to the league, scaled so 100 is average. All FanGraphs "plus" rates (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+) follow the same idea. https://library.fangraphs.com/offense/rate-stats/
+  - name: whip_plus
+    description: League-adjusted WHIP (WHIP+). The WHIP compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: babip_plus
+    description: League-adjusted batting average on balls in play (BABIP+). The batting average on balls in play compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: lob_pct_plus
+    description: League-adjusted left on base rate (LOB%+). The left on base rate compared with the league average, scaled so 100 is average. A higher number means a higher value than average. https://library.fangraphs.com/pitching/rate-stats/
+  - name: k_pct_plus
+    description: League-adjusted strikeout rate (K%+). The strikeout rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_pct_plus
+    description: League-adjusted walk rate (BB%+). The walk rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: ld_pct_plus
+    description: League-adjusted line drive rate (LD%+). The line drive rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: gb_pct_plus
+    description: League-adjusted ground ball rate (GB%+). The ground ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: fb_pct_plus
+    description: League-adjusted fly ball rate (FB%+). The fly ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: hrfb_pct_plus
+    description: League-adjusted home runs per fly ball (HR/FB%+). The home runs per fly ball compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: pull_pct_plus
+    description: League-adjusted pull rate (Pull%+). The pull rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: cent_pct_plus
+    description: League-adjusted center rate (Cent%+). The center rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: oppo_pct_plus
+    description: League-adjusted opposite field rate (Oppo%+). The opposite field rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: soft_pct_plus
+    description: League-adjusted soft contact rate (Soft%+). The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: med_pct_plus
+    description: League-adjusted medium contact rate (Med%+). The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: hard_pct_plus
+    description: League-adjusted hard contact rate (Hard%+). The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/

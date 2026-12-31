@@ -2229,7 +2229,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.bb_pct_plus]
+    sources: [fangraphs.batting.bb_pct_plus, fangraphs.pitching.bb_pct_plus]
   k_pct_plus:
     abbr: "K%+"
     name: "League-adjusted strikeout rate"
@@ -2237,7 +2237,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.k_pct_plus]
+    sources: [fangraphs.batting.k_pct_plus, fangraphs.pitching.k_pct_plus]
   obp_plus:
     abbr: "OBP+"
     name: "League-adjusted on-base percentage"
@@ -2269,7 +2269,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.babip_plus]
+    sources: [fangraphs.batting.babip_plus, fangraphs.pitching.babip_plus]
   ld_pct_plus:
     abbr: "LD%+"
     name: "League-adjusted line drive rate"
@@ -2277,7 +2277,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.ld_pct_plus]
+    sources: [fangraphs.batting.ld_pct_plus, fangraphs.pitching.ld_pct_plus]
   gb_pct_plus:
     abbr: "GB%+"
     name: "League-adjusted ground ball rate"
@@ -2285,7 +2285,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.gb_pct_plus]
+    sources: [fangraphs.batting.gb_pct_plus, fangraphs.pitching.gb_pct_plus]
   fb_pct_plus:
     abbr: "FB%+"
     name: "League-adjusted fly ball rate"
@@ -2293,7 +2293,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.fb_pct_plus]
+    sources: [fangraphs.batting.fb_pct_plus, fangraphs.pitching.fb_pct_plus]
   hrfb_pct_plus:
     abbr: "HR/FB%+"
     name: "League-adjusted home runs per fly ball"
@@ -2301,7 +2301,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.hrfb_pct_plus]
+    sources: [fangraphs.batting.hrfb_pct_plus, fangraphs.pitching.hrfb_pct_plus]
   pull_pct_plus:
     abbr: "Pull%+"
     name: "League-adjusted pull rate"
@@ -2309,7 +2309,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.pull_pct_plus]
+    sources: [fangraphs.batting.pull_pct_plus, fangraphs.pitching.pull_pct_plus]
   cent_pct_plus:
     abbr: "Cent%+"
     name: "League-adjusted center rate"
@@ -2317,7 +2317,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.cent_pct_plus]
+    sources: [fangraphs.batting.cent_pct_plus, fangraphs.pitching.cent_pct_plus]
   oppo_pct_plus:
     abbr: "Oppo%+"
     name: "League-adjusted opposite field rate"
@@ -2325,7 +2325,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.oppo_pct_plus]
+    sources: [fangraphs.batting.oppo_pct_plus, fangraphs.pitching.oppo_pct_plus]
   soft_pct_plus:
     abbr: "Soft%+"
     name: "League-adjusted soft contact rate"
@@ -2333,7 +2333,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.soft_pct_plus]
+    sources: [fangraphs.batting.soft_pct_plus, fangraphs.pitching.soft_pct_plus]
   med_pct_plus:
     abbr: "Med%+"
     name: "League-adjusted medium contact rate"
@@ -2341,7 +2341,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.med_pct_plus]
+    sources: [fangraphs.batting.med_pct_plus, fangraphs.pitching.med_pct_plus]
   hard_pct_plus:
     abbr: "Hard%+"
     name: "League-adjusted hard contact rate"
@@ -2349,7 +2349,7 @@ stats:
     url: https://library.fangraphs.com/offense/rate-stats/
     format: index
     category: league_adjusted
-    sources: [fangraphs.batting.hard_pct_plus]
+    sources: [fangraphs.batting.hard_pct_plus, fangraphs.pitching.hard_pct_plus]
   k_bb_pct:
     abbr: "K-BB%"
     name: "Strikeout minus walk rate"
@@ -2574,6 +2574,62 @@ stats:
     format: decimal2
     category: pitch_model
     sources: [fangraphs.pitching.pb_x_rv100]
+  k_9_plus:
+    abbr: "K/9+"
+    name: "League-adjusted strikeouts per nine innings"
+    definition: "The strikeouts per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.k_per_9_plus]
+  bb_9_plus:
+    abbr: "BB/9+"
+    name: "League-adjusted walks per nine innings"
+    definition: "The walks per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.bb_per_9_plus]
+  k_bb_plus:
+    abbr: "K/BB+"
+    name: "League-adjusted strikeout-to-walk ratio"
+    definition: "The strikeout-to-walk ratio compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.k_per_bb_plus]
+  h_9_plus:
+    abbr: "H/9+"
+    name: "League-adjusted hits per nine innings"
+    definition: "The hits per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.h_per_9_plus]
+  hr_9_plus:
+    abbr: "HR/9+"
+    name: "League-adjusted home runs per nine innings"
+    definition: "The home runs per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.hr_per_9_plus]
+  whip_plus:
+    abbr: "WHIP+"
+    name: "League-adjusted WHIP"
+    definition: "The WHIP compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.whip_plus]
+  lob_pct_plus:
+    abbr: "LOB%+"
+    name: "League-adjusted left on base rate"
+    definition: "The left on base rate compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.lob_pct_plus]
 
 families:
   fangraphs_pitch_type_pfx:
