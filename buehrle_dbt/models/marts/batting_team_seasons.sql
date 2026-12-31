@@ -1,6 +1,9 @@
 -- Baseball Reference "Standard Batting" rows, one per player, season, and team.
 -- FanGraphs is the base for counting stats. B-R adds bWAR, OPS+, and league.
 -- tob_lg and tb_lg are kept so the season and career marts can recompute OPS+.
+{% set fg_columns = batting_fangraphs_columns() %}
+{% set bref_columns = batting_bref_columns() %}
+
 select
     fg.fangraphs_id,
     fg.chadwick_person_key,
@@ -42,6 +45,8 @@ select
     fg.fwar,
     bref.tob_lg,
     bref.tb_lg
+    {{- column_names(fg_columns, 'fg.') }}
+    {{- column_names(bref_columns, 'bref.') }}
 from {{ ref('int_batting__fangraphs_team_seasons') }} as fg
 left join {{ ref('int_batting__bref_team_seasons') }} as bref
     on fg.bbref_id = bref.bbref_id

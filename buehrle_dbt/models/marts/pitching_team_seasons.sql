@@ -2,6 +2,9 @@
 -- FanGraphs is the base for counting stats. B-R adds bWAR, ERA+, and league.
 -- er_lg and outs are kept so the season and career marts can recompute ERA+ and
 -- add innings exactly.
+{% set fg_columns = pitching_fangraphs_columns() %}
+{% set bref_columns = pitching_bref_columns() %}
+
 select
     fg.fangraphs_id,
     fg.chadwick_person_key,
@@ -46,6 +49,8 @@ select
     fg.fwar,
     bref.er_lg,
     fg.outs
+    {{- column_names(fg_columns, 'fg.') }}
+    {{- column_names(bref_columns, 'bref.') }}
 from {{ ref('int_pitching__fangraphs_team_seasons') }} as fg
 left join {{ ref('int_pitching__bref_team_seasons') }} as bref
     on fg.bbref_id = bref.bbref_id

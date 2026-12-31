@@ -3,6 +3,8 @@
 -- FanGraphs teams can share one B-R code in a season. Those rows are added
 -- together and the rates recomputed. outs is ip converted to outs, so marts can
 -- add innings exactly.
+{% set fg_columns = pitching_fangraphs_columns() %}
+
 with
 
 pitching as (
@@ -66,6 +68,7 @@ mapped as (
         pitching.k_bb,
         pitching.fip,
         pitching.fwar
+        {{- source_columns(fg_columns, pitching_fangraphs_sources(), 'pitching') }}
     from pitching
     left join teams
         on pitching.season = teams.season
@@ -113,6 +116,7 @@ grouped as (
         cast(sum(tbf) as bigint) as tbf,
         sum(fip * outs / 3.0) / nullif(sum(case when fip is not null then outs / 3.0 end), 0) as fip_combined,
         sum(fwar) as fwar
+        {{- total_columns(fg_columns, keep_single=true) }}
     from mapped
     group by fangraphs_id, season, team
 
@@ -158,4 +162,5 @@ select
     9 * so / nullif(outs / 3.0, 0) as k_9,
     case when row_count = 1 then k_bb_single else so / nullif(bb, 0) end as k_bb,
     fwar
+    {{- column_names(fg_columns) }}
 from grouped

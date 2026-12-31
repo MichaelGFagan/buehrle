@@ -1,4 +1,7 @@
 -- Baseball Reference "Standard Pitching" career totals, one row per player.
+{% set fg_columns = pitching_fangraphs_columns() %}
+{% set bref_columns = pitching_bref_columns() %}
+
 with
 
 grouped as (
@@ -14,6 +17,8 @@ grouped as (
         max(season) as last_season,
         count(distinct season) as season_count,
         {{ pitching_sums() }}
+        {{- total_columns(fg_columns) }}
+        {{- total_columns(bref_columns) }}
     from {{ ref('pitching_team_seasons') }}
     group by fangraphs_id
 
@@ -35,4 +40,6 @@ select
     bwar,
     fwar,
     outs
+    {{- column_names(fg_columns) }}
+    {{- column_names(bref_columns) }}
 from grouped

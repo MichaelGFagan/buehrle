@@ -1,5 +1,8 @@
 -- Baseball Reference "Standard Pitching" rows, one per player and season. A player
 -- with more than one team gets a total row: team is 2TM, 3TM, and so on.
+{% set fg_columns = pitching_fangraphs_columns() %}
+{% set bref_columns = pitching_bref_columns() %}
+
 with
 
 grouped as (
@@ -17,6 +20,8 @@ grouped as (
         min(team) as team_single,
         case when count(distinct league) = 1 then min(league) else 'MLB' end as league,
         {{ pitching_sums() }}
+        {{- total_columns(fg_columns, keep_single=true) }}
+        {{- total_columns(bref_columns, keep_single=true) }}
     from {{ ref('pitching_team_seasons') }}
     group by fangraphs_id, season
 
@@ -43,6 +48,8 @@ select
     -- Totals that the leaderboard metrics add up.
     er_lg, fip_weighted, fip_weight,
     outs_minimum, outs_minimum_over_mlb, negro_league_outs
+    {{- column_names(fg_columns) }}
+    {{- column_names(bref_columns) }}
 from grouped
 left join {{ ref('pitching_season_minimums') }} as minimums
     using (fangraphs_id, season)

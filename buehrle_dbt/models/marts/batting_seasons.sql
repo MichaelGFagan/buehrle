@@ -1,5 +1,8 @@
 -- Baseball Reference "Standard Batting" rows, one per player and season. A player
 -- with more than one team gets a total row: team is 2TM, 3TM, and so on.
+{% set fg_columns = batting_fangraphs_columns() %}
+{% set bref_columns = batting_bref_columns() %}
+
 with
 
 grouped as (
@@ -17,6 +20,8 @@ grouped as (
         min(team) as team_single,
         case when count(distinct league) = 1 then min(league) else 'MLB' end as league,
         {{ batting_sums() }}
+        {{- total_columns(fg_columns, keep_single=true) }}
+        {{- total_columns(bref_columns, keep_single=true) }}
     from {{ ref('batting_team_seasons') }}
     group by fangraphs_id, season
 
@@ -41,6 +46,8 @@ select
     -- Totals that the leaderboard metrics add up.
     tob_lg, tb_lg, woba_weighted, woba_weight, wrc_plus_weighted, wrc_plus_weight,
     pa_minimum, pa_minimum_over_mlb, negro_league_ab
+    {{- column_names(fg_columns) }}
+    {{- column_names(bref_columns) }}
 from grouped
 left join {{ ref('batting_season_minimums') }} as minimums
     using (fangraphs_id, season)
