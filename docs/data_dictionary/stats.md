@@ -93,6 +93,8 @@ Sources: `chadwick_register.people.key_person`
 | `is_postseason` | Post | Postseason flag | True when the stat line is from the postseason, false for the regular season. | `text` | `fangraphs.batting.is_postseason`, `fangraphs.pitching.is_postseason`, `fangraphs.fielding.is_postseason` |
 | `er_lg` | ER(lg) | League earned runs | Earned runs the average league pitcher would allow over the same innings, with a park adjustment. 100 * er_lg / er gives ERA+. | `decimal1` | `baseball_reference_war.war_pitching.er_lg` |
 | `outs` | Outs | Outs recorded | Innings pitched converted to outs (221.1 IP is 664 outs). | `int` | none |
+| `pos` | Pos | [Positions](https://www.baseball-reference.com/about/bat_glossary.shtml) | Positions played, most games first, in the Baseball Reference style: 1-9 fielding positions, D designated hitter, H pinch hitter, R pinch runner. * means at least two thirds of team games, and positions after / have fewer than 10 games. Built from Lahman, so it is blank after 2025. | `text` | `lahman.appearances.g_all` |
+| `awards` | Awards | [Awards](https://www.baseball-reference.com/about/bat_glossary.shtml) | All-Star selection, MVP, Cy Young and Rookie of the Year vote finish, Gold Glove, and Silver Slugger. Built from Lahman, so it is blank after 2025. | `text` | `lahman.awards_players.awardid`, `lahman.award_shares_players.awardid`, `lahman.all_star_full.playerid` |
 
 Notes:
 
@@ -479,6 +481,7 @@ Notes:
 | `relief_ip` | Relief-IP | [Innings as a reliever](https://library.fangraphs.com/misc/war/) | Innings pitched in relief. | `ip` | `fangraphs.pitching.relief_ip` |
 | `rs` | RS | [Run support](https://library.fangraphs.com/) | Runs the pitcher's team scored while he was in the game. | `int` | `fangraphs.pitching.rs` |
 | `rs_per_9` | RS/9 | [Run support per nine innings](https://library.fangraphs.com/) | Run support per nine innings pitched. | `decimal2` | `fangraphs.pitching.rs_per_9` |
+| `gf` | GF | [Games finished](https://www.baseball-reference.com/about/bat_glossary.shtml) | Games in which the pitcher was the last one in for his team without starting. From Lahman, so it is blank after 2025. | `int` | `lahman.pitching.gf` |
 
 ### Pitch model
 

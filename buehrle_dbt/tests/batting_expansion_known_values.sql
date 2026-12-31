@@ -148,6 +148,19 @@
         ['batting_careers', "fangraphs_id = '10155'", 'hard_pct_plus', 124.411657722],
 ]) %}
 
+{#- Positions, awards, and games finished #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'pos', '8D/97'],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'pos', '*9/DH'],
+        ['batting_careers', "fangraphs_id = '10155'", 'pos', '8D79H/R'],
+]) %}
+
+{#- Season awards #}
+{% do checks.extend([
+        ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'awards', 'AS,MVP-1,SS'],
+        ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'awards', 'AS,SS'],
+]) %}
+
 {% for model, filter, column, expected in checks %}
 {% if not loop.first %}union all{% endif %}
 select '{{ model }} {{ column }} {{ loop.index }}' as failed_check

@@ -47,8 +47,18 @@ select
     bref.tb_lg
     {{- column_names(fg_columns, 'fg.') }}
     {{- column_names(bref_columns, 'bref.') }}
+    , positions.pos
+    , awards.awards
 from {{ ref('int_batting__fangraphs_team_seasons') }} as fg
 left join {{ ref('int_batting__bref_team_seasons') }} as bref
     on fg.bbref_id = bref.bbref_id
     and fg.season = bref.season
     and fg.team = bref.team
+left join {{ ref('int_player_positions') }} as positions
+    on positions.grain = 'team_season'
+    and fg.bbref_id = positions.bbref_id
+    and fg.season = positions.season
+    and fg.team = positions.team
+left join {{ ref('int_player_awards') }} as awards
+    on fg.bbref_id = awards.bbref_id
+    and fg.season = awards.season

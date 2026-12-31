@@ -1,0 +1,17 @@
+version: 2
+models:
+- name: int_player_awards
+  description: Season awards from Lahman. One row per player and season.
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - bbref_id
+        - season
+  columns:
+  - name: bbref_id
+    description: Baseball Reference player ID.
+  - name: season
+    description: Season.
+  - name: awards
+    description: Comma-separated awards.

@@ -30,7 +30,7 @@ grouped as (
 select
     grouped.fangraphs_id,
     chadwick_person_key,
-    bbref_id,
+    grouped.bbref_id,
     mlbam_id,
     retro_id,
     player_name,
@@ -48,6 +48,15 @@ select
     pa_minimum, pa_minimum_over_mlb, negro_league_ab
     {{- column_names(fg_columns) }}
     {{- column_names(bref_columns) }}
+    , positions.pos
+    , awards.awards
 from grouped
 left join {{ ref('batting_season_minimums') }} as minimums
     using (fangraphs_id, season)
+left join {{ ref('int_player_positions') }} as positions
+    on positions.grain = 'season'
+    and grouped.bbref_id = positions.bbref_id
+    and grouped.season = positions.season
+left join {{ ref('int_player_awards') }} as awards
+    on grouped.bbref_id = awards.bbref_id
+    and grouped.season = awards.season

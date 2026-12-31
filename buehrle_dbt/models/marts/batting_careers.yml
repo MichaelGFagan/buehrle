@@ -343,3 +343,5 @@ models:
     description: League-adjusted medium contact rate (Med%+). The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
   - name: hard_pct_plus
     description: League-adjusted hard contact rate (Hard%+). The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: pos
+    description: 'Positions (Pos). Positions played, most games first, in the Baseball Reference style: 1-9 fielding positions, D designated hitter, H pinch hitter, R pinch runner. * means at least two thirds of team games, and positions after / have fewer than 10 games. Built from Lahman, so it is blank after 2025. https://www.baseball-reference.com/about/bat_glossary.shtml'

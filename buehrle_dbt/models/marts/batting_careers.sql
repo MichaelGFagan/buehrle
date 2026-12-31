@@ -27,7 +27,7 @@ grouped as (
 select
     fangraphs_id,
     chadwick_person_key,
-    bbref_id,
+    grouped.bbref_id,
     mlbam_id,
     retro_id,
     player_name,
@@ -40,4 +40,8 @@ select
     fwar
     {{- column_names(fg_columns) }}
     {{- column_names(bref_columns) }}
+    , positions.pos
 from grouped
+left join {{ ref('int_player_positions') }} as positions
+    on positions.grain = 'career'
+    and grouped.bbref_id = positions.bbref_id
