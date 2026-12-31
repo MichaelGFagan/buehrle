@@ -1,7 +1,7 @@
 -- Position strings in the style of the Baseball Reference "Pos" column, from
 -- Lahman appearances. Positions are listed by games played: 1 to 9 are the
 -- fielding positions, O is outfield of unknown spot, D is designated hitter, H
--- is pinch hitter, and R is pinch runner. * marks a position played in at least
+-- is pinch hitter or runner. * marks a position played in at least
 -- two thirds of team games. Positions with fewer than 10 games follow a /.
 -- One row per player and grain: team_season, season, or career. This follows
 -- the Baseball Reference format but is not guaranteed to match its strings.
@@ -28,8 +28,9 @@ appearances as (
                 then appearances.g_of
         end as g_unknown_outfield,
         appearances.g_dh,
-        appearances.g_ph,
-        appearances.g_pr
+        -- Pinch hitting and pinch running share one code. The two counts
+        -- can overlap, so take the larger.
+        greatest(appearances.g_ph, appearances.g_pr) as g_pinch
     from {{ ref('stg_lahman__appearances') }} as appearances
     inner join {{ ref('stg_lahman__people') }} as people
         on appearances.lahman_id = people.lahman_id
@@ -45,7 +46,7 @@ positions as (
     {% set positions = [
         ('1', 'g_p'), ('2', 'g_c'), ('3', 'g_1b'), ('4', 'g_2b'), ('5', 'g_3b'), ('6', 'g_ss'),
         ('7', 'g_lf'), ('8', 'g_cf'), ('9', 'g_rf'), ('O', 'g_unknown_outfield'),
-        ('D', 'g_dh'), ('H', 'g_ph'), ('R', 'g_pr')
+        ('D', 'g_dh'), ('H', 'g_pinch')
     ] %}
     {%- for code, column in positions %}
     select bbref_id, season, team, '{{ code }}' as position, {{ column }} as games

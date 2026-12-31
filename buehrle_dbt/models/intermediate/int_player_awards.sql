@@ -1,10 +1,10 @@
 -- Season awards in the style of the Baseball Reference "Awards" column, from
--- Lahman: All-Star (AS), MVP, Cy Young (CYA), and Rookie of the Year (ROY) with
+-- Lahman: All-Star (AS), Cy Young (CYA), MVP, and Rookie of the Year (ROY) with
 -- the finishing place in the vote, Gold Glove (GG), and Silver Slugger (SS).
 -- One row per player and season.
 with
 
-{% set voted = {'Most Valuable Player': 'MVP', 'Cy Young Award': 'CYA', 'Rookie of the Year': 'ROY'} %}
+{% set voted = {'Cy Young Award': 'CYA', 'Most Valuable Player': 'MVP', 'Rookie of the Year': 'ROY'} %}
 
 vote_places as (
 

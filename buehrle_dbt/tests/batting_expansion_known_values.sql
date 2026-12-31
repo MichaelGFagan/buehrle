@@ -152,7 +152,7 @@
 {% do checks.extend([
         ['batting_seasons', "fangraphs_id = '15640' and season = 2024", 'pos', '8D/97'],
         ['batting_seasons', "fangraphs_id = '20123' and season = 2022", 'pos', '*9/DH'],
-        ['batting_careers', "fangraphs_id = '10155'", 'pos', '8D79H/R'],
+        ['batting_careers', "fangraphs_id = '10155'", 'pos', '8D79H'],
 ]) %}
 
 {#- Season awards #}
