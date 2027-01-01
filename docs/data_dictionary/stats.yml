@@ -1545,7 +1545,7 @@ stats:
     format: int
     category: statcast
     roles: [batting, pitching]
-    sources: [statcast_batting_leaderboards.exit_velo_barrels.attempts, statcast_pitching_leaderboards.exit_velo_barrels.attempts]
+    sources: [statcast_batting_leaderboards.exit_velo_barrels.attempts, statcast_pitching_leaderboards.exit_velo_barrels.attempts, fangraphs.batting.events, fangraphs.pitching.events]
     needs_review: true
   max_distance:
     abbr: Max Dist
@@ -1656,7 +1656,7 @@ stats:
     format: mph1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.avg_bat_speed, fangraphs.batting.avg_bat_speed]
+    sources: [statcast_batting_leaderboards.bat_tracking.avg_bat_speed, fangraphs.batting.avg_bat_speed, fangraphs.pitching.avg_bat_speed]
   swing_length:
     abbr: Swing Length
     name: Average swing length
@@ -1665,7 +1665,7 @@ stats:
     format: decimal1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.swing_length, fangraphs.batting.swing_length]
+    sources: [statcast_batting_leaderboards.bat_tracking.swing_length, fangraphs.batting.swing_length, fangraphs.pitching.swing_length]
   hard_swing_rate:
     abbr: Fast Swing%
     name: Fast swing rate
@@ -1674,7 +1674,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.hard_swing_rate]
+    sources: [statcast_batting_leaderboards.bat_tracking.hard_swing_rate, fangraphs.batting.fast_swing_pct, fangraphs.pitching.fast_swing_pct]
     needs_review: true
   squared_up_per_swing:
     abbr: Squared-Up/Swing
@@ -1684,7 +1684,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_swing]
+    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_swing, fangraphs.batting.squared_up_swing_pct, fangraphs.pitching.squared_up_swing_pct]
   squared_up_per_contact:
     abbr: Squared-Up/Contact
     name: Squared-up rate per bat contact
@@ -1693,7 +1693,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact]
+    sources: [statcast_batting_leaderboards.bat_tracking.squared_up_per_bat_contact, fangraphs.batting.squared_up_contact_pct, fangraphs.pitching.squared_up_contact_pct]
   blast_per_swing:
     abbr: Blast/Swing
     name: Blast rate per swing
@@ -1702,7 +1702,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_swing]
+    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_swing, fangraphs.batting.blast_swing_pct, fangraphs.pitching.blast_swing_pct]
   blast_per_contact:
     abbr: Blast/Contact
     name: Blast rate per bat contact
@@ -1711,7 +1711,7 @@ stats:
     format: pct1
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact]
+    sources: [statcast_batting_leaderboards.bat_tracking.blast_per_bat_contact, fangraphs.batting.blast_contact_pct, fangraphs.pitching.blast_contact_pct]
   swords:
     abbr: Swords
     name: Swords
@@ -1720,7 +1720,7 @@ stats:
     format: int
     category: statcast
     roles: [batting]
-    sources: [statcast_batting_leaderboards.bat_tracking.swords, fangraphs.batting.swords]
+    sources: [statcast_batting_leaderboards.bat_tracking.swords, fangraphs.batting.swords, fangraphs.pitching.swords]
     needs_review: true
   whiff_pct:
     abbr: Whiff%
@@ -1942,6 +1942,1354 @@ stats:
 
 # Groups of related columns that are too numerous to list one by one. A mart
 # that uses any column from a family needs its own entry in `stats` first.
+  hr_pct:
+    abbr: "HR%"
+    name: "Home run rate"
+    definition: "Home runs divided by plate appearances."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: pct1
+    category: batting
+    sources: []
+  sb_pct:
+    abbr: "SB%"
+    name: "Stolen base percentage"
+    definition: "Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: pct1
+    category: batting
+    sources: []
+  tto_pct:
+    abbr: "TTO%"
+    name: "Three true outcomes rate"
+    definition: "Home runs, walks, and strikeouts divided by plate appearances or batters faced."
+    url: https://library.fangraphs.com/
+    format: pct1
+    category: batting
+    sources: [fangraphs.batting.tto_pct, fangraphs.pitching.tto_pct]
+  xbr:
+    abbr: "XBR"
+    name: "Extra base running runs"
+    definition: "Runs above average from taking extra bases, measured with Statcast tracking. FanGraphs publishes it from 2016."
+    url: https://library.fangraphs.com/offense/baserunning/
+    format: signed1
+    category: baserunning
+    sources: [fangraphs.batting.xbr]
+  dollars:
+    abbr: "Dollars"
+    name: "FanGraphs dollar value"
+    definition: "Estimated free agent market value of the season, in millions of dollars, based on WAR."
+    url: https://library.fangraphs.com/misc/war/converting-runs-to-wins/
+    format: decimal1
+    category: war
+    sources: [fangraphs.batting.dollars, fangraphs.pitching.dollars]
+  bwar_raa:
+    abbr: "RAA"
+    name: "Runs above average (Baseball Reference)"
+    definition: "Runs better than an average player, from batting, baserunning, double plays, fielding, and position."
+    url: https://www.baseball-reference.com/about/war_explained_position.shtml
+    format: signed1
+    category: war
+    sources: [baseball_reference_war.war_batting.runs_above_avg, baseball_reference_war.war_pitching.runs_above_avg]
+  bwar_rar:
+    abbr: "RAR"
+    name: "Runs above replacement (Baseball Reference)"
+    definition: "Runs better than a replacement-level player, using Baseball Reference WAR components."
+    url: https://www.baseball-reference.com/about/war_explained_position.shtml
+    format: signed1
+    category: war
+    sources: [baseball_reference_war.war_batting.runs_above_rep, baseball_reference_war.war_pitching.runs_above_rep]
+  bwar_waa_win_pct:
+    abbr: "waaWL%"
+    name: "WAA win percentage"
+    definition: "Expected winning percentage of an average team with this player added. Total rows are averaged by games."
+    url: https://www.baseball-reference.com/about/war_explained_position.shtml
+    format: rate3
+    category: war
+    sources: [baseball_reference_war.war_batting.waa_win_perc, baseball_reference_war.war_pitching.waa_win_perc]
+  pos_wpa:
+    abbr: "+WPA"
+    name: "Positive win probability added"
+    definition: "Sum of the win probability added by plays that helped the team."
+    url: https://library.fangraphs.com/misc/wpa/
+    format: signed1
+    category: win_probability
+    sources: [fangraphs.batting.pos_wpa, fangraphs.pitching.pos_wpa]
+  neg_wpa:
+    abbr: "-WPA"
+    name: "Negative win probability added"
+    definition: "Sum of the win probability lost on plays that hurt the team."
+    url: https://library.fangraphs.com/misc/wpa/
+    format: signed1
+    category: win_probability
+    sources: [fangraphs.batting.neg_wpa, fangraphs.pitching.neg_wpa]
+  gb:
+    abbr: "GB"
+    name: "Ground balls"
+    definition: "Batted balls hit on the ground."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.gb, fangraphs.pitching.gb]
+  fb:
+    abbr: "FB"
+    name: "Fly balls"
+    definition: "Batted balls hit in the air as fly balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.fb, fangraphs.pitching.fb]
+  ld:
+    abbr: "LD"
+    name: "Line drives"
+    definition: "Batted balls hit on a line."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.ld, fangraphs.pitching.ld]
+  iffb:
+    abbr: "IFFB"
+    name: "Infield fly balls"
+    definition: "Fly balls that stay in the infield."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.iffb, fangraphs.pitching.iffb]
+  ifh:
+    abbr: "IFH"
+    name: "Infield hits"
+    definition: "Hits that stay in the infield."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.ifh, fangraphs.pitching.ifh]
+  bu:
+    abbr: "BU"
+    name: "Bunts"
+    definition: "Bunted balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.bu, fangraphs.pitching.bu]
+  buh:
+    abbr: "BUH"
+    name: "Bunt hits"
+    definition: "Hits on bunts."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.buh, fangraphs.pitching.buh]
+  pull:
+    abbr: "Pull"
+    name: "Pulled balls"
+    definition: "Balls in play hit to the batter's pull side."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.pull, fangraphs.pitching.pull]
+  cent:
+    abbr: "Cent"
+    name: "Balls to center"
+    definition: "Balls in play hit to the middle of the field."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.cent, fangraphs.pitching.cent]
+  oppo:
+    abbr: "Oppo"
+    name: "Opposite field balls"
+    definition: "Balls in play hit to the opposite field."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.oppo, fangraphs.pitching.oppo]
+  soft:
+    abbr: "Soft"
+    name: "Soft-hit balls"
+    definition: "Balls in play classed as soft contact."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.soft, fangraphs.pitching.soft]
+  med:
+    abbr: "Med"
+    name: "Medium-hit balls"
+    definition: "Balls in play classed as medium contact."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.med, fangraphs.pitching.med]
+  hard:
+    abbr: "Hard"
+    name: "Hard-hit balls (batted ball data)"
+    definition: "Balls in play classed as hard contact by the batted ball data provider. Not the same as Statcast hard-hit balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: int
+    category: batted_ball
+    sources: [fangraphs.batting.hard, fangraphs.pitching.hard]
+  ifh_pct:
+    abbr: "IFH%"
+    name: "Infield hit rate"
+    definition: "Infield hits divided by ground balls."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: pct1
+    category: batted_ball
+    sources: [fangraphs.batting.ifh_pct, fangraphs.pitching.ifh_pct]
+  buh_pct:
+    abbr: "BUH%"
+    name: "Bunt hit rate"
+    definition: "Bunt hits divided by bunts."
+    url: https://library.fangraphs.com/offense/batted-ball/
+    format: pct1
+    category: batted_ball
+    sources: [fangraphs.batting.buh_pct, fangraphs.pitching.buh_pct]
+  balls:
+    abbr: "Balls"
+    name: "Balls"
+    definition: "Pitches called balls, including walks and hit batters as the data provider counts them."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: int
+    category: plate_discipline
+    sources: [fangraphs.batting.balls, fangraphs.pitching.balls]
+  strikes:
+    abbr: "Strikes"
+    name: "Strikes"
+    definition: "Pitches that counted as strikes, including balls put in play."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: int
+    category: plate_discipline
+    sources: [fangraphs.batting.strikes, fangraphs.pitching.strikes]
+  ev90:
+    abbr: "EV90"
+    name: "90th percentile exit velocity"
+    definition: "Exit velocity that only the hardest 10 percent of batted balls exceed. Blank on total rows."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: mph1
+    category: statcast
+    sources: [fangraphs.batting.ev90, fangraphs.pitching.ev90]
+  competitive_swings:
+    abbr: "Comp Swings"
+    name: "Competitive swings"
+    definition: "Swings tracked for bat tracking, leaving out check swings and other non-competitive swings."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: int
+    category: statcast
+    sources: [fangraphs.batting.competitive_swings, fangraphs.pitching.competitive_swings]
+  tilt:
+    abbr: "Tilt"
+    name: "Swing path tilt"
+    definition: "Angle of the swing path relative to the ground, in degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: degrees1
+    category: statcast
+    sources: [fangraphs.batting.tilt, fangraphs.pitching.tilt]
+  attack_angle:
+    abbr: "Attack Angle"
+    name: "Attack angle"
+    definition: "Vertical angle the bat is moving at contact, in degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: degrees1
+    category: statcast
+    sources: [fangraphs.batting.attack_angle, fangraphs.pitching.attack_angle]
+  attack_direction:
+    abbr: "Attack Dir"
+    name: "Attack direction"
+    definition: "Horizontal angle the bat is moving at contact, in degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: degrees1
+    category: statcast
+    sources: [fangraphs.batting.attack_direction, fangraphs.pitching.attack_direction]
+  ideal_attack_angle_pct:
+    abbr: "Ideal AA%"
+    name: "Ideal attack angle rate"
+    definition: "Share of competitive swings with an attack angle between 5 and 20 degrees."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: pct1
+    category: statcast
+    sources: [fangraphs.batting.ideal_attack_angle_pct, fangraphs.pitching.ideal_attack_angle_pct]
+  depth_in_box:
+    abbr: "Depth"
+    name: "Depth in the box"
+    definition: "How deep in the batter's box the batter stands, in inches."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: inches1
+    category: statcast
+    sources: [fangraphs.batting.depth_in_box, fangraphs.pitching.depth_in_box]
+  distance_off_plate:
+    abbr: "Off Plate"
+    name: "Distance off the plate"
+    definition: "How far from home plate the batter stands, in inches."
+    url: https://baseballsavant.mlb.com/leaderboard/bat-tracking
+    format: inches1
+    category: statcast
+    sources: [fangraphs.batting.distance_off_plate, fangraphs.pitching.distance_off_plate]
+  bb_pct_plus:
+    abbr: "BB%+"
+    name: "League-adjusted walk rate"
+    definition: "The walk rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.bb_pct_plus, fangraphs.pitching.bb_pct_plus]
+  k_pct_plus:
+    abbr: "K%+"
+    name: "League-adjusted strikeout rate"
+    definition: "The strikeout rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.k_pct_plus, fangraphs.pitching.k_pct_plus]
+  obp_plus:
+    abbr: "OBP+"
+    name: "League-adjusted on-base percentage"
+    definition: "The on-base percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.obp_plus]
+  slg_plus:
+    abbr: "SLG+"
+    name: "League-adjusted slugging percentage"
+    definition: "The slugging percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.slg_plus]
+  iso_plus:
+    abbr: "ISO+"
+    name: "League-adjusted isolated power"
+    definition: "The isolated power compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.iso_plus]
+  babip_plus:
+    abbr: "BABIP+"
+    name: "League-adjusted batting average on balls in play"
+    definition: "The batting average on balls in play compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.babip_plus, fangraphs.pitching.babip_plus]
+  ld_pct_plus:
+    abbr: "LD%+"
+    name: "League-adjusted line drive rate"
+    definition: "The line drive rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.ld_pct_plus, fangraphs.pitching.ld_pct_plus]
+  gb_pct_plus:
+    abbr: "GB%+"
+    name: "League-adjusted ground ball rate"
+    definition: "The ground ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.gb_pct_plus, fangraphs.pitching.gb_pct_plus]
+  fb_pct_plus:
+    abbr: "FB%+"
+    name: "League-adjusted fly ball rate"
+    definition: "The fly ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.fb_pct_plus, fangraphs.pitching.fb_pct_plus]
+  hrfb_pct_plus:
+    abbr: "HR/FB%+"
+    name: "League-adjusted home runs per fly ball"
+    definition: "The home runs per fly ball compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.hrfb_pct_plus, fangraphs.pitching.hrfb_pct_plus]
+  pull_pct_plus:
+    abbr: "Pull%+"
+    name: "League-adjusted pull rate"
+    definition: "The pull rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.pull_pct_plus, fangraphs.pitching.pull_pct_plus]
+  cent_pct_plus:
+    abbr: "Cent%+"
+    name: "League-adjusted center rate"
+    definition: "The center rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.cent_pct_plus, fangraphs.pitching.cent_pct_plus]
+  oppo_pct_plus:
+    abbr: "Oppo%+"
+    name: "League-adjusted opposite field rate"
+    definition: "The opposite field rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.oppo_pct_plus, fangraphs.pitching.oppo_pct_plus]
+  soft_pct_plus:
+    abbr: "Soft%+"
+    name: "League-adjusted soft contact rate"
+    definition: "The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.soft_pct_plus, fangraphs.pitching.soft_pct_plus]
+  med_pct_plus:
+    abbr: "Med%+"
+    name: "League-adjusted medium contact rate"
+    definition: "The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.med_pct_plus, fangraphs.pitching.med_pct_plus]
+  hard_pct_plus:
+    abbr: "Hard%+"
+    name: "League-adjusted hard contact rate"
+    definition: "The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average."
+    url: https://library.fangraphs.com/offense/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.batting.hard_pct_plus, fangraphs.pitching.hard_pct_plus]
+  k_bb_pct:
+    abbr: "K-BB%"
+    name: "Strikeout minus walk rate"
+    definition: "Strikeout rate minus walk rate."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: pct1
+    category: pitching
+    sources: [fangraphs.pitching.k_bb_pct]
+  kw_era:
+    abbr: "kwERA"
+    name: "Strikeout-walk ERA estimator"
+    definition: "ERA estimated from strikeouts, walks, and batters faced only. Total rows are averaged by innings, so they are approximate."
+    url: https://library.fangraphs.com/pitching/
+    format: decimal2
+    category: pitching
+    sources: [fangraphs.pitching.kw_era]
+  xfip_minus:
+    abbr: "xFIP-"
+    name: "xFIP minus"
+    definition: "xFIP compared with the league average, scaled so 100 is average. Lower is better."
+    url: https://library.fangraphs.com/pitching/era-fip-xfip/
+    format: index
+    category: pitching
+    sources: [fangraphs.pitching.x_fip_minus]
+  lob_wins:
+    abbr: "LOB-Wins"
+    name: "Left on base wins"
+    definition: "Wins from stranding more or fewer runners than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.lob_wins]
+  bip_wins:
+    abbr: "BIP-Wins"
+    name: "Balls in play wins"
+    definition: "Wins from allowing fewer or more hits on balls in play than FIP expects. Part of the gap between RA9-WAR and FIP-based WAR."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.bip_wins]
+  starting:
+    abbr: "Starting"
+    name: "Runs as a starter"
+    definition: "FanGraphs pitching runs above replacement earned as a starter."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.starting]
+  relieving:
+    abbr: "Relieving"
+    name: "Runs as a reliever"
+    definition: "FanGraphs pitching runs above replacement earned as a reliever."
+    url: https://library.fangraphs.com/misc/war/
+    format: signed1
+    category: war
+    sources: [fangraphs.pitching.relieving]
+  start_ip:
+    abbr: "Start-IP"
+    name: "Innings as a starter"
+    definition: "Innings pitched in games started."
+    url: https://library.fangraphs.com/misc/war/
+    format: ip
+    category: pitching
+    sources: [fangraphs.pitching.start_ip]
+  relief_ip:
+    abbr: "Relief-IP"
+    name: "Innings as a reliever"
+    definition: "Innings pitched in relief."
+    url: https://library.fangraphs.com/misc/war/
+    format: ip
+    category: pitching
+    sources: [fangraphs.pitching.relief_ip]
+  rs:
+    abbr: "RS"
+    name: "Run support"
+    definition: "Runs the pitcher's team scored while he was in the game."
+    url: https://library.fangraphs.com/
+    format: int
+    category: pitching
+    sources: [fangraphs.pitching.rs]
+  rs_per_9:
+    abbr: "RS/9"
+    name: "Run support per nine innings"
+    definition: "Run support per nine innings pitched."
+    url: https://library.fangraphs.com/
+    format: decimal2
+    category: pitching
+    sources: [fangraphs.pitching.rs_per_9]
+  bwar_waa_adj:
+    abbr: "WAAadj"
+    name: "WAA adjustment"
+    definition: "Adjustment to wins above average for the importance of relief innings."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: signed1
+    category: war
+    sources: [baseball_reference_war.war_pitching.waa_adj]
+  bwar_ra9:
+    abbr: "RA9"
+    name: "Runs allowed per nine innings"
+    definition: "All runs allowed, earned or not, per nine innings."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.ra]
+  bwar_ra9_opp:
+    abbr: "RA9opp"
+    name: "Opponent RA9"
+    definition: "Runs per nine innings an average pitcher would allow against the same opponents."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra]
+  bwar_ra9_def:
+    abbr: "RA9def"
+    name: "Defense RA9 adjustment"
+    definition: "Runs per nine innings of support from the team defense behind the pitcher."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra_def_pitcher]
+  bwar_ra9_role:
+    abbr: "RA9role"
+    name: "Role RA9 adjustment"
+    definition: "Runs per nine innings adjustment for pitching as a starter or reliever."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra_sprp_adj]
+  bwar_ppf:
+    abbr: "PPFp"
+    name: "Pitcher park factor"
+    definition: "Park factor for the parks the pitcher worked in. 100 is neutral and higher favors hitters."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: index
+    category: war
+    sources: [baseball_reference_war.war_pitching.ppf_custom]
+  bwar_ra9_avg:
+    abbr: "RA9avg"
+    name: "Average pitcher RA9"
+    definition: "Runs per nine innings an average pitcher would allow with the same opponents, defense, role, and parks."
+    url: https://www.baseball-reference.com/about/war_explained_pitch.shtml
+    format: decimal2
+    category: war
+    sources: [baseball_reference_war.war_pitching.x_ra_final]
+  in_li:
+    abbr: "inLI"
+    name: "Inning leverage index"
+    definition: "Average leverage index at the start of each inning the pitcher worked."
+    url: https://library.fangraphs.com/misc/li/
+    format: decimal2
+    category: win_probability
+    sources: [fangraphs.pitching.in_li]
+  ex_li:
+    abbr: "exLI"
+    name: "Exit leverage index"
+    definition: "Average leverage index when the pitcher left the game."
+    url: https://library.fangraphs.com/misc/li/
+    format: decimal2
+    category: win_probability
+    sources: [fangraphs.pitching.ex_li]
+  sd:
+    abbr: "SD"
+    name: "Shutdowns"
+    definition: "Relief appearances that add at least 6 percent win probability."
+    url: https://library.fangraphs.com/pitching/shutdowns-meltdowns/
+    format: int
+    category: win_probability
+    sources: [fangraphs.pitching.sd]
+  md:
+    abbr: "MD"
+    name: "Meltdowns"
+    definition: "Relief appearances that lose at least 6 percent win probability."
+    url: https://library.fangraphs.com/pitching/shutdowns-meltdowns/
+    format: int
+    category: win_probability
+    sources: [fangraphs.pitching.md]
+  location_plus:
+    abbr: "Location+"
+    name: "Location+"
+    definition: "Model grade of pitch location, scaled so 100 is average. Blank on total rows."
+    url: https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+    format: index
+    category: pitch_model
+    sources: [fangraphs.pitching.sp_location]
+  pitching_plus:
+    abbr: "Pitching+"
+    name: "Pitching+"
+    definition: "Model grade of pitch quality and location together, scaled so 100 is average. Blank on total rows."
+    url: https://library.fangraphs.com/pitching/stuff-location-and-pitching-primer/
+    format: index
+    category: pitch_model
+    sources: [fangraphs.pitching.sp_pitching]
+  pitchingbot_stuff:
+    abbr: "botStf"
+    name: "PitchingBot stuff grade"
+    definition: "PitchingBot grade of pitch quality on the 20-80 scouting scale."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: int
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_stuff]
+  pitchingbot_command:
+    abbr: "botCmd"
+    name: "PitchingBot command grade"
+    definition: "PitchingBot grade of pitch location on the 20-80 scouting scale."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: int
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_command]
+  pitchingbot_era:
+    abbr: "botERA"
+    name: "PitchingBot expected ERA"
+    definition: "ERA expected from PitchingBot pitch grades."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: decimal2
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_era]
+  pitchingbot_xrv100:
+    abbr: "botxRV100"
+    name: "PitchingBot expected run value per 100"
+    definition: "Expected run value per 100 pitches from PitchingBot. Negative is better for the pitcher."
+    url: https://library.fangraphs.com/pitching/pitchingbot-pitch-modeling-primer/
+    format: decimal2
+    category: pitch_model
+    sources: [fangraphs.pitching.pb_x_rv100]
+  k_9_plus:
+    abbr: "K/9+"
+    name: "League-adjusted strikeouts per nine innings"
+    definition: "The strikeouts per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.k_per_9_plus]
+  bb_9_plus:
+    abbr: "BB/9+"
+    name: "League-adjusted walks per nine innings"
+    definition: "The walks per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.bb_per_9_plus]
+  k_bb_plus:
+    abbr: "K/BB+"
+    name: "League-adjusted strikeout-to-walk ratio"
+    definition: "The strikeout-to-walk ratio compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.k_per_bb_plus]
+  h_9_plus:
+    abbr: "H/9+"
+    name: "League-adjusted hits per nine innings"
+    definition: "The hits per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.h_per_9_plus]
+  hr_9_plus:
+    abbr: "HR/9+"
+    name: "League-adjusted home runs per nine innings"
+    definition: "The home runs per nine innings compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.hr_per_9_plus]
+  whip_plus:
+    abbr: "WHIP+"
+    name: "League-adjusted WHIP"
+    definition: "The WHIP compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.whip_plus]
+  lob_pct_plus:
+    abbr: "LOB%+"
+    name: "League-adjusted left on base rate"
+    definition: "The left on base rate compared with the league average, scaled so 100 is average. A higher number means a higher value than average."
+    url: https://library.fangraphs.com/pitching/rate-stats/
+    format: index
+    category: league_adjusted
+    sources: [fangraphs.pitching.lob_pct_plus]
+  pos:
+    abbr: "Pos"
+    name: "Positions"
+    definition: "Positions played, most games first, in the Baseball Reference style: 1-9 fielding positions, D designated hitter, H pinch hitter or runner. * means at least two thirds of team games, and positions after / have fewer than 10 games. Built from Lahman, so it is blank after 2025."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: text
+    category: context
+    sources: [lahman.appearances.g_all]
+  awards:
+    abbr: "Awards"
+    name: "Awards"
+    definition: "All-Star selection, MVP, Cy Young and Rookie of the Year vote finish, Gold Glove, and Silver Slugger. Built from Lahman, so it is blank after 2025."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: text
+    category: context
+    sources: [lahman.awards_players.awardid, lahman.award_shares_players.awardid, lahman.all_star_full.playerid]
+  gf:
+    abbr: "GF"
+    name: "Games finished"
+    definition: "Games in which the pitcher was the last one in for his team without starting. From Lahman, so it is blank after 2025."
+    url: https://www.baseball-reference.com/about/bat_glossary.shtml
+    format: int
+    category: pitching
+    sources: [lahman.pitching.gf]
+  sc_h_zone_pct:
+    abbr: "SC H Zone%"
+    name: "Statcast heart zone rate"
+    definition: "Share of pitches in the heart region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_h_zone_pct, fangraphs.pitching.sc_h_zone_pct]
+  sc_h_swing_pct:
+    abbr: "SC H Swing%"
+    name: "Statcast heart zone swing rate"
+    definition: "Swings divided by pitches in the heart region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_h_swing_pct, fangraphs.pitching.sc_h_swing_pct]
+  sc_h_contact_pct:
+    abbr: "SC H Contact%"
+    name: "Statcast heart zone contact rate"
+    definition: "Contact divided by swings in the heart region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_h_contact_pct, fangraphs.pitching.sc_h_contact_pct]
+  sc_s_zone_pct:
+    abbr: "SC S Zone%"
+    name: "Statcast shadow zone rate"
+    definition: "Share of pitches in the shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_s_zone_pct, fangraphs.pitching.sc_s_zone_pct]
+  sc_s_swing_pct:
+    abbr: "SC S Swing%"
+    name: "Statcast shadow zone swing rate"
+    definition: "Swings divided by pitches in the shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_s_swing_pct, fangraphs.pitching.sc_s_swing_pct]
+  sc_s_contact_pct:
+    abbr: "SC S Contact%"
+    name: "Statcast shadow zone contact rate"
+    definition: "Contact divided by swings in the shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_s_contact_pct, fangraphs.pitching.sc_s_contact_pct]
+  sc_c_zone_pct:
+    abbr: "SC C Zone%"
+    name: "Statcast chase zone rate"
+    definition: "Share of pitches in the chase region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_c_zone_pct, fangraphs.pitching.sc_c_zone_pct]
+  sc_c_swing_pct:
+    abbr: "SC C Swing%"
+    name: "Statcast chase zone swing rate"
+    definition: "Swings divided by pitches in the chase region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_c_swing_pct, fangraphs.pitching.sc_c_swing_pct]
+  sc_c_contact_pct:
+    abbr: "SC C Contact%"
+    name: "Statcast chase zone contact rate"
+    definition: "Contact divided by swings in the chase region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_c_contact_pct, fangraphs.pitching.sc_c_contact_pct]
+  sc_w_zone_pct:
+    abbr: "SC W Zone%"
+    name: "Statcast waste zone rate"
+    definition: "Share of pitches in the waste region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_w_zone_pct, fangraphs.pitching.sc_w_zone_pct]
+  sc_w_swing_pct:
+    abbr: "SC W Swing%"
+    name: "Statcast waste zone swing rate"
+    definition: "Swings divided by pitches in the waste region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_w_swing_pct, fangraphs.pitching.sc_w_swing_pct]
+  sc_w_contact_pct:
+    abbr: "SC W Contact%"
+    name: "Statcast waste zone contact rate"
+    definition: "Contact divided by swings in the waste region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_w_contact_pct, fangraphs.pitching.sc_w_contact_pct]
+  sc_si_zone_pct:
+    abbr: "SC Si Zone%"
+    name: "Statcast inner shadow zone rate"
+    definition: "Share of pitches in the inner shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_si_zone_pct, fangraphs.pitching.sc_si_zone_pct]
+  sc_si_swing_pct:
+    abbr: "SC Si Swing%"
+    name: "Statcast inner shadow zone swing rate"
+    definition: "Swings divided by pitches in the inner shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_si_swing_pct, fangraphs.pitching.sc_si_swing_pct]
+  sc_si_contact_pct:
+    abbr: "SC Si Contact%"
+    name: "Statcast inner shadow zone contact rate"
+    definition: "Contact divided by swings in the inner shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_si_contact_pct, fangraphs.pitching.sc_si_contact_pct]
+  sc_so_zone_pct:
+    abbr: "SC So Zone%"
+    name: "Statcast outer shadow zone rate"
+    definition: "Share of pitches in the outer shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_so_zone_pct, fangraphs.pitching.sc_so_zone_pct]
+  sc_so_swing_pct:
+    abbr: "SC So Swing%"
+    name: "Statcast outer shadow zone swing rate"
+    definition: "Swings divided by pitches in the outer shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_so_swing_pct, fangraphs.pitching.sc_so_swing_pct]
+  sc_so_contact_pct:
+    abbr: "SC So Contact%"
+    name: "Statcast outer shadow zone contact rate"
+    definition: "Contact divided by swings in the outer shadow region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_so_contact_pct, fangraphs.pitching.sc_so_contact_pct]
+  sc_z_zone_pct:
+    abbr: "SC Z Zone%"
+    name: "Statcast strike zone rate"
+    definition: "Share of pitches in the strike region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_z_zone_pct, fangraphs.pitching.sc_z_zone_pct]
+  sc_z_swing_pct:
+    abbr: "SC Z Swing%"
+    name: "Statcast strike zone swing rate"
+    definition: "Swings divided by pitches in the strike region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_z_swing_pct, fangraphs.pitching.sc_z_swing_pct]
+  sc_z_contact_pct:
+    abbr: "SC Z Contact%"
+    name: "Statcast strike zone contact rate"
+    definition: "Contact divided by swings in the strike region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_z_contact_pct, fangraphs.pitching.sc_z_contact_pct]
+  sc_o_zone_pct:
+    abbr: "SC O Zone%"
+    name: "Statcast outside-the-zone zone rate"
+    definition: "Share of pitches in the outside-the-zone region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_o_zone_pct, fangraphs.pitching.sc_o_zone_pct]
+  sc_o_swing_pct:
+    abbr: "SC O Swing%"
+    name: "Statcast outside-the-zone zone swing rate"
+    definition: "Swings divided by pitches in the outside-the-zone region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_o_swing_pct, fangraphs.pitching.sc_o_swing_pct]
+  sc_o_contact_pct:
+    abbr: "SC O Contact%"
+    name: "Statcast outside-the-zone zone contact rate"
+    definition: "Contact divided by swings in the outside-the-zone region, from Statcast."
+    url: https://baseballsavant.mlb.com/leaderboard/swing-take
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.sc_o_contact_pct, fangraphs.pitching.sc_o_contact_pct]
+  pi_o_swing_pct:
+    abbr: "PI O-Swing%"
+    name: "Pitch Info O-Swing%"
+    definition: "Swings at pitches outside the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_o_swing_pct, fangraphs.pitching.pi_o_swing_pct]
+  pi_z_swing_pct:
+    abbr: "PI Z-Swing%"
+    name: "Pitch Info Z-Swing%"
+    definition: "Swings at pitches in the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_z_swing_pct, fangraphs.pitching.pi_z_swing_pct]
+  pi_swing_pct:
+    abbr: "PI Swing%"
+    name: "Pitch Info Swing%"
+    definition: "Swing rate, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_swing_pct, fangraphs.pitching.pi_swing_pct]
+  pi_o_contact_pct:
+    abbr: "PI O-Contact%"
+    name: "Pitch Info O-Contact%"
+    definition: "Contact on swings outside the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_o_contact_pct, fangraphs.pitching.pi_o_contact_pct]
+  pi_z_contact_pct:
+    abbr: "PI Z-Contact%"
+    name: "Pitch Info Z-Contact%"
+    definition: "Contact on swings in the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_z_contact_pct, fangraphs.pitching.pi_z_contact_pct]
+  pi_contact_pct:
+    abbr: "PI Contact%"
+    name: "Pitch Info Contact%"
+    definition: "Contact rate, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_contact_pct, fangraphs.pitching.pi_contact_pct]
+  pi_zone_pct:
+    abbr: "PI Zone%"
+    name: "Pitch Info Zone%"
+    definition: "Share of pitches in the zone, measured with Pitch Info data."
+    url: https://library.fangraphs.com/offense/plate-discipline/
+    format: pct1
+    category: plate_discipline
+    sources: [fangraphs.batting.pi_zone_pct, fangraphs.pitching.pi_zone_pct]
+  pi_pace:
+    abbr: "PI Pace"
+    name: "Pitch Info pace"
+    definition: "Average seconds between pitches, measured with Pitch Info data."
+    url: https://library.fangraphs.com/
+    format: decimal1
+    category: pace
+    sources: [fangraphs.batting.pi_pace, fangraphs.pitching.pi_pace]
+  pptv:
+    abbr: "PPTV"
+    name: "Pitch timer violations by the pitcher"
+    definition: "Number of pitch timer violations by the pitcher in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.pptv, fangraphs.pitching.pptv]
+    needs_review: true
+  r_pptv:
+    abbr: "rPPTV"
+    name: "Run value of pitch timer violations by the pitcher"
+    definition: "Runs gained or lost from pitch timer violations by the pitcher."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_pptv, fangraphs.pitching.r_pptv]
+    needs_review: true
+  cptv:
+    abbr: "CPTV"
+    name: "Pitch timer violations by the catcher"
+    definition: "Number of pitch timer violations by the catcher in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.cptv, fangraphs.pitching.cptv]
+    needs_review: true
+  r_cptv:
+    abbr: "rCPTV"
+    name: "Run value of pitch timer violations by the catcher"
+    definition: "Runs gained or lost from pitch timer violations by the catcher."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_cptv, fangraphs.pitching.r_cptv]
+    needs_review: true
+  bptv:
+    abbr: "BPTV"
+    name: "Pitch timer violations by the batter"
+    definition: "Number of pitch timer violations by the batter in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.bptv, fangraphs.pitching.bptv]
+    needs_review: true
+  r_bptv:
+    abbr: "rBPTV"
+    name: "Run value of pitch timer violations by the batter"
+    definition: "Runs gained or lost from pitch timer violations by the batter."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_bptv, fangraphs.pitching.r_bptv]
+    needs_review: true
+  dsv:
+    abbr: "DSV"
+    name: "Defensive shift violations"
+    definition: "Number of defensive shift violations in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.dsv, fangraphs.pitching.dsv]
+    needs_review: true
+  r_dsv:
+    abbr: "rDSV"
+    name: "Run value of defensive shift violations"
+    definition: "Runs gained or lost from defensive shift violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_dsv, fangraphs.pitching.r_dsv]
+    needs_review: true
+  dgv:
+    abbr: "DGV"
+    name: "Disengagement violations"
+    definition: "Number of disengagement violations in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.dgv, fangraphs.pitching.dgv]
+    needs_review: true
+  r_dgv:
+    abbr: "rDGV"
+    name: "Run value of disengagement violations"
+    definition: "Runs gained or lost from disengagement violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_dgv, fangraphs.pitching.r_dgv]
+    needs_review: true
+  btv:
+    abbr: "BTV"
+    name: "Batter timeout violations"
+    definition: "Number of batter timeout violations in the player's plate appearances or batters faced."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.btv, fangraphs.pitching.btv]
+    needs_review: true
+  r_btv:
+    abbr: "rBTV"
+    name: "Run value of batter timeout violations"
+    definition: "Runs gained or lost from batter timeout violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_btv, fangraphs.pitching.r_btv]
+    needs_review: true
+  ebv:
+    abbr: "EBV"
+    name: "Automatic balls from violations"
+    definition: "Automatic balls from violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.ebv, fangraphs.pitching.ebv]
+    needs_review: true
+  esv:
+    abbr: "ESV"
+    name: "Automatic strikes from violations"
+    definition: "Automatic strikes from violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: int
+    category: rules
+    sources: [fangraphs.batting.esv, fangraphs.pitching.esv]
+    needs_review: true
+  r_f_team_v:
+    abbr: "rFTeamV"
+    name: "Run value of fielding team violations"
+    definition: "Run value of fielding team violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_f_team_v, fangraphs.pitching.r_f_team_v]
+    needs_review: true
+  r_b_team_v:
+    abbr: "rBTeamV"
+    name: "Run value of batting team violations"
+    definition: "Run value of batting team violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_b_team_v, fangraphs.pitching.r_b_team_v]
+    needs_review: true
+  r_tv:
+    abbr: "rTV"
+    name: "Run value of all timing and positioning violations"
+    definition: "Run value of all timing and positioning violations."
+    url: https://www.mlb.com/glossary/rules/pitch-timer
+    format: signed1
+    category: rules
+    sources: [fangraphs.batting.r_tv, fangraphs.pitching.r_tv]
+    needs_review: true
+  b_review:
+    abbr: "B Challenges"
+    name: "Ball-strike challenges by the player as batter"
+    definition: "Ball-strike calls challenged by the player as batter."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.br_eview, fangraphs.pitching.br_eview]
+    needs_review: true
+  b_overturned:
+    abbr: "B Overturned"
+    name: "Challenges overturned for the player as batter"
+    definition: "Challenges by the player as batter that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.bo_verturned, fangraphs.pitching.bo_verturned]
+    needs_review: true
+  b_correct_pct:
+    abbr: "B Correct%"
+    name: "Challenge success rate for the player as batter"
+    definition: "Overturned challenges divided by challenges by the player as batter."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.bc_orrect_pct, fangraphs.pitching.bc_orrect_pct]
+    needs_review: true
+  w_b_review:
+    abbr: "wB Challenge"
+    name: "Run value of challenges by the player as batter"
+    definition: "Runs gained or lost from challenges by the player as batter."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_br_eview, fangraphs.pitching.w_br_eview]
+    needs_review: true
+  p_review:
+    abbr: "P Challenges"
+    name: "Ball-strike challenges by the player as pitcher"
+    definition: "Ball-strike calls challenged by the player as pitcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.pr_eview, fangraphs.pitching.pr_eview]
+    needs_review: true
+  p_overturned:
+    abbr: "P Overturned"
+    name: "Challenges overturned for the player as pitcher"
+    definition: "Challenges by the player as pitcher that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.po_verturned, fangraphs.pitching.po_verturned]
+    needs_review: true
+  p_correct_pct:
+    abbr: "P Correct%"
+    name: "Challenge success rate for the player as pitcher"
+    definition: "Overturned challenges divided by challenges by the player as pitcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.pc_orrect_pct, fangraphs.pitching.pc_orrect_pct]
+    needs_review: true
+  w_p_review:
+    abbr: "wP Challenge"
+    name: "Run value of challenges by the player as pitcher"
+    definition: "Runs gained or lost from challenges by the player as pitcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_pr_eview, fangraphs.pitching.w_pr_eview]
+    needs_review: true
+  c_review:
+    abbr: "C Challenges"
+    name: "Ball-strike challenges by the player as catcher"
+    definition: "Ball-strike calls challenged by the player as catcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.cr_eview, fangraphs.pitching.cr_eview]
+    needs_review: true
+  c_overturned:
+    abbr: "C Overturned"
+    name: "Challenges overturned for the player as catcher"
+    definition: "Challenges by the player as catcher that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.co_verturned, fangraphs.pitching.co_verturned]
+    needs_review: true
+  c_correct_pct:
+    abbr: "C Correct%"
+    name: "Challenge success rate for the player as catcher"
+    definition: "Overturned challenges divided by challenges by the player as catcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.cc_orrect_pct, fangraphs.pitching.cc_orrect_pct]
+    needs_review: true
+  w_c_review:
+    abbr: "wC Challenge"
+    name: "Run value of challenges by the player as catcher"
+    definition: "Runs gained or lost from challenges by the player as catcher."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_cr_eview, fangraphs.pitching.w_cr_eview]
+    needs_review: true
+  as_c_review:
+    abbr: "AS C Challenges"
+    name: "Ball-strike challenges by catchers while the player batted"
+    definition: "Ball-strike calls challenged by catchers while the player batted."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.as_cr_eview]
+    needs_review: true
+  as_c_overturned:
+    abbr: "AS C Overturned"
+    name: "Challenges overturned for catchers while the player batted"
+    definition: "Challenges by catchers while the player batted that changed the call."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: int
+    category: challenges
+    sources: [fangraphs.batting.as_co_verturned]
+    needs_review: true
+  as_c_correct_pct:
+    abbr: "AS C Correct%"
+    name: "Challenge success rate for catchers while the player batted"
+    definition: "Overturned challenges divided by challenges by catchers while the player batted."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: pct1
+    category: challenges
+    sources: [fangraphs.batting.as_cc_orrect_pct]
+    needs_review: true
+  w_as_c_review:
+    abbr: "wAS C Challenge"
+    name: "Run value of challenges by catchers while the player batted"
+    definition: "Runs gained or lost from challenges by catchers while the player batted."
+    url: https://www.mlb.com/glossary/rules/abs-challenge-system
+    format: signed1
+    category: challenges
+    sources: [fangraphs.batting.w_as_cr_eview]
+    needs_review: true
+  tracking_system:
+    abbr: "System"
+    name: "Pitch tracking system"
+    definition: "Source of the pitch classification: sports_info (Sports Info Solutions), pitchfx, pitch_info, or pitch_models (Stuff+ and PitchingBot grades)."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: text
+    category: pitch_type
+    sources: []
+  pitch_type:
+    abbr: "Pitch"
+    name: "Pitch type"
+    definition: "Pitch type code as the tracking system names it, such as FA (four-seam), FB (fastball), SL, or CH."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: text
+    category: pitch_type
+    sources: []
+  usage_pct:
+    abbr: "Usage%"
+    name: "Pitch usage"
+    definition: "Share of pitches that were this pitch type, thrown by the pitcher or seen by the batter."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: pct1
+    category: pitch_type
+    sources: [fangraphs.batting.fastball_pct, fangraphs.batting.sl_pct, fangraphs.batting.ct_pct, fangraphs.batting.cb_pct, fangraphs.batting.ch_pct, fangraphs.batting.sf_pct, fangraphs.batting.kn_pct, fangraphs.batting.xx_pct, fangraphs.batting.po_pct, fangraphs.batting.pfx_fa_pct, fangraphs.batting.pfx_fc_pct, fangraphs.batting.pfx_fs_pct, fangraphs.batting.pfx_fo_pct, fangraphs.batting.pfx_si_pct, fangraphs.batting.pfx_sl_pct, fangraphs.batting.pfx_cu_pct, fangraphs.batting.pfx_kc_pct, fangraphs.batting.pfx_ep_pct, fangraphs.batting.pfx_ch_pct, fangraphs.batting.pfx_sc_pct, fangraphs.batting.pfx_kn_pct, fangraphs.batting.pfx_un_pct, fangraphs.batting.pfx_slo_pct, fangraphs.batting.pfx_st_pct, fangraphs.batting.pfx_cuo_pct, fangraphs.batting.pfx_cv_pct, fangraphs.batting.pi_ch_pct, fangraphs.batting.pi_cs_pct, fangraphs.batting.pi_cu_pct, fangraphs.batting.pi_fa_pct, fangraphs.batting.pi_fc_pct, fangraphs.batting.pi_fs_pct, fangraphs.batting.pi_kn_pct, fangraphs.batting.pi_sb_pct, fangraphs.batting.pi_si_pct, fangraphs.batting.pi_sl_pct, fangraphs.batting.pi_xx_pct, fangraphs.pitching.fastball_pct, fangraphs.pitching.sl_pct, fangraphs.pitching.ct_pct, fangraphs.pitching.cb_pct, fangraphs.pitching.ch_pct, fangraphs.pitching.sf_pct, fangraphs.pitching.kn_pct, fangraphs.pitching.xx_pct, fangraphs.pitching.po_pct, fangraphs.pitching.pfx_fa_pct, fangraphs.pitching.pfx_fc_pct, fangraphs.pitching.pfx_fs_pct, fangraphs.pitching.pfx_fo_pct, fangraphs.pitching.pfx_si_pct, fangraphs.pitching.pfx_sl_pct, fangraphs.pitching.pfx_cu_pct, fangraphs.pitching.pfx_kc_pct, fangraphs.pitching.pfx_ep_pct, fangraphs.pitching.pfx_ch_pct, fangraphs.pitching.pfx_sc_pct, fangraphs.pitching.pfx_kn_pct, fangraphs.pitching.pfx_un_pct, fangraphs.pitching.pfx_slo_pct, fangraphs.pitching.pfx_st_pct, fangraphs.pitching.pfx_cuo_pct, fangraphs.pitching.pfx_cv_pct, fangraphs.pitching.pi_ch_pct, fangraphs.pitching.pi_cs_pct, fangraphs.pitching.pi_cu_pct, fangraphs.pitching.pi_fa_pct, fangraphs.pitching.pi_fc_pct, fangraphs.pitching.pi_fs_pct, fangraphs.pitching.pi_kn_pct, fangraphs.pitching.pi_sb_pct, fangraphs.pitching.pi_si_pct, fangraphs.pitching.pi_sl_pct, fangraphs.pitching.pi_xx_pct]
+  velocity:
+    abbr: "Velo"
+    name: "Pitch velocity"
+    definition: "Average velocity of the pitch type, in mph."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: mph1
+    category: pitch_type
+    sources: [fangraphs.batting.fb_v, fangraphs.batting.sl_v, fangraphs.batting.ct_v, fangraphs.batting.cb_v, fangraphs.batting.ch_v, fangraphs.batting.sf_v, fangraphs.batting.kn_v, fangraphs.batting.pfxv_fa, fangraphs.batting.pfxv_fc, fangraphs.batting.pfxv_fs, fangraphs.batting.pfxv_fo, fangraphs.batting.pfxv_si, fangraphs.batting.pfxv_sl, fangraphs.batting.pfxv_cu, fangraphs.batting.pfxv_kc, fangraphs.batting.pfxv_ep, fangraphs.batting.pfxv_ch, fangraphs.batting.pfxv_sc, fangraphs.batting.pfxv_kn, fangraphs.batting.pfxv_slo, fangraphs.batting.pfxv_st, fangraphs.batting.pfxv_cuo, fangraphs.batting.pfxv_cv, fangraphs.batting.piv_ch, fangraphs.batting.piv_cs, fangraphs.batting.piv_cu, fangraphs.batting.piv_fa, fangraphs.batting.piv_fc, fangraphs.batting.piv_fs, fangraphs.batting.piv_kn, fangraphs.batting.piv_sb, fangraphs.batting.piv_si, fangraphs.batting.piv_sl, fangraphs.batting.piv_xx, fangraphs.pitching.fb_v, fangraphs.pitching.sl_v, fangraphs.pitching.ct_v, fangraphs.pitching.cb_v, fangraphs.pitching.ch_v, fangraphs.pitching.sf_v, fangraphs.pitching.kn_v, fangraphs.pitching.pfxv_fa, fangraphs.pitching.pfxv_fc, fangraphs.pitching.pfxv_fs, fangraphs.pitching.pfxv_fo, fangraphs.pitching.pfxv_si, fangraphs.pitching.pfxv_sl, fangraphs.pitching.pfxv_cu, fangraphs.pitching.pfxv_kc, fangraphs.pitching.pfxv_ep, fangraphs.pitching.pfxv_ch, fangraphs.pitching.pfxv_sc, fangraphs.pitching.pfxv_kn, fangraphs.pitching.pfxv_slo, fangraphs.pitching.pfxv_st, fangraphs.pitching.pfxv_cuo, fangraphs.pitching.pfxv_cv, fangraphs.pitching.piv_ch, fangraphs.pitching.piv_cs, fangraphs.pitching.piv_cu, fangraphs.pitching.piv_fa, fangraphs.pitching.piv_fc, fangraphs.pitching.piv_fs, fangraphs.pitching.piv_kn, fangraphs.pitching.piv_sb, fangraphs.pitching.piv_si, fangraphs.pitching.piv_sl, fangraphs.pitching.piv_xx]
+  horizontal_movement:
+    abbr: "HMov"
+    name: "Horizontal movement"
+    definition: "Average horizontal movement of the pitch type, in inches."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: inches1
+    category: pitch_type
+    sources: [fangraphs.batting.pfx_fa_x, fangraphs.batting.pfx_fc_x, fangraphs.batting.pfx_fs_x, fangraphs.batting.pfx_fo_x, fangraphs.batting.pfx_si_x, fangraphs.batting.pfx_sl_x, fangraphs.batting.pfx_cu_x, fangraphs.batting.pfx_kc_x, fangraphs.batting.pfx_ep_x, fangraphs.batting.pfx_ch_x, fangraphs.batting.pfx_sc_x, fangraphs.batting.pfx_kn_x, fangraphs.batting.pfx_slo_x, fangraphs.batting.pfx_st_x, fangraphs.batting.pfx_cuo_x, fangraphs.batting.pfx_cv_x, fangraphs.batting.pi_ch_x, fangraphs.batting.pi_cs_x, fangraphs.batting.pi_cu_x, fangraphs.batting.pi_fa_x, fangraphs.batting.pi_fc_x, fangraphs.batting.pi_fs_x, fangraphs.batting.pi_kn_x, fangraphs.batting.pi_sb_x, fangraphs.batting.pi_si_x, fangraphs.batting.pi_sl_x, fangraphs.batting.pi_xx_x, fangraphs.pitching.pfx_fa_x, fangraphs.pitching.pfx_fc_x, fangraphs.pitching.pfx_fs_x, fangraphs.pitching.pfx_fo_x, fangraphs.pitching.pfx_si_x, fangraphs.pitching.pfx_sl_x, fangraphs.pitching.pfx_cu_x, fangraphs.pitching.pfx_kc_x, fangraphs.pitching.pfx_ep_x, fangraphs.pitching.pfx_ch_x, fangraphs.pitching.pfx_sc_x, fangraphs.pitching.pfx_kn_x, fangraphs.pitching.pfx_slo_x, fangraphs.pitching.pfx_st_x, fangraphs.pitching.pfx_cuo_x, fangraphs.pitching.pfx_cv_x, fangraphs.pitching.pi_ch_x, fangraphs.pitching.pi_cs_x, fangraphs.pitching.pi_cu_x, fangraphs.pitching.pi_fa_x, fangraphs.pitching.pi_fc_x, fangraphs.pitching.pi_fs_x, fangraphs.pitching.pi_kn_x, fangraphs.pitching.pi_sb_x, fangraphs.pitching.pi_si_x, fangraphs.pitching.pi_sl_x, fangraphs.pitching.pi_xx_x]
+  vertical_movement:
+    abbr: "VMov"
+    name: "Vertical movement"
+    definition: "Average vertical movement of the pitch type, in inches."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: inches1
+    category: pitch_type
+    sources: [fangraphs.batting.pfx_fa_z, fangraphs.batting.pfx_fc_z, fangraphs.batting.pfx_fs_z, fangraphs.batting.pfx_fo_z, fangraphs.batting.pfx_si_z, fangraphs.batting.pfx_sl_z, fangraphs.batting.pfx_cu_z, fangraphs.batting.pfx_kc_z, fangraphs.batting.pfx_ep_z, fangraphs.batting.pfx_ch_z, fangraphs.batting.pfx_sc_z, fangraphs.batting.pfx_kn_z, fangraphs.batting.pfx_slo_z, fangraphs.batting.pfx_st_z, fangraphs.batting.pfx_cuo_z, fangraphs.batting.pfx_cv_z, fangraphs.batting.pi_ch_z, fangraphs.batting.pi_cs_z, fangraphs.batting.pi_cu_z, fangraphs.batting.pi_fa_z, fangraphs.batting.pi_fc_z, fangraphs.batting.pi_fs_z, fangraphs.batting.pi_kn_z, fangraphs.batting.pi_sb_z, fangraphs.batting.pi_si_z, fangraphs.batting.pi_sl_z, fangraphs.batting.pi_xx_z, fangraphs.pitching.pfx_fa_z, fangraphs.pitching.pfx_fc_z, fangraphs.pitching.pfx_fs_z, fangraphs.pitching.pfx_fo_z, fangraphs.pitching.pfx_si_z, fangraphs.pitching.pfx_sl_z, fangraphs.pitching.pfx_cu_z, fangraphs.pitching.pfx_kc_z, fangraphs.pitching.pfx_ep_z, fangraphs.pitching.pfx_ch_z, fangraphs.pitching.pfx_sc_z, fangraphs.pitching.pfx_kn_z, fangraphs.pitching.pfx_slo_z, fangraphs.pitching.pfx_st_z, fangraphs.pitching.pfx_cuo_z, fangraphs.pitching.pfx_cv_z, fangraphs.pitching.pi_ch_z, fangraphs.pitching.pi_cs_z, fangraphs.pitching.pi_cu_z, fangraphs.pitching.pi_fa_z, fangraphs.pitching.pi_fc_z, fangraphs.pitching.pi_fs_z, fangraphs.pitching.pi_kn_z, fangraphs.pitching.pi_sb_z, fangraphs.pitching.pi_si_z, fangraphs.pitching.pi_sl_z, fangraphs.pitching.pi_xx_z]
+  spin_rate:
+    abbr: "Spin"
+    name: "Spin rate"
+    definition: "Average spin rate of the pitch type."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: rpm0
+    category: pitch_type
+    sources: [fangraphs.batting.pfxsp_fa, fangraphs.batting.pfxsp_fc, fangraphs.batting.pfxsp_fs, fangraphs.batting.pfxsp_fo, fangraphs.batting.pfxsp_si, fangraphs.batting.pfxsp_sl, fangraphs.batting.pfxsp_cu, fangraphs.batting.pfxsp_kc, fangraphs.batting.pfxsp_ep, fangraphs.batting.pfxsp_ch, fangraphs.batting.pfxsp_sc, fangraphs.batting.pfxsp_kn, fangraphs.batting.pfxsp_slo, fangraphs.batting.pfxsp_st, fangraphs.batting.pfxsp_cuo, fangraphs.batting.pfxsp_cv, fangraphs.pitching.pfxsp_fa, fangraphs.pitching.pfxsp_fc, fangraphs.pitching.pfxsp_fs, fangraphs.pitching.pfxsp_fo, fangraphs.pitching.pfxsp_si, fangraphs.pitching.pfxsp_sl, fangraphs.pitching.pfxsp_cu, fangraphs.pitching.pfxsp_kc, fangraphs.pitching.pfxsp_ep, fangraphs.pitching.pfxsp_ch, fangraphs.pitching.pfxsp_sc, fangraphs.pitching.pfxsp_kn, fangraphs.pitching.pfxsp_slo, fangraphs.pitching.pfxsp_st, fangraphs.pitching.pfxsp_cuo, fangraphs.pitching.pfxsp_cv]
+    needs_review: true
+  arm_angle:
+    abbr: "Arm Angle"
+    name: "Arm angle"
+    definition: "Average arm angle of the pitcher on this pitch type, in degrees."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: degrees1
+    category: pitch_type
+    sources: [fangraphs.batting.pfxaa_fa, fangraphs.batting.pfxaa_fc, fangraphs.batting.pfxaa_fs, fangraphs.batting.pfxaa_fo, fangraphs.batting.pfxaa_si, fangraphs.batting.pfxaa_sl, fangraphs.batting.pfxaa_cu, fangraphs.batting.pfxaa_kc, fangraphs.batting.pfxaa_ep, fangraphs.batting.pfxaa_ch, fangraphs.batting.pfxaa_sc, fangraphs.batting.pfxaa_kn, fangraphs.batting.pfxaa_slo, fangraphs.batting.pfxaa_st, fangraphs.batting.pfxaa_cuo, fangraphs.batting.pfxaa_cv, fangraphs.pitching.pfxaa_fa, fangraphs.pitching.pfxaa_fc, fangraphs.pitching.pfxaa_fs, fangraphs.pitching.pfxaa_fo, fangraphs.pitching.pfxaa_si, fangraphs.pitching.pfxaa_sl, fangraphs.pitching.pfxaa_cu, fangraphs.pitching.pfxaa_kc, fangraphs.pitching.pfxaa_ep, fangraphs.pitching.pfxaa_ch, fangraphs.pitching.pfxaa_sc, fangraphs.pitching.pfxaa_kn, fangraphs.pitching.pfxaa_slo, fangraphs.pitching.pfxaa_st, fangraphs.pitching.pfxaa_cuo, fangraphs.pitching.pfxaa_cv]
+    needs_review: true
+  run_value:
+    abbr: "Run Value"
+    name: "Pitch type run value"
+    definition: "Runs above average on this pitch type. Positive is good for the player in that mart: the batter in batting marts, the pitcher in pitching marts."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: signed1
+    category: pitch_type
+    sources: [fangraphs.batting.w_fb, fangraphs.batting.w_sl, fangraphs.batting.w_ct, fangraphs.batting.w_cb, fangraphs.batting.w_ch, fangraphs.batting.w_sf, fangraphs.batting.w_kn, fangraphs.batting.pfxw_fa, fangraphs.batting.pfxw_fc, fangraphs.batting.pfxw_fs, fangraphs.batting.pfxw_fo, fangraphs.batting.pfxw_si, fangraphs.batting.pfxw_sl, fangraphs.batting.pfxw_cu, fangraphs.batting.pfxw_kc, fangraphs.batting.pfxw_ep, fangraphs.batting.pfxw_ch, fangraphs.batting.pfxw_sc, fangraphs.batting.pfxw_kn, fangraphs.batting.pfxw_slo, fangraphs.batting.pfxw_st, fangraphs.batting.pfxw_cuo, fangraphs.batting.pfxw_cv, fangraphs.batting.piw_ch, fangraphs.batting.piw_cs, fangraphs.batting.piw_cu, fangraphs.batting.piw_fa, fangraphs.batting.piw_fc, fangraphs.batting.piw_fs, fangraphs.batting.piw_kn, fangraphs.batting.piw_sb, fangraphs.batting.piw_si, fangraphs.batting.piw_sl, fangraphs.batting.piw_xx, fangraphs.pitching.w_fb, fangraphs.pitching.w_sl, fangraphs.pitching.w_ct, fangraphs.pitching.w_cb, fangraphs.pitching.w_ch, fangraphs.pitching.w_sf, fangraphs.pitching.w_kn, fangraphs.pitching.pfxw_fa, fangraphs.pitching.pfxw_fc, fangraphs.pitching.pfxw_fs, fangraphs.pitching.pfxw_fo, fangraphs.pitching.pfxw_si, fangraphs.pitching.pfxw_sl, fangraphs.pitching.pfxw_cu, fangraphs.pitching.pfxw_kc, fangraphs.pitching.pfxw_ep, fangraphs.pitching.pfxw_ch, fangraphs.pitching.pfxw_sc, fangraphs.pitching.pfxw_kn, fangraphs.pitching.pfxw_slo, fangraphs.pitching.pfxw_st, fangraphs.pitching.pfxw_cuo, fangraphs.pitching.pfxw_cv, fangraphs.pitching.piw_ch, fangraphs.pitching.piw_cs, fangraphs.pitching.piw_cu, fangraphs.pitching.piw_fa, fangraphs.pitching.piw_fc, fangraphs.pitching.piw_fs, fangraphs.pitching.piw_kn, fangraphs.pitching.piw_sb, fangraphs.pitching.piw_si, fangraphs.pitching.piw_sl, fangraphs.pitching.piw_xx]
+  run_value_per_100:
+    abbr: "RV/100"
+    name: "Pitch type run value per 100 pitches"
+    definition: "Run value per 100 pitches of the type."
+    url: https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    format: signed1
+    category: pitch_type
+    sources: [fangraphs.batting.w_fb_per_c, fangraphs.batting.w_sl_per_c, fangraphs.batting.w_ct_per_c, fangraphs.batting.w_cb_per_c, fangraphs.batting.w_ch_per_c, fangraphs.batting.w_sf_per_c, fangraphs.batting.w_kn_per_c, fangraphs.batting.pfxw_fa_per_c, fangraphs.batting.pfxw_fc_per_c, fangraphs.batting.pfxw_fs_per_c, fangraphs.batting.pfxw_fo_per_c, fangraphs.batting.pfxw_si_per_c, fangraphs.batting.pfxw_sl_per_c, fangraphs.batting.pfxw_cu_per_c, fangraphs.batting.pfxw_kc_per_c, fangraphs.batting.pfxw_ep_per_c, fangraphs.batting.pfxw_ch_per_c, fangraphs.batting.pfxw_sc_per_c, fangraphs.batting.pfxw_kn_per_c, fangraphs.batting.pfxw_slo_per_c, fangraphs.batting.pfxw_st_per_c, fangraphs.batting.pfxw_cuo_per_c, fangraphs.batting.pfxw_cv_per_c, fangraphs.batting.piw_ch_per_c, fangraphs.batting.piw_cs_per_c, fangraphs.batting.piw_cu_per_c, fangraphs.batting.piw_fa_per_c, fangraphs.batting.piw_fc_per_c, fangraphs.batting.piw_fs_per_c, fangraphs.batting.piw_kn_per_c, fangraphs.batting.piw_sb_per_c, fangraphs.batting.piw_si_per_c, fangraphs.batting.piw_sl_per_c, fangraphs.batting.piw_xx_per_c, fangraphs.pitching.w_fb_per_c, fangraphs.pitching.w_sl_per_c, fangraphs.pitching.w_ct_per_c, fangraphs.pitching.w_cb_per_c, fangraphs.pitching.w_ch_per_c, fangraphs.pitching.w_sf_per_c, fangraphs.pitching.w_kn_per_c, fangraphs.pitching.pfxw_fa_per_c, fangraphs.pitching.pfxw_fc_per_c, fangraphs.pitching.pfxw_fs_per_c, fangraphs.pitching.pfxw_fo_per_c, fangraphs.pitching.pfxw_si_per_c, fangraphs.pitching.pfxw_sl_per_c, fangraphs.pitching.pfxw_cu_per_c, fangraphs.pitching.pfxw_kc_per_c, fangraphs.pitching.pfxw_ep_per_c, fangraphs.pitching.pfxw_ch_per_c, fangraphs.pitching.pfxw_sc_per_c, fangraphs.pitching.pfxw_kn_per_c, fangraphs.pitching.pfxw_slo_per_c, fangraphs.pitching.pfxw_st_per_c, fangraphs.pitching.pfxw_cuo_per_c, fangraphs.pitching.pfxw_cv_per_c, fangraphs.pitching.piw_ch_per_c, fangraphs.pitching.piw_cs_per_c, fangraphs.pitching.piw_cu_per_c, fangraphs.pitching.piw_fa_per_c, fangraphs.pitching.piw_fc_per_c, fangraphs.pitching.piw_fs_per_c, fangraphs.pitching.piw_kn_per_c, fangraphs.pitching.piw_sb_per_c, fangraphs.pitching.piw_si_per_c, fangraphs.pitching.piw_sl_per_c, fangraphs.pitching.piw_xx_per_c]
+
 families:
   fangraphs_pitch_type_pfx:
     description: PITCHf/x pitch-type columns on FanGraphs batting and pitching tables (usage, velocity, movement, run values, plate discipline by pitch type).

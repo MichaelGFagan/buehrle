@@ -7,6 +7,7 @@ import sys
 
 import duckdb
 import pytest
+import yaml
 
 from discord_bot.metrics import MetricLayer
 from discord_bot.queries import get_leaders
@@ -73,9 +74,15 @@ PITCHERS = [
 ]
 
 
+def mart_columns(kind):
+    """Every column of the team seasons mart, from its YAML file."""
+    path = DBT_PROJECT_DIR / 'models' / 'marts' / f'{kind}_team_seasons.yml'
+    return [column['name'] for column in yaml.safe_load(path.read_text())['models'][0]['columns']]
+
+
 def create_table(con, kind, rows):
-    columns = IDENTITY + STATS[kind]
-    types = {column: 'varchar' for column in IDENTITY} | {column: 'double' for column in STATS[kind]}
+    columns = mart_columns(kind)
+    types = {column: 'double' for column in columns} | {column: 'varchar' for column in IDENTITY}
     types['season'] = 'bigint'
     definition = ', '.join(f'"{column}" {types[column]}' for column in columns)
     con.execute(f'create table marts.{kind}_team_seasons ({definition})')
@@ -97,6 +104,13 @@ def built(tmp_path_factory):
     con.execute('create schema marts')
     create_table(con, 'batting', BATTERS)
     create_table(con, 'pitching', PITCHERS + team_pitchers())
+    # The season marts also join positions and awards. These tests need neither.
+    con.execute('create schema intermediate')
+    con.execute(
+        'create table intermediate.int_player_positions '
+        '(grain varchar, bbref_id varchar, season bigint, team varchar, pos varchar)'
+    )
+    con.execute('create table intermediate.int_player_awards (bbref_id varchar, season bigint, awards varchar)')
     con.close()
 
     with pytest.MonkeyPatch.context() as patch:

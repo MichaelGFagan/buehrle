@@ -1,0 +1,23 @@
+version: 2
+models:
+- name: int_player_positions
+  description: Position strings from Lahman appearances. One row per player and grain (team_season, season, or career).
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - grain
+        - bbref_id
+        - season
+        - team
+  columns:
+  - name: grain
+    description: team_season, season, or career.
+  - name: bbref_id
+    description: Baseball Reference player ID.
+  - name: season
+    description: Season. Empty on career rows.
+  - name: team
+    description: Baseball Reference team code. Only set on team_season rows.
+  - name: pos
+    description: Positions played.

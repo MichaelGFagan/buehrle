@@ -27,7 +27,7 @@ Dashboards read marts only.
 
 ## Batting marts
 
-Three marts show the data in the Baseball Reference "Standard Batting" table, plus FanGraphs WAR next to B-R WAR:
+Three marts hold the Baseball Reference "Standard Batting" table, FanGraphs and B-R WAR, and the wider stats listed below:
 
 | Mart | One row per |
 |---|---|
@@ -41,7 +41,7 @@ Player IDs come from `int_player_crosswalk`, which uses Chadwick first. Chadwick
 
 ## Pitching marts
 
-Three marts show the data in the Baseball Reference "Standard Pitching" table, plus FanGraphs WAR next to B-R WAR. They follow the batting marts and use the same player IDs:
+Three marts hold the Baseball Reference "Standard Pitching" table, FanGraphs and B-R WAR, and the wider stats listed below. They follow the batting marts and use the same player IDs:
 
 | Mart | One row per |
 |---|---|
@@ -49,11 +49,41 @@ Three marts show the data in the Baseball Reference "Standard Pitching" table, p
 | `pitching_seasons` | player and season. A player with several teams gets a total row (`2TM`, `3TM`, ...) |
 | `pitching_careers` | player |
 
-FanGraphs supplies the counting stats and FIP. B-R supplies bWAR, league, and ERA+. Total rows add outs, not `ip`, because `ip` uses .1 and .2 for thirds of an inning. They recompute rate stats from the totals. ERA+ is `100 * er_lg / er`, and FIP is the average of season FIP weighted by innings. The formulas are in `macros/pitching_totals.sql`. The B-R columns Pos, Awards, and GF are not included.
+FanGraphs supplies the counting stats and FIP. B-R supplies bWAR, league, and ERA+. Total rows add outs, not `ip`, because `ip` uses .1 and .2 for thirds of an inning. They recompute rate stats from the totals. ERA+ is `100 * er_lg / er`, and FIP is the average of season FIP weighted by innings. The formulas are in `macros/pitching_totals.sql`.
 
 `seeds/team_ids.csv` is a copy of `data/team_ids.csv`. The source file stops at 2025, so the 2026 rows copy 2025. If a team changes its name, code, or league, edit that row by hand in both files.
 
-Not included: the B-R "Pos" and "Awards" columns, postseason rows, and "162 Game Avg" values.
+## Wider stats
+
+The six marts also carry value (FanGraphs and B-R), win probability, batted ball, plate discipline, Statcast, pitch model, league-adjusted, rules (pitch clock and ball-strike challenges), position, and award columns. Each column's definition is in its model YAML file.
+
+Total rows follow these rules, set per column in `macros/batting_columns.sql` and `macros/pitching_columns.sql` and applied by `macros/column_totals.sql`:
+
+- Counts and run values add up.
+- Rates are recomputed from counts, or averaged by their denominator (pitches, batted balls, innings, and so on).
+- EV90, Spd, Stuff+, Location+, and Pitching+ cannot be rebuilt, so career and multi-team rows are blank.
+- SIERA, tERA, xERA, and kwERA totals are averaged by innings, so they are approximate.
+
+Coverage starts in 2002 for batted balls and plate discipline, 1974 for win probability, 2015 for Statcast, 2020 for Stuff+ and PitchingBot, and 2023 for bat tracking.
+
+## Pitch type marts
+
+| Mart | One row per |
+|---|---|
+| `batting_pitch_types`, `pitching_pitch_types` | player, season, tracking system, and pitch type |
+| `batting_career_pitch_types`, `pitching_career_pitch_types` | player, tracking system, and pitch type |
+
+Teams are combined. The tracking systems are `sports_info`, `pitchfx`, `pitch_info`, and, for pitchers, `pitch_models`.
+
+- In `pitchfx`, SL includes SLO and ST, and CU includes CUO and CV. Leave those four out when adding usage.
+- `sports_info` XX can overlap the named pitches.
+- `pitch_info` covers only part of the pitches in 2007-2008.
+
+## Lahman columns
+
+Pos, Awards, and GF come from Lahman, which ends at 2025. Pos follows the Baseball Reference format but does not always match it, mostly on the `*` mark.
+
+Not included: fielding tables, cWPA, XBT%, inherited runners, salary, postseason rows, and "162 Game Avg" values.
 
 ## Column names and descriptions
 

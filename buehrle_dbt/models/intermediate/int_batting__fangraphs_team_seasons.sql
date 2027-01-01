@@ -2,6 +2,8 @@
 -- Team is the Baseball Reference team code, so this joins to B-R rows. Two
 -- FanGraphs teams can share one B-R code in a season (such as ACG and TC in
 -- the Negro Leagues). Those rows are added together and the rates recomputed.
+{% set fg_columns = batting_fangraphs_columns() %}
+
 with
 
 batting as (
@@ -63,6 +65,7 @@ mapped as (
         batting.woba,
         batting.wrc_plus,
         batting.fwar
+        {{- source_columns(fg_columns, batting_fangraphs_sources(), 'batting') }}
     from batting
     left join teams
         on batting.season = teams.season
@@ -113,6 +116,7 @@ grouped as (
         sum(woba * (ab + bb - coalesce(ibb, 0) + coalesce(sf, 0) + coalesce(hbp, 0))) / nullif(sum(case when woba is not null then ab + bb - coalesce(ibb, 0) + coalesce(sf, 0) + coalesce(hbp, 0) end), 0) as woba_combined,
         sum(wrc_plus * pa) / nullif(sum(case when wrc_plus is not null then pa end), 0) as wrc_plus_combined,
         sum(fwar) as fwar
+        {{- total_columns(fg_columns, keep_single=true) }}
     from mapped
     group by fangraphs_id, season, team
 
@@ -157,4 +161,5 @@ select
     case when row_count = 1 then woba_single else woba_combined end as woba,
     case when row_count = 1 then wrc_plus_single else wrc_plus_combined end as wrc_plus,
     fwar
+    {{- column_names(fg_columns) }}
 from grouped

@@ -1,0 +1,13 @@
+version: 2
+models:
+- name: int_batting__fangraphs_pitch_types
+  description: FanGraphs regular season batting by pitch type, one row per source row, tracking system, and pitch type.
+  columns:
+  - name: fangraphs_id
+    description: FanGraphs player ID (FanGraphs player ID). FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+  - name: season
+    description: Season (Season). The calendar year of the season.
+  - name: tracking_system
+    description: 'Pitch tracking system (System). Source of the pitch classification: sports_info (Sports Info Solutions), pitchfx, pitch_info, or pitch_models (Stuff+ and PitchingBot grades). https://library.fangraphs.com/pitching/pitch-type-linear-weights/'
+  - name: pitch_type
+    description: Pitch type (Pitch). Pitch type code as the tracking system names it, such as FA (four-seam), FB (fastball), SL, or CH. https://library.fangraphs.com/pitching/pitch-type-linear-weights/

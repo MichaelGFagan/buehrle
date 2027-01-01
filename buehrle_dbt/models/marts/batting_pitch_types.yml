@@ -1,0 +1,65 @@
+version: 2
+models:
+- name: batting_pitch_types
+  description: 'Batting by pitch type, one row per player, season, tracking system, and pitch type. Teams are combined. Regular season only. Usage is weighted by pitches, velocity and movement by pitches of the type. In pitchfx, SL includes SLO and ST, and CU includes CUO and CV. Early FanGraphs data is uneven: sports_info XX can overlap the named pitches, mostly in 2002-2005, and pitch_info covers only part of the pitches in 2007-2008, so usage does not add to 100% in those seasons.'
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - fangraphs_id
+        - season
+        - tracking_system
+        - pitch_type
+  columns:
+  - name: fangraphs_id
+    description: FanGraphs player ID (FanGraphs player ID). FanGraphs' internal player ID. Text in the FanGraphs API, and sometimes non-numeric for minor leaguers. https://www.fangraphs.com/
+    data_tests:
+    - not_null
+  - name: chadwick_person_key
+    description: Chadwick person key (Chadwick person key). The Chadwick Register's own permanent person key. Every other ID maps to it, so joins between sources go through it. https://github.com/chadwickbureau/register
+  - name: bbref_id
+    description: Baseball Reference player ID (Baseball Reference player ID). Baseball Reference's player slug, such as judgeaa01. https://www.baseball-reference.com/
+  - name: mlbam_id
+    description: MLBAM ID (MLBAM ID). MLB Advanced Media player ID, used by the MLB Stats API and Baseball Savant. https://baseballsavant.mlb.com/csv-docs
+  - name: retro_id
+    description: Retrosheet player ID (Retrosheet player ID). Retrosheet's player ID, such as judga001. https://www.retrosheet.org/
+  - name: player_name
+    description: Player name (Name). The player's full name as FanGraphs shows it.
+  - name: season
+    description: Season (Season). The calendar year of the season.
+    data_tests:
+    - not_null
+  - name: team
+    description: Team (Team). Team abbreviation for the stat line. Each source uses its own abbreviations, so marts map them through a team crosswalk.
+  - name: tracking_system
+    description: 'Pitch tracking system (System). Source of the pitch classification: sports_info (Sports Info Solutions), pitchfx, pitch_info, or pitch_models (Stuff+ and PitchingBot grades). https://library.fangraphs.com/pitching/pitch-type-linear-weights/'
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - sports_info
+          - pitchfx
+          - pitch_info
+  - name: pitch_type
+    description: Pitch type (Pitch). Pitch type code as the tracking system names it, such as FA (four-seam), FB (fastball), SL, or CH. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+    data_tests:
+    - not_null
+  - name: pitches
+    description: Pitches (Pitches). All pitches, of every type, in the source rows that the tracking system covers. The denominator of usage_pct.
+  - name: usage_pct
+    description: Pitch usage (Usage%). Share of pitches that were this pitch type, thrown by the pitcher or seen by the batter. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+  - name: velocity
+    description: Pitch velocity (Velo). Average velocity of the pitch type, in mph. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+  - name: horizontal_movement
+    description: Horizontal movement (HMov). Average horizontal movement of the pitch type, in inches. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+  - name: vertical_movement
+    description: Vertical movement (VMov). Average vertical movement of the pitch type, in inches. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+  - name: spin_rate
+    description: Spin rate (Spin). Average spin rate of the pitch type. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+  - name: arm_angle
+    description: Arm angle (Arm Angle). Average arm angle of the pitcher on this pitch type, in degrees. https://library.fangraphs.com/pitching/pitch-type-linear-weights/
+  - name: run_value
+    description: 'Pitch type run value (Run Value). Runs above average on this pitch type. Positive is good for the player in that mart: the batter in batting marts, the pitcher in pitching marts. https://library.fangraphs.com/pitching/pitch-type-linear-weights/'
+  - name: run_value_per_100
+    description: Pitch type run value per 100 pitches (RV/100). Run value per 100 pitches of the type. https://library.fangraphs.com/pitching/pitch-type-linear-weights/

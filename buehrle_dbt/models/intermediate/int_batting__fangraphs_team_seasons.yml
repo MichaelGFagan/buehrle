@@ -22,3 +22,371 @@ models:
     description: Baseball Reference team code, from the team_ids seed. Falls back to the FanGraphs code when the seed has no row.
     data_tests:
     - not_null
+  - name: singles
+    description: Singles (1B). Hits on which the batter reaches first base safely. Named in full because a column cannot start with a digit. https://www.mlb.com/glossary/standard-stats/single
+  - name: iso
+    description: Isolated power (ISO). Slugging percentage minus batting average. Measures extra-base power. https://library.fangraphs.com/offense/iso/
+  - name: babip
+    description: Batting average on balls in play (BABIP). Batting average counting only balls put in play, calculated as (H - HR) / (AB - SO - HR + SF). For pitchers, the same figure for batters they faced. https://library.fangraphs.com/offense/babip/
+  - name: bb_pct
+    description: Walk rate (BB%). Walks divided by plate appearances. For pitchers, walks divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: k_pct
+    description: Strikeout rate (K%). Strikeouts divided by plate appearances. For pitchers, strikeouts divided by batters faced. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_k
+    description: Walk-to-strikeout ratio (BB/K). Walks divided by strikeouts. https://library.fangraphs.com/offense/rate-stats/
+  - name: hr_pct
+    description: Home run rate (HR%). Home runs divided by plate appearances. https://www.baseball-reference.com/about/bat_glossary.shtml
+  - name: sb_pct
+    description: Stolen base percentage (SB%). Stolen bases divided by stolen base attempts. Total rows use only seasons that recorded caught stealing. https://www.baseball-reference.com/about/bat_glossary.shtml
+  - name: tto_pct
+    description: Three true outcomes rate (TTO%). Home runs, walks, and strikeouts divided by plate appearances or batters faced. https://library.fangraphs.com/
+  - name: wrc
+    description: Weighted runs created (wRC). Runs a batter created, based on wOBA and plate appearances. https://library.fangraphs.com/offense/wrc/
+  - name: wraa
+    description: Weighted runs above average (wRAA). Runs a batter contributed above a league-average hitter, based on wOBA. https://library.fangraphs.com/offense/wraa/
+  - name: bat_runs
+    description: Batting runs (FanGraphs) (Batting). Runs above average from hitting and base running, the offense input to fWAR before the positional adjustment. https://library.fangraphs.com/war/war-position-players/
+  - name: bsr
+    description: 'Base running runs (BsR). Runs above average from all base running: stolen bases (wSB), ultimate base running (UBR), and grounding into double plays (wGDP). https://library.fangraphs.com/offense/bsr/'
+  - name: wsb
+    description: Weighted stolen base runs (wSB). Runs above average from stolen bases and caught stealing. https://library.fangraphs.com/offense/wsb/
+  - name: ubr
+    description: Ultimate base running (UBR). Runs above average from non-stolen-base running, such as taking extra bases on hits. https://library.fangraphs.com/offense/ubr/
+  - name: xbr
+    description: Extra base running runs (XBR). Runs above average from taking extra bases, measured with Statcast tracking. FanGraphs publishes it from 2016. https://library.fangraphs.com/offense/baserunning/
+  - name: wgdp
+    description: Grounded into double play runs (wGDP). Runs above average from avoiding (or hitting into) double plays. https://library.fangraphs.com/offense/wgdp/
+  - name: fld_runs
+    description: Fielding runs (FanGraphs) (Fielding). Runs above average from fielding, the defense input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: pos_runs
+    description: Positional adjustment runs (FanGraphs) (Positional). Runs credited or debited for the difficulty of the position played, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: rep_runs
+    description: Replacement runs (FanGraphs) (Replacement). Runs added by playing time against a replacement-level baseline, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: lg_runs
+    description: League adjustment runs (FanGraphs) (wLeague). Run adjustment that sets the league average to the right replacement baseline, an input to fWAR. https://library.fangraphs.com/war/war-position-players/
+  - name: off_runs
+    description: Offensive runs (FanGraphs) (False). Batting runs plus base running runs. https://library.fangraphs.com/war/war-position-players/
+  - name: def_runs
+    description: Defensive runs (FanGraphs) (Def). Fielding runs plus the positional adjustment. https://library.fangraphs.com/war/war-position-players/
+  - name: rar
+    description: Runs above replacement (RAR). Runs a player added beyond a replacement-level player. WAR is RAR divided by the runs-per-win figure for the season. https://library.fangraphs.com/misc/war/
+  - name: dollars
+    description: FanGraphs dollar value (Dollars). Estimated free agent market value of the season, in millions of dollars, based on WAR. https://library.fangraphs.com/misc/war/converting-runs-to-wins/
+  - name: spd
+    description: Speed score (Spd). Bill James' speed score, from stolen base frequency and success, triples, runs scored, and double plays avoided. https://library.fangraphs.com/offense/spd/
+  - name: wpa
+    description: Win probability added (WPA). Sum of the change in the team's win probability across a player's plate appearances (or batters faced). https://library.fangraphs.com/misc/wpa/
+  - name: pos_wpa
+    description: Positive win probability added (+WPA). Sum of the win probability added by plays that helped the team. https://library.fangraphs.com/misc/wpa/
+  - name: neg_wpa
+    description: Negative win probability added (-WPA). Sum of the win probability lost on plays that hurt the team. https://library.fangraphs.com/misc/wpa/
+  - name: re24
+    description: Run expectancy based on 24 base-out states (RE24). Runs a player added or cost, based on the change in run expectancy across the 24 base-out states. https://library.fangraphs.com/misc/re24/
+  - name: rew
+    description: Run expectancy wins (REW). RE24 converted to wins. https://library.fangraphs.com/misc/re24/
+  - name: p_li
+    description: Average leverage index (pLI). How high-pressure the situations a player faced were on average. 1.0 is an average situation. https://library.fangraphs.com/misc/li/
+  - name: wpa_per_li
+    description: Context-neutral win probability added (WPA/LI). WPA divided by the leverage of each situation, which removes the effect of when the plays happened. https://library.fangraphs.com/misc/wpa/
+  - name: clutch
+    description: Clutch (Clutch). How much better or worse a player performed in high-leverage situations than in a neutral context. https://library.fangraphs.com/misc/clutch/
+  - name: gb
+    description: Ground balls (GB). Batted balls hit on the ground. https://library.fangraphs.com/offense/batted-ball/
+  - name: fb
+    description: Fly balls (FB). Batted balls hit in the air as fly balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: ld
+    description: Line drives (LD). Batted balls hit on a line. https://library.fangraphs.com/offense/batted-ball/
+  - name: iffb
+    description: Infield fly balls (IFFB). Fly balls that stay in the infield. https://library.fangraphs.com/offense/batted-ball/
+  - name: ifh
+    description: Infield hits (IFH). Hits that stay in the infield. https://library.fangraphs.com/offense/batted-ball/
+  - name: bu
+    description: Bunts (BU). Bunted balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: buh
+    description: Bunt hits (BUH). Hits on bunts. https://library.fangraphs.com/offense/batted-ball/
+  - name: pull
+    description: Pulled balls (Pull). Balls in play hit to the batter's pull side. https://library.fangraphs.com/offense/batted-ball/
+  - name: cent
+    description: Balls to center (Cent). Balls in play hit to the middle of the field. https://library.fangraphs.com/offense/batted-ball/
+  - name: oppo
+    description: Opposite field balls (Oppo). Balls in play hit to the opposite field. https://library.fangraphs.com/offense/batted-ball/
+  - name: soft
+    description: Soft-hit balls (Soft). Balls in play classed as soft contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: med
+    description: Medium-hit balls (Med). Balls in play classed as medium contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: hard
+    description: Hard-hit balls (batted ball data) (Hard). Balls in play classed as hard contact by the batted ball data provider. Not the same as Statcast hard-hit balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: gb_pct
+    description: Ground ball rate (GB%). Share of balls in play that are ground balls. For pitchers, ground balls induced. https://library.fangraphs.com/offense/batted-ball/
+  - name: fb_pct
+    description: Fly ball rate (FB%). Share of balls in play that are fly balls. FanGraphs also returns fastball usage under the similar name FB%1, which the loader names fastball_pct. https://library.fangraphs.com/offense/batted-ball/
+  - name: ld_pct
+    description: Line drive rate (LD%). Share of balls in play that are line drives. https://library.fangraphs.com/offense/batted-ball/
+  - name: iffb_pct
+    description: Infield fly ball rate (IFFB%). Share of fly balls that are infield pop-ups. https://library.fangraphs.com/offense/batted-ball/
+  - name: ifh_pct
+    description: Infield hit rate (IFH%). Infield hits divided by ground balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: buh_pct
+    description: Bunt hit rate (BUH%). Bunt hits divided by bunts. https://library.fangraphs.com/offense/batted-ball/
+  - name: gb_fb
+    description: Ground ball to fly ball ratio (GB/FB). Ground balls divided by fly balls. https://library.fangraphs.com/offense/batted-ball/
+  - name: hr_fb
+    description: Home run per fly ball rate (HR/FB). Share of fly balls that become home runs. https://library.fangraphs.com/offense/batted-ball/
+  - name: pull_pct
+    description: Pull rate (Pull%). Share of balls in play hit to the pull side. https://library.fangraphs.com/offense/batted-ball/
+  - name: cent_pct
+    description: Center rate (Cent%). Share of balls in play hit to center field. https://library.fangraphs.com/offense/batted-ball/
+  - name: oppo_pct
+    description: Opposite field rate (Oppo%). Share of balls in play hit to the opposite field. https://library.fangraphs.com/offense/batted-ball/
+  - name: soft_pct
+    description: Soft contact rate (Soft%). Share of balls in play hit softly, per FanGraphs' (Inside Edge) contact classification. https://library.fangraphs.com/offense/batted-ball/
+  - name: med_pct
+    description: Medium contact rate (Med%). Share of balls in play hit with medium contact. https://library.fangraphs.com/offense/batted-ball/
+  - name: hard_pct
+    description: Hard contact rate (Hard%). Share of balls in play hit hard. https://library.fangraphs.com/offense/batted-ball/
+  - name: pitches
+    description: Pitches seen or thrown (Pitches). Pitches seen by the batter, or thrown by the pitcher. https://library.fangraphs.com/offense/plate-discipline/
+  - name: balls
+    description: Balls (Balls). Pitches called balls, including walks and hit batters as the data provider counts them. https://library.fangraphs.com/offense/plate-discipline/
+  - name: strikes
+    description: Strikes (Strikes). Pitches that counted as strikes, including balls put in play. https://library.fangraphs.com/offense/plate-discipline/
+  - name: o_swing_pct
+    description: Chase rate (O-Swing%). Share of pitches outside the strike zone that the batter swings at. https://library.fangraphs.com/offense/plate-discipline/
+  - name: z_swing_pct
+    description: Zone swing rate (Z-Swing%). Share of pitches inside the strike zone that the batter swings at. https://library.fangraphs.com/offense/plate-discipline/
+  - name: swing_pct
+    description: Swing rate (Swing%). Share of all pitches the batter swings at. https://library.fangraphs.com/offense/plate-discipline/
+  - name: o_contact_pct
+    description: Chase contact rate (O-Contact%). Share of swings at pitches outside the zone that make contact. https://library.fangraphs.com/offense/plate-discipline/
+  - name: z_contact_pct
+    description: Zone contact rate (Z-Contact%). Share of swings at pitches inside the zone that make contact. https://library.fangraphs.com/offense/plate-discipline/
+  - name: contact_pct
+    description: Contact rate (Contact%). Share of swings that make contact. https://library.fangraphs.com/offense/plate-discipline/
+  - name: zone_pct
+    description: Zone rate (Zone%). Share of pitches thrown inside the strike zone. https://library.fangraphs.com/offense/plate-discipline/
+  - name: f_strike_pct
+    description: First-pitch strike rate (F-Strike%). Share of plate appearances that begin with a strike. https://library.fangraphs.com/offense/plate-discipline/
+  - name: swstr_pct
+    description: Swinging strike rate (SwStr%). Share of all pitches that are swinging strikes. https://library.fangraphs.com/offense/plate-discipline/
+  - name: cstr_pct
+    description: Called strike rate (CStr%). Share of all pitches that are called strikes. https://library.fangraphs.com/offense/plate-discipline/
+  - name: csw_pct
+    description: Called plus swinging strike rate (CSW%). Called strikes plus whiffs, divided by total pitches. https://library.fangraphs.com/offense/plate-discipline/
+  - name: bbe
+    description: Batted ball events (BBE). Tracked batted balls (attempts) with exit velocity and launch angle. https://baseballsavant.mlb.com/csv-docs
+  - name: ev
+    description: Average exit velocity (EV). Average speed of the ball off the bat on batted balls, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: max_ev
+    description: Maximum exit velocity (maxEV). Hardest-hit ball of the season, in mph. https://baseballsavant.mlb.com/csv-docs
+  - name: ev90
+    description: 90th percentile exit velocity (EV90). Exit velocity that only the hardest 10 percent of batted balls exceed. Blank on total rows. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: la
+    description: Average launch angle (LA). Average vertical angle of the ball off the bat, in degrees. https://baseballsavant.mlb.com/csv-docs
+  - name: barrels
+    description: Barrels (Barrels). Batted balls with the exit velocity and launch angle combination that historically produces at least a .500 average and 1.500 slugging. https://www.mlb.com/glossary/statcast/barrel
+  - name: barrel_pct
+    description: Barrel rate (Barrel%). Barrels divided by batted ball events. https://www.mlb.com/glossary/statcast/barrel
+  - name: hard_hit
+    description: Hard-hit balls (HardHit). Count of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: hard_hit_pct
+    description: Hard-hit rate (HardHit%). Share of batted balls hit at 95 mph or harder. https://www.mlb.com/glossary/statcast/hard-hit-rate
+  - name: xba
+    description: Expected batting average (xBA). Batting average a batter should have, given the exit velocity and launch angle (and for some balls, sprint speed) of each batted ball. https://www.mlb.com/glossary/statcast/expected-batting-average
+  - name: xslg
+    description: Expected slugging percentage (xSLG). Slugging percentage a batter should have, based on the quality of contact. https://www.mlb.com/glossary/statcast/expected-slugging-percentage
+  - name: xwoba
+    description: Expected weighted on-base average (xwOBA). wOBA a batter should have, based on quality of contact plus actual walks and strikeouts. https://www.mlb.com/glossary/statcast/expected-woba
+  - name: competitive_swings
+    description: Competitive swings (Comp Swings). Swings tracked for bat tracking, leaving out check swings and other non-competitive swings. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: swords
+    description: Swords (Swords). Swings where the batter misses by a wide margin, a measure of awkward swings. https://www.mlb.com/glossary/statcast/swords
+  - name: avg_bat_speed
+    description: Average bat speed (Bat Speed). Average speed of the sweet spot of the bat on competitive swings, in mph. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: swing_length
+    description: Average swing length (Swing Length). Average distance the head of the bat travels during a swing, in feet. https://www.mlb.com/glossary/statcast/swing-length
+  - name: hard_swing_rate
+    description: Fast swing rate (Fast Swing%). Share of competitive swings at 75 mph or faster. https://www.mlb.com/glossary/statcast/bat-speed
+  - name: squared_up_per_contact
+    description: Squared-up rate per bat contact (Squared-Up/Contact). Share of contacts that square up the ball. https://www.mlb.com/glossary/statcast/squared-up
+  - name: squared_up_per_swing
+    description: Squared-up rate per swing (Squared-Up/Swing). Share of swings that square up the ball (contact at or near the best possible exit velocity for the swing). https://www.mlb.com/glossary/statcast/squared-up
+  - name: blast_per_contact
+    description: Blast rate per bat contact (Blast/Contact). Share of contacts that are blasts. https://www.mlb.com/glossary/statcast/blast
+  - name: blast_per_swing
+    description: Blast rate per swing (Blast/Swing). Share of swings that are blasts (squared-up and fast). https://www.mlb.com/glossary/statcast/blast
+  - name: tilt
+    description: Swing path tilt (Tilt). Angle of the swing path relative to the ground, in degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: attack_angle
+    description: Attack angle (Attack Angle). Vertical angle the bat is moving at contact, in degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: attack_direction
+    description: Attack direction (Attack Dir). Horizontal angle the bat is moving at contact, in degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: ideal_attack_angle_pct
+    description: Ideal attack angle rate (Ideal AA%). Share of competitive swings with an attack angle between 5 and 20 degrees. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: depth_in_box
+    description: Depth in the box (Depth). How deep in the batter's box the batter stands, in inches. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: distance_off_plate
+    description: Distance off the plate (Off Plate). How far from home plate the batter stands, in inches. https://baseballsavant.mlb.com/leaderboard/bat-tracking
+  - name: avg_plus
+    description: Batting average plus (AVG+). Batting average relative to the league, scaled so 100 is average. All FanGraphs "plus" rates (BB%+, K%+, OBP+, SLG+, ISO+, BABIP+) follow the same idea. https://library.fangraphs.com/offense/rate-stats/
+  - name: bb_pct_plus
+    description: League-adjusted walk rate (BB%+). The walk rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: k_pct_plus
+    description: League-adjusted strikeout rate (K%+). The strikeout rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: obp_plus
+    description: League-adjusted on-base percentage (OBP+). The on-base percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: slg_plus
+    description: League-adjusted slugging percentage (SLG+). The slugging percentage compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: iso_plus
+    description: League-adjusted isolated power (ISO+). The isolated power compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: babip_plus
+    description: League-adjusted batting average on balls in play (BABIP+). The batting average on balls in play compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: ld_pct_plus
+    description: League-adjusted line drive rate (LD%+). The line drive rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: gb_pct_plus
+    description: League-adjusted ground ball rate (GB%+). The ground ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: fb_pct_plus
+    description: League-adjusted fly ball rate (FB%+). The fly ball rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: hrfb_pct_plus
+    description: League-adjusted home runs per fly ball (HR/FB%+). The home runs per fly ball compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: pull_pct_plus
+    description: League-adjusted pull rate (Pull%+). The pull rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: cent_pct_plus
+    description: League-adjusted center rate (Cent%+). The center rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: oppo_pct_plus
+    description: League-adjusted opposite field rate (Oppo%+). The opposite field rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: soft_pct_plus
+    description: League-adjusted soft contact rate (Soft%+). The soft contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: med_pct_plus
+    description: League-adjusted medium contact rate (Med%+). The medium contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: hard_pct_plus
+    description: League-adjusted hard contact rate (Hard%+). The hard contact rate compared with the league average, scaled so 100 is average. A higher number means a higher rate than average. https://library.fangraphs.com/offense/rate-stats/
+  - name: sc_h_zone_pct
+    description: Statcast heart zone rate (SC H Zone%). Share of pitches in the heart region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_h_swing_pct
+    description: Statcast heart zone swing rate (SC H Swing%). Swings divided by pitches in the heart region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_h_contact_pct
+    description: Statcast heart zone contact rate (SC H Contact%). Contact divided by swings in the heart region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_s_zone_pct
+    description: Statcast shadow zone rate (SC S Zone%). Share of pitches in the shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_s_swing_pct
+    description: Statcast shadow zone swing rate (SC S Swing%). Swings divided by pitches in the shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_s_contact_pct
+    description: Statcast shadow zone contact rate (SC S Contact%). Contact divided by swings in the shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_c_zone_pct
+    description: Statcast chase zone rate (SC C Zone%). Share of pitches in the chase region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_c_swing_pct
+    description: Statcast chase zone swing rate (SC C Swing%). Swings divided by pitches in the chase region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_c_contact_pct
+    description: Statcast chase zone contact rate (SC C Contact%). Contact divided by swings in the chase region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_w_zone_pct
+    description: Statcast waste zone rate (SC W Zone%). Share of pitches in the waste region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_w_swing_pct
+    description: Statcast waste zone swing rate (SC W Swing%). Swings divided by pitches in the waste region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_w_contact_pct
+    description: Statcast waste zone contact rate (SC W Contact%). Contact divided by swings in the waste region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_si_zone_pct
+    description: Statcast inner shadow zone rate (SC Si Zone%). Share of pitches in the inner shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_si_swing_pct
+    description: Statcast inner shadow zone swing rate (SC Si Swing%). Swings divided by pitches in the inner shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_si_contact_pct
+    description: Statcast inner shadow zone contact rate (SC Si Contact%). Contact divided by swings in the inner shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_so_zone_pct
+    description: Statcast outer shadow zone rate (SC So Zone%). Share of pitches in the outer shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_so_swing_pct
+    description: Statcast outer shadow zone swing rate (SC So Swing%). Swings divided by pitches in the outer shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_so_contact_pct
+    description: Statcast outer shadow zone contact rate (SC So Contact%). Contact divided by swings in the outer shadow region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_z_zone_pct
+    description: Statcast strike zone rate (SC Z Zone%). Share of pitches in the strike region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_z_swing_pct
+    description: Statcast strike zone swing rate (SC Z Swing%). Swings divided by pitches in the strike region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_z_contact_pct
+    description: Statcast strike zone contact rate (SC Z Contact%). Contact divided by swings in the strike region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_o_zone_pct
+    description: Statcast outside-the-zone zone rate (SC O Zone%). Share of pitches in the outside-the-zone region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_o_swing_pct
+    description: Statcast outside-the-zone zone swing rate (SC O Swing%). Swings divided by pitches in the outside-the-zone region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: sc_o_contact_pct
+    description: Statcast outside-the-zone zone contact rate (SC O Contact%). Contact divided by swings in the outside-the-zone region, from Statcast. https://baseballsavant.mlb.com/leaderboard/swing-take
+  - name: pi_o_swing_pct
+    description: Pitch Info O-Swing% (PI O-Swing%). Swings at pitches outside the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_z_swing_pct
+    description: Pitch Info Z-Swing% (PI Z-Swing%). Swings at pitches in the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_swing_pct
+    description: Pitch Info Swing% (PI Swing%). Swing rate, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_o_contact_pct
+    description: Pitch Info O-Contact% (PI O-Contact%). Contact on swings outside the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_z_contact_pct
+    description: Pitch Info Z-Contact% (PI Z-Contact%). Contact on swings in the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_contact_pct
+    description: Pitch Info Contact% (PI Contact%). Contact rate, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_zone_pct
+    description: Pitch Info Zone% (PI Zone%). Share of pitches in the zone, measured with Pitch Info data. https://library.fangraphs.com/offense/plate-discipline/
+  - name: pi_pace
+    description: Pitch Info pace (PI Pace). Average seconds between pitches, measured with Pitch Info data. https://library.fangraphs.com/
+  - name: pptv
+    description: Pitch timer violations by the pitcher (PPTV). Number of pitch timer violations by the pitcher in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_pptv
+    description: Run value of pitch timer violations by the pitcher (rPPTV). Runs gained or lost from pitch timer violations by the pitcher. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: cptv
+    description: Pitch timer violations by the catcher (CPTV). Number of pitch timer violations by the catcher in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_cptv
+    description: Run value of pitch timer violations by the catcher (rCPTV). Runs gained or lost from pitch timer violations by the catcher. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: bptv
+    description: Pitch timer violations by the batter (BPTV). Number of pitch timer violations by the batter in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_bptv
+    description: Run value of pitch timer violations by the batter (rBPTV). Runs gained or lost from pitch timer violations by the batter. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: dsv
+    description: Defensive shift violations (DSV). Number of defensive shift violations in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_dsv
+    description: Run value of defensive shift violations (rDSV). Runs gained or lost from defensive shift violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: dgv
+    description: Disengagement violations (DGV). Number of disengagement violations in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_dgv
+    description: Run value of disengagement violations (rDGV). Runs gained or lost from disengagement violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: btv
+    description: Batter timeout violations (BTV). Number of batter timeout violations in the player's plate appearances or batters faced. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_btv
+    description: Run value of batter timeout violations (rBTV). Runs gained or lost from batter timeout violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: ebv
+    description: Automatic balls from violations (EBV). Automatic balls from violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: esv
+    description: Automatic strikes from violations (ESV). Automatic strikes from violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_f_team_v
+    description: Run value of fielding team violations (rFTeamV). Run value of fielding team violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_b_team_v
+    description: Run value of batting team violations (rBTeamV). Run value of batting team violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: r_tv
+    description: Run value of all timing and positioning violations (rTV). Run value of all timing and positioning violations. https://www.mlb.com/glossary/rules/pitch-timer
+  - name: b_review
+    description: Ball-strike challenges by the player as batter (B Challenges). Ball-strike calls challenged by the player as batter. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: b_overturned
+    description: Challenges overturned for the player as batter (B Overturned). Challenges by the player as batter that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: b_correct_pct
+    description: Challenge success rate for the player as batter (B Correct%). Overturned challenges divided by challenges by the player as batter. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_b_review
+    description: Run value of challenges by the player as batter (wB Challenge). Runs gained or lost from challenges by the player as batter. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: p_review
+    description: Ball-strike challenges by the player as pitcher (P Challenges). Ball-strike calls challenged by the player as pitcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: p_overturned
+    description: Challenges overturned for the player as pitcher (P Overturned). Challenges by the player as pitcher that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: p_correct_pct
+    description: Challenge success rate for the player as pitcher (P Correct%). Overturned challenges divided by challenges by the player as pitcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_p_review
+    description: Run value of challenges by the player as pitcher (wP Challenge). Runs gained or lost from challenges by the player as pitcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: c_review
+    description: Ball-strike challenges by the player as catcher (C Challenges). Ball-strike calls challenged by the player as catcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: c_overturned
+    description: Challenges overturned for the player as catcher (C Overturned). Challenges by the player as catcher that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: c_correct_pct
+    description: Challenge success rate for the player as catcher (C Correct%). Overturned challenges divided by challenges by the player as catcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_c_review
+    description: Run value of challenges by the player as catcher (wC Challenge). Runs gained or lost from challenges by the player as catcher. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: as_c_review
+    description: Ball-strike challenges by catchers while the player batted (AS C Challenges). Ball-strike calls challenged by catchers while the player batted. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: as_c_overturned
+    description: Challenges overturned for catchers while the player batted (AS C Overturned). Challenges by catchers while the player batted that changed the call. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: as_c_correct_pct
+    description: Challenge success rate for catchers while the player batted (AS C Correct%). Overturned challenges divided by challenges by catchers while the player batted. https://www.mlb.com/glossary/rules/abs-challenge-system
+  - name: w_as_c_review
+    description: Run value of challenges by catchers while the player batted (wAS C Challenge). Runs gained or lost from challenges by catchers while the player batted. https://www.mlb.com/glossary/rules/abs-challenge-system
