@@ -71,7 +71,7 @@ def test_fetch_season_returns_data_array():
     responses.add(
         responses.GET,
         fg.BASE_FANGRAPHS_URL,
-        json={'data': [{'playerid': '1', 'Name': 'Trout'}, {'playerid': '2', 'Name': 'Judge'}]},
+        json={'data': [{'playerid': '1', 'Name': 'Trout'}, {'playerid': '2', 'Name': 'Judge'}], 'totalCount': 2},
         status=200,
     )
     result = fg._fetch_season(fg.FangraphsStat.BATTING, 2024, fg.FangraphsPlayoff.REGULAR_SEASON)
@@ -79,9 +79,41 @@ def test_fetch_season_returns_data_array():
 
 
 @responses.activate
-def test_fetch_season_returns_empty_list_when_data_missing():
-    responses.add(responses.GET, fg.BASE_FANGRAPHS_URL, json={}, status=200)
-    assert fg._fetch_season(fg.FangraphsStat.BATTING, 2024, fg.FangraphsPlayoff.REGULAR_SEASON) == []
+def test_fetch_season_returns_empty_list_when_no_rows_exist():
+    responses.add(responses.GET, fg.BASE_FANGRAPHS_URL, json={'data': [], 'totalCount': 0}, status=200)
+    assert fg._fetch_season(fg.FangraphsStat.BATTING, 1900, fg.FangraphsPlayoff.WORLD_SERIES) == []
+
+
+def _add_page(page_number, rows, total_rows):
+    responses.add(
+        responses.GET,
+        fg.BASE_FANGRAPHS_URL,
+        json={'data': rows, 'totalCount': total_rows},
+        match=[responses.matchers.query_param_matcher({'pagenum': page_number}, strict_match=False)],
+    )
+
+
+@responses.activate
+def test_fetch_season_reads_every_page(monkeypatch):
+    monkeypatch.setattr('time.sleep', lambda s: None)
+    players = [{'playerid': str(number)} for number in range(450)]
+    _add_page(1, players[:200], 450)
+    _add_page(2, players[200:400], 450)
+    _add_page(3, players[400:], 450)
+
+    result = fg._fetch_season(fg.FangraphsStat.BATTING, 2024, fg.FangraphsPlayoff.REGULAR_SEASON)
+
+    assert result == players
+    assert len(responses.calls) == 3
+
+
+@responses.activate
+def test_fetch_season_raises_when_rows_are_missing(monkeypatch):
+    monkeypatch.setattr('time.sleep', lambda s: None)
+    _add_page(1, [{'playerid': str(number)} for number in range(200)], 450)
+    _add_page(2, [], 450)
+    with pytest.raises(ValueError, match='200 of 450 rows'):
+        fg._fetch_season(fg.FangraphsStat.BATTING, 2024, fg.FangraphsPlayoff.REGULAR_SEASON)
 
 
 @responses.activate
@@ -108,7 +140,7 @@ def test_pipeline_loads_batting_data(tmp_path, monkeypatch):
         fg.BASE_FANGRAPHS_URL,
         json={'data': [
             {'playerid': '100', 'Season': 2024, 'Team': 'NYY', 'Name': 'Mike Trout', 'WAR': 8.5},
-        ]},
+        ], 'totalCount': 1},
         status=200,
     )
 

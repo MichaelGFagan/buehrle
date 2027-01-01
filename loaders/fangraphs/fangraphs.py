@@ -3,7 +3,7 @@ import re
 import time
 from collections.abc import Iterator
 from enum import Enum
-from itertools import product
+from itertools import count, product
 
 import dlt
 from dlt.common.normalizers.naming.snake_case import NamingConvention as SnakeCaseNaming
@@ -16,6 +16,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefm
 
 EARLIEST_SEASON = 1871
 BASE_FANGRAPHS_URL = 'https://www.fangraphs.com/api/leaders/major-league/data'
+PAGE_SIZE = 200  # the API returns at most 200 rows per request, whatever pageitems says
+SECONDS_BETWEEN_REQUESTS = 2
 
 PIPELINE_NAME = 'fangraphs'  # destination schema (== dlt pipeline/dataset name)
 # Status-grid watermark: {table: SQL expression yielding its time dimension}.
@@ -107,6 +109,7 @@ class FangraphsPlayoff(Enum):
 
 
 def _fetch_season(stat: FangraphsStat, season: int, playoff: FangraphsPlayoff) -> list[dict]:
+    """Fetch every page for one season and round. Raise if rows are missing."""
     params = {
         'pos': 'all',
         'lg': 'all',
@@ -114,15 +117,25 @@ def _fetch_season(stat: FangraphsStat, season: int, playoff: FangraphsPlayoff) -
         'season': season,
         'season1': season,
         'postseason': playoff.value,
-        'pageitems': 2000000000,
-        'pagenum': 1,
+        'pageitems': PAGE_SIZE,
         'ind': 1,
         'team': '0,to',
         'qual': 0,
     }
-    response = requests.get(BASE_FANGRAPHS_URL, params=params, timeout=30)
-    response.raise_for_status()
-    return response.json().get('data', [])
+    rows = []
+    for page_number in count(1):
+        response = requests.get(BASE_FANGRAPHS_URL, params={**params, 'pagenum': page_number}, timeout=30)
+        response.raise_for_status()
+        body = response.json()
+        page_rows, total_rows = body['data'], body['totalCount']
+        rows.extend(page_rows)
+        if not page_rows or len(rows) >= total_rows:
+            break
+        time.sleep(SECONDS_BETWEEN_REQUESTS)
+
+    if len(rows) != total_rows:
+        raise ValueError(f'FanGraphs returned {len(rows)} of {total_rows} rows for {stat} {season} {playoff}')
+    return rows
 
 
 def _make_resource(stat: FangraphsStat, start_season: int, end_season: int,
@@ -141,7 +154,7 @@ def _make_resource(stat: FangraphsStat, start_season: int, end_season: int,
             rows = _fetch_season(stat, season, playoff)
             extras = {'leg': playoff.string_abbreviation(), 'is_postseason': playoff != FangraphsPlayoff.REGULAR_SEASON}
             yield from ({**row, **extras} for row in rows)
-            time.sleep(2)
+            time.sleep(SECONDS_BETWEEN_REQUESTS)
             state['last_season'] = season
 
     return _resource
